@@ -14,6 +14,7 @@ A directory of free and low-cost health care in Richmond, Virginia — clinics, 
 - **Details that answer the next question.** Services, who can go, how to get started, what to bring, hours, every location, every phone number, and where the information came from.
 - **Save, share, print.** Saved places stay on the device (localStorage). Share uses the native share sheet or copies a link. Print produces a clean contact sheet.
 - **Honest about uncertainty.** Each listing shows the date it was last checked and links to its sources. Unconfirmed listings are labeled and kept off the map.
+- **Works with no signal.** After one visit, a checked copy of the directory is saved on the device, so it still opens offline and every phone number can still be called (calls don't need data). See [Offline copy](#offline-copy).
 
 ## Navigator (beta): describe your situation
 
@@ -89,10 +90,34 @@ Listings also carry structured fields that software can filter on: who each serv
 | --- | --- | --- |
 | 211 Virginia hours | “Free at any hour”, “24/7” | Live help (phone, text, chat, email) Mon–Fri 9 a.m.–5 p.m. ET since September 27, 2026; the online resource search works 24/7. Source: [211 Virginia announcements](https://211virginia.org/community-resources/announcements/) |
 
+## Offline copy
+
+People on prepaid plans run out of data, and clinic waiting rooms and buses often have no signal. A service worker ([`sw.js`](sw.js)) keeps one complete copy of the site on the device after the first visit.
+
+- **Online, nothing changes.** Every request still goes to the network, so visitors always get the latest listings. The saved copy is used only when the network fails.
+- **All or nothing, and checked.** `scripts/build-sw.mjs` lists every file the page loads with its SHA-256 hash and writes that list into `sw.js`. The worker downloads each file, checks its hash, and saves the copy only if every file matches; otherwise it keeps the previous copy and tries again on the next visit. So an offline visitor never gets a mix of old and new files.
+- **Offline, it says so.** A banner explains that this is the saved copy (with the directory's date), that calls still work, and that the street map and directions need a connection. The footer says when the copy has been saved.
+- **Kept out:** the lab, Leaflet and its map tiles, and the social preview image. Nothing typed, searched, saved or located is stored or sent by the worker.
+- After changing any file the page loads, run `npm run build:sw`; `npm test` fails if `sw.js` is out of date.
+
+**Kill switch.** If the worker ever needs to come off visitors' devices, keep the GENERATED block in `sw.js` and replace everything below it with:
+
+```js
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    for (const name of await caches.keys()) if (name.startsWith('rhc-offline-')) await caches.delete(name);
+    await self.registration.unregister();
+    for (const client of await self.clients.matchAll({ type: 'window' })) client.navigate(client.url);
+  })());
+});
+```
+
 ## Project structure
 
 ```
 index.html                 Semantic page shell (landmarks, static sections, dialogs)
+sw.js                      Service worker: the checked offline copy (file list generated)
 assets/
   css/
     tokens.css             Design tokens: color, type scale, spacing, radii
@@ -113,7 +138,7 @@ assets/
       url.js               Filters ↔ query string
       store.js             Minimal observable store
       storage.js           Safe localStorage for saved places
-    ui/                    Rendering: cards, detail drawer, guided flow, icons
+    ui/                    Rendering: cards, detail drawer, guided flow, icons, offline banner
     map/map.js             Leaflet integration (lazy-loaded)
   fonts/                   Atkinson Hyperlegible Next (self-hosted, OFL)
   img/                     Favicon, touch icons, social preview
@@ -122,6 +147,7 @@ data/
   resources.json           Generated copy of the listings (don't edit by hand)
   schema/                  JSON Schema every listing must pass
 scripts/build-data.mjs     Writes data/resources.json from resources.js
+scripts/build-sw.mjs       Writes the offline file list and hashes into sw.js
 tests/                     Node test runner: data, schema, hours, search, navigator, eval gate
 evals/                     Evaluation lab: scenarios, grader, runner, recorded runs
 lab/                       Evaluation dashboard (reads evals/runs/)
@@ -135,7 +161,7 @@ docs/PROGRESS.md           Build log for the AI navigator project
 - **State → render.** A tiny store holds the search/filter state; the list, chips, map and URL all render from it. Cards are only re-rendered when the visible set changes, so keyboard focus is never lost.
 - **The map is progressive.** Leaflet loads only when the map is about to be seen. If the script or tiles fail (offline, blocked network), the map shows a clear error with *Try again* and *Use the list*, and the tile layer falls back from CARTO to openstreetmap.org first. The list never depends on the map.
 - **Legibility first.** Atkinson Hyperlegible Next was designed by the Braille Institute for low-vision readers. Body text is 17px. Category colors always come with an icon and a text label.
-- **Privacy.** No analytics, no cookies, no third-party fonts. Location is used in memory only. The navigator runs in the browser and sends nothing.
+- **Privacy.** No analytics, no cookies, no third-party fonts. Location is used in memory only. The navigator runs in the browser and sends nothing. The offline copy holds site files only.
 
 ### Accessibility
 
@@ -150,6 +176,7 @@ npm install        # once: installs the schema validator used by the tests
 npm start          # python3 -m http.server 8000 → http://localhost:8000
 npm test           # validates data, schema, hours and search logic (Node 20+)
 npm run build:data # regenerate data/resources.json after editing listings
+npm run build:sw   # refresh the offline file list after changing any page file
 npm run eval       # run the evaluation lab and update lab/ results
 ```
 

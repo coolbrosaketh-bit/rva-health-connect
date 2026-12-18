@@ -18,6 +18,7 @@ import { createGuide } from './ui/guide.js';
 import { createNavigator } from './ui/navigator.js';
 import { renderHeroMap, renderHeroFacts } from './ui/hero-map.js';
 import { createPalette } from './ui/palette.js';
+import { initOffline } from './ui/offline.js';
 import { createMap } from './map/map.js';
 
 prepareResources(RESOURCES);
@@ -514,3 +515,15 @@ initHeaderScroll();
 let palette = null;
 try { palette = createPalette({ resources: RESOURCES, onOpen: (id) => openDetail(id) }); } catch (err) { console.error(err); }
 render(store.get(), null, null);
+try {
+  initOffline({
+    win: window,
+    banner: $('[data-offline-banner]'),
+    note: $('[data-offline-note]'),
+    updated: formatDate(DATA_REVIEWED),
+    announce: toast,
+  });
+} catch (err) {
+  // Offline support is an extra; the directory must work without it.
+  console.error(err);
+}

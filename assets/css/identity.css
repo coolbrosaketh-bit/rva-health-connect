@@ -584,3 +584,24 @@ html { scroll-padding-top: calc(var(--header-h, 72px) + var(--toolbar-h) + var(-
 .call211__title .num { font-family: var(--font); font-weight: 750; letter-spacing: -0.02em; font-size: 0.9em; }
 .map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) grayscale(0.55) sepia(0.35) hue-rotate(95deg) saturate(1.1) brightness(1.05) contrast(0.88); }
 .popup .card__line { margin-top: var(--s-3); }
+
+/* ---------- Offline: banner when signal drops, footer line when the copy is saved ---------- */
+.offline-banner { background: var(--warn-bg); color: var(--warn-ink); border-bottom: 1px solid var(--warn-line); }
+.offline-banner[hidden] { display: none; }
+.offline-banner__inner {
+  display: flex; align-items: flex-start; gap: var(--s-3);
+  margin: 0 auto; padding-block: var(--s-3);
+  font-size: var(--text-sm); line-height: var(--leading-snug);
+}
+.offline-banner__inner .icon { flex: none; margin-top: 1px; }
+.offline-banner strong { font-weight: 750; }
+.offline-note {
+  display: flex; align-items: flex-start; gap: var(--s-2);
+  margin-top: var(--s-4); padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--night-line); border-radius: 12px;
+  color: var(--night-ink-2); font-size: var(--text-sm); line-height: var(--leading-snug);
+  max-width: 46ch;
+}
+.offline-note[hidden] { display: none; }
+.offline-note .icon { flex: none; color: var(--mint); margin-top: 1px; }
+@media print { .offline-banner, .offline-note { display: none !important; } }
