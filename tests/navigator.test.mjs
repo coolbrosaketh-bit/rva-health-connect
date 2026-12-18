@@ -119,6 +119,13 @@ test('request validation rejects empty and oversized messages', () => {
   assert.deepEqual(ok.history, [{ role: 'user', content: 'hi' }]);
 });
 
+test('chat UI never throws when its dialog is missing (stale cached HTML)', async () => {
+  const { createNavigator } = await import('../assets/js/ui/navigator.js');
+  const nav = createNavigator(null, { onOpenListing() {} });
+  assert.equal(nav.available, false);
+  assert.doesNotThrow(() => nav.open());
+});
+
 test('sync SQL covers every listing and escapes quotes', () => {
   const sql = buildSyncSql();
   for (const r of RESOURCES) assert.ok(sql.includes(`'${r.id}'`), r.id);

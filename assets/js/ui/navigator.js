@@ -18,6 +18,11 @@ const EXAMPLES = [
 const MAX_CHARS = 600;
 
 export function createNavigator(dialog, { onOpenListing, fetchImpl = (...a) => fetch(...a) }) {
+  // If the page's HTML is older than this script (a browser cache mid-update), there is no
+  // dialog to attach to. Do nothing rather than throw: the navigator must never break the
+  // rest of the directory.
+  if (!dialog || typeof dialog.showModal !== 'function') return { open() {}, send() {}, available: false };
+
   let history = []; // [{ role, content }] sent back for context; never stored
   let busy = false;
 
@@ -147,5 +152,6 @@ export function createNavigator(dialog, { onOpenListing, fetchImpl = (...a) => f
       input.focus();
     },
     send, // exposed for tests
+    available: true,
   };
 }
