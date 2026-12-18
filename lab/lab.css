@@ -91,3 +91,18 @@ code { font-size: 0.92em; background: var(--surface-sunk); padding: 1px 5px; bor
 .lab-table thead th { border-top: 0; font-size: var(--text-sm); color: var(--ink-2); }
 .lab-table small { color: var(--ink-3); }
 .lab-fine { margin-top: var(--s-2); font-size: var(--text-xs); color: var(--ink-3); }
+
+/* ---------- Identity layer for the lab (Dec 18) ---------- */
+.lab-header { position: sticky; top: 0; z-index: 20; background: rgb(12 41 32 / 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--night-line); }
+.lab-header .brand, .lab-header .brand:hover, .lab-header a { color: var(--night-ink); }
+.lab-header .brand__name span { color: var(--mint); }
+.lab-header :focus-visible { outline-color: #fff; }
+.lab-hero { position: relative; isolation: isolate; background: var(--night); color: var(--night-ink); padding-block: clamp(3rem, 2rem + 4vw, 5.5rem) clamp(2rem, 1.5rem + 2vw, 3rem); }
+.lab-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(var(--night-line) 1px, transparent 1px) 0 0 / 48px 48px, linear-gradient(90deg, var(--night-line) 1px, transparent 1px) 0 0 / 48px 48px; -webkit-mask-image: linear-gradient(transparent, #000 40%); mask-image: linear-gradient(transparent, #000 40%); }
+.lab-eyebrow { color: var(--mint); }
+.lab-title { font-family: var(--font-display); font-weight: 400; font-size: var(--display-lg); line-height: 1; letter-spacing: -0.015em; color: #fff; max-width: 18ch; }
+.lab-lede { color: var(--night-ink-2); }
+.lab-meta { color: var(--night-ink-3); }
+.lab-hero code { background: rgb(255 255 255 / 0.08); color: var(--night-ink); padding: 1px 6px; border-radius: 6px; }
+.lab-h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--display-md); line-height: 1.04; letter-spacing: -0.012em; max-width: 24ch; }
+.lab-section--alt { background: var(--band); }

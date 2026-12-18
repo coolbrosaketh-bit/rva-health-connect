@@ -1,5 +1,7 @@
 /** Small, shared render helpers used by cards, popups and the detail drawer. */
 import { CATEGORY_BY_ID, COST, ACCESS } from '../data/taxonomy.js';
+import { richmondNow, walkInStatus } from './hero-map.js';
+import { formatClock } from '../lib/navigator/explain.js';
 import { esc, telHref, fullAddress, directionsUrl, formatDate, formatMiles } from '../lib/format.js';
 import { acceptsList, costLabel } from '../lib/search.js';
 import { mappableLocations } from '../lib/geo.js';
@@ -86,4 +88,33 @@ export function verifiedLine(resource) {
 
 export function primaryLocation(resource) {
   return mappableLocations(resource)[0] || (resource.locations || [])[0] || null;
+}
+
+/* ---------- Live status and practical details (Dec 18) ---------- */
+
+/** "Open now · until 5 p.m." / "Closed now" / "Open 24/7", from structured hours only. */
+export function statusBadge(resource, now = richmondNow()) {
+  if (resource.alwaysOpen) return '<span class="card__status card__status--always">Open 24/7</span>';
+  const statuses = (resource.locations || []).map((l) => walkInStatus(l.openHours, now));
+  const open = statuses.filter((s) => s.status === 'open');
+  if (open.length) return `<span class="card__status card__status--open">Open now · until ${esc(formatClock(open.map((s) => s.until).sort().at(-1)))}</span>`;
+  if (statuses.some((s) => s.status === 'closed')) return '<span class="card__status card__status--closed">Closed now</span>';
+  return '';
+}
+
+const CAT_WORD = { dental: 'dental', mental: 'mental health', medical: 'doctor visits' };
+
+/** Only details the listing confirms. Unknown means nothing is shown. */
+export function featureLine(resource) {
+  const out = [];
+  if (resource.walkIn && typeof resource.walkIn === 'object') {
+    const kinds = Object.entries(resource.walkIn).filter(([, v]) => v === true).map(([k]) => CAT_WORD[k] || k);
+    if (kinds.length) out.push([`Walk-ins for ${kinds.join(' and ')}`, 'map-pin']);
+  }
+  if (resource.appointmentRequired === true) out.push(['Appointment needed', 'clock']);
+  if (resource.transportAssistance === true) out.push(['Rides for patients', 'bus']);
+  if (resource.languages?.interpreters) out.push(['Interpreters', 'messages-square']);
+  if (resource.languages?.offered?.includes('es')) out.push(['Español', 'messages-square']);
+  if (!out.length) return '';
+  return `<p class="card__features">${out.map(([t, i]) => `<span class="card__feature">${icon(i, { size: 14 })}${esc(t)}</span>`).join('')}</p>`;
 }

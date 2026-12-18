@@ -5,7 +5,7 @@ import { CATEGORY_BY_ID } from '../data/taxonomy.js';
 import { icon } from './icons.js';
 import {
   spineFor, categoryTags, costBadge, acceptsBadges, callButton, directionsButton,
-  websiteButton, whereLine, distanceLine, hoursLine, verifiedLine, primaryLocation,
+  websiteButton, whereLine, distanceLine, hoursLine, verifiedLine, primaryLocation, statusBadge, featureLine,
 } from './render.js';
 
 function cardHTML(item, state) {
@@ -34,8 +34,9 @@ function cardHTML(item, state) {
       </button>
     </div>
     ${r.alert ? `<p class="card__alert">${icon('triangle-alert', { size: 18 })}<span>${esc(r.alert)}</span></p>` : ''}
-    <div class="badges">${costBadge(r)}${acceptsBadges(r)}</div>
+    <div class="badges">${statusBadge(r)}${costBadge(r)}${acceptsBadges(r)}</div>
     <ul class="facts">${facts}</ul>
+    ${featureLine(r)}
     <div class="card__actions">
       ${callButton(r.phone)}
       ${textBtn}

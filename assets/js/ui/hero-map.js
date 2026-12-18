@@ -44,53 +44,99 @@ export function heroPoints(resources) {
   return out;
 }
 
+/** Groups map points by the organization that runs them (for the network lines). */
+export function orgLinks(points, resources) {
+  const orgOf = new Map(resources.map((r) => [r.id, r.org || r.name]));
+  const groups = new Map();
+  for (const p of points) {
+    const k = orgOf.get(p.id);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(p);
+  }
+  const links = [];
+  for (const [org, pts] of groups) {
+    if (pts.length < 2) continue;
+    // Shortest-looking path: west to east.
+    const ordered = [...pts].sort((a, b) => a.x - b.x);
+    links.push({ org, cat: ordered[0].cat, points: ordered });
+  }
+  return links;
+}
+
 export function renderHeroMap(plot, legend, caption, resources, { reducedMotion = false } = {}) {
   if (!plot) return;
   const raw = heroPoints(resources);
   if (!raw.length) { plot.closest('.hero-map')?.setAttribute('hidden', ''); return; }
-  const { points, mileWidthPct } = projectPoints(raw);
 
-  // Neighborhood labels at the centre of the pins in each named area.
-  const areas = new Map();
-  for (const p of points) {
-    if (!p.area) continue;
-    const a = areas.get(p.area) || { n: 0, x: 0, y: 0 };
-    a.n += 1; a.x += p.x; a.y += p.y;
-    areas.set(p.area, a);
-  }
-  // Busiest areas first; skip a label that would sit on top of one already placed.
-  const placed = [];
-  const labels = [...areas]
-    .map(([name, a]) => ({ name, n: a.n, x: a.x / a.n, y: a.y / a.n }))
-    .sort((a, b) => b.n - a.n || a.name.length - b.name.length)
-    .filter((l) => {
-      const clash = placed.some((p) => Math.abs(p.x - l.x) < 16 && Math.abs(p.y - l.y) < 9);
-      if (!clash) placed.push(l);
-      return !clash;
-    });
-  const areaHtml = labels.map(({ name, x, y }) => {
-    // Put the label on whichever side has more room.
-    const below = y < 75;
-    return `<span class="hero-map__area" style="left:${x.toFixed(2)}%; top:${y.toFixed(2)}%" data-side="${below ? 'below' : 'above'}" aria-hidden="true">${esc(name)}</span>`;
-  }).join('');
+  let lastAspect = 0;
+  function layout(animate) {
+    const w = plot.clientWidth || 500;
+    const h = plot.clientHeight || 400;
+    const aspect = Math.max(0.6, Math.min(2.4, w / h));
+    if (Math.abs(aspect - lastAspect) < 0.02 && !animate) return;
+    lastAspect = aspect;
+    // On the wide desktop hero the left of the plate sits under the headline: keep pins right of it.
+    const wide = plot.closest('.hero-map')?.classList.contains('is-bleed') && window.matchMedia('(min-width: 1000px)').matches;
+    const { points, mileWidthPct } = projectPoints(raw, { aspect: wide ? aspect * 0.62 : aspect, pad: wide ? 0.16 : 0.1 });
+    if (wide) for (const p of points) p.x = 38 + p.x * 0.62; // squeeze into the right 62% of the plate
 
-  // Draw pins west→east so the arrival sweeps across the city.
-  const order = [...points].sort((a, b) => a.x - b.x);
-  const pinHtml = order.map((p, i) => {
-    const c = CATEGORY_BY_ID[p.cat];
-    const where = [p.label !== p.name ? p.label : '', p.street].filter(Boolean).join(', ');
-    return `
+    // Neighborhood labels at the centre of the pins in each named area; skip ones that would collide.
+    const areas = new Map();
+    for (const p of points) {
+      if (!p.area) continue;
+      const a = areas.get(p.area) || { n: 0, x: 0, y: 0 };
+      a.n += 1; a.x += p.x; a.y += p.y;
+      areas.set(p.area, a);
+    }
+    const placed = [];
+    const labels = [...areas]
+      .map(([name, a]) => ({ name, n: a.n, x: a.x / a.n, y: a.y / a.n }))
+      .sort((a, b) => b.n - a.n || a.name.length - b.name.length)
+      .filter((l) => {
+        const clash = placed.some((q) => Math.abs(q.x - l.x) < (wide ? 11 : 16) && Math.abs(q.y - l.y) < 9);
+        if (!clash) placed.push(l);
+        return !clash;
+      });
+    const areaHtml = labels.map(({ name, x, y }) => `<span class="hero-map__area" style="left:${x.toFixed(2)}%; top:${y.toFixed(2)}%" data-side="${y < 75 ? 'below' : 'above'}" aria-hidden="true">${esc(name)}</span>`).join('');
+
+    // Network: locations run by the same organization, joined west to east.
+    const links = orgLinks(points, resources);
+    const lineHtml = `<svg class="hero-map__net" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${links.map((l, i) => `<polyline style="--c:${CATEGORY_BY_ID[l.cat].color}; --i:${i}" pathLength="1" points="${l.points.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' ')}"/>`).join('')}</svg>`;
+
+    const order = [...points].sort((a, b) => a.x - b.x);
+    const pinHtml = order.map((p, i) => {
+      const c = CATEGORY_BY_ID[p.cat];
+      const where = [p.label !== p.name ? p.label : '', p.street].filter(Boolean).join(', ');
+      return `
       <button class="hero-pin" type="button" data-open="${esc(p.id)}" data-loc="${p.locIndex}" data-edge="${p.x > 72 ? 'right' : 'left'}" data-label="${esc(p.name)}${where ? `, ${esc(where)}` : ''}. ${esc(c.label)}."
         style="left:${p.x.toFixed(2)}%; top:${p.y.toFixed(2)}%; --c:${c.color}; --i:${i}"
         aria-label="${esc(p.name)}${where ? `, ${esc(where)}` : ''}. ${esc(c.label)}. Open details.">
         <span class="hero-pin__dot" aria-hidden="true"></span>
         <span class="hero-pin__tip" aria-hidden="true"><strong>${esc(p.name)}</strong>${where ? `<span>${esc(where)}</span>` : ''}<em class="hero-pin__status"></em></span>
       </button>`;
-  }).join('');
+    }).join('');
 
-  plot.insertAdjacentHTML('beforeend', `<div class="hero-map__areas">${areaHtml}</div>${pinHtml}<p class="hero-live" data-hero-live></p>`);
-  updateLiveStatus(plot, resources);
+    plot.querySelectorAll('.hero-map__areas, .hero-map__net, .hero-pin').forEach((n) => n.remove());
+    const live = plot.querySelector('[data-hero-live]');
+    const html = `${lineHtml}<div class="hero-map__areas">${areaHtml}</div>${pinHtml}`;
+    if (live) live.insertAdjacentHTML('beforebegin', html); else plot.insertAdjacentHTML('beforeend', `${html}<p class="hero-live" data-hero-live></p>`);
+    const scale = plot.querySelector('[data-hero-scale] span');
+    const mile = wide ? mileWidthPct * 0.62 : mileWidthPct;
+    if (scale) scale.style.width = `${mile.toFixed(2)}%`;
+    plot.style.setProperty('--mile', `${((mile / 100) * w).toFixed(1)}px`); // square grid: one cell is one mile
+    updateLiveStatus(plot, resources);
+    if (animate && !reducedMotion) {
+      plot.classList.add('is-arriving');
+      setTimeout(() => plot.classList.remove('is-arriving'), 3000);
+    }
+    return { points, links };
+  }
+
+  const first = layout(true);
   setInterval(() => updateLiveStatus(plot, resources), 60000);
+  let t;
+  new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => layout(false), 120); }).observe(plot);
+
   // A soft light that follows the pointer across the plate (desktop only).
   if (window.matchMedia?.('(hover: hover) and (pointer: fine)').matches) {
     plot.addEventListener('pointermove', (e) => {
@@ -99,22 +145,15 @@ export function renderHeroMap(plot, legend, caption, resources, { reducedMotion 
       plot.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
     });
   }
-  const scale = plot.querySelector('[data-hero-scale] span');
-  if (scale) scale.style.width = `${mileWidthPct.toFixed(2)}%`;
-  plot.style.setProperty('--mile', `${mileWidthPct.toFixed(2)}%`);
 
-  const used = new Set(points.map((p) => p.cat));
+  const used = new Set(first.points.map((p) => p.cat));
   if (legend) {
     legend.innerHTML = CATEGORIES.filter((c) => used.has(c.id))
-      .map((c) => `<li style="--c:${c.color}"><span class="hero-map__key" aria-hidden="true"></span>${esc(c.label)}</li>`).join('');
+      .map((c) => `<li style="--c:${c.color}"><span class="hero-map__key" aria-hidden="true"></span>${esc(c.label)}</li>`).join('')
+      + (first.links.length ? '<li class="hero-map__key-line"><span aria-hidden="true"></span>Same organization</li>' : '');
   }
-  const places = new Set(points.map((p) => p.id)).size;
-  if (caption) caption.textContent = `${pluralize(points.length, 'checked location')} from ${pluralize(places, 'place')} in this directory.`;
-
-  if (!reducedMotion) {
-    plot.classList.add('is-arriving');
-    setTimeout(() => plot.classList.remove('is-arriving'), 2600);
-  }
+  const places = new Set(first.points.map((p) => p.id)).size;
+  if (caption) caption.textContent = `${pluralize(first.points.length, 'checked location')} from ${pluralize(places, 'place')} in this directory, placed by their real coordinates.`;
 }
 
 /** Plain, verifiable numbers about the directory — no live-looking counters. */
