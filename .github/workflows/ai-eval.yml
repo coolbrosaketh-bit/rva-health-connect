@@ -1,0 +1,36 @@
+name: AI screen evaluation
+# Runs only when started by hand (Actions tab → "AI screen evaluation" → Run workflow).
+# Needs the repository secret ANTHROPIC_API_KEY. The key stays in GitHub; the site never sees it.
+on:
+  workflow_dispatch:
+    inputs:
+      datasets:
+        description: Datasets to score (comma-separated)
+        default: challenge3,challenge2,main
+      label:
+        description: Label for this run
+        default: first run
+permissions:
+  contents: write
+concurrency: ai-eval
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Score rules vs AI vs hybrid
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node evals/ai-run.mjs --datasets "${{ inputs.datasets }}" --label "${{ inputs.label }}"
+      - name: Save results to the repo (they appear in /lab)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evals/ai-runs
+          git commit -m "AI screen evaluation: ${{ inputs.label }}" || echo "No changes"
+          git push
