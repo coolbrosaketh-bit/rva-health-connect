@@ -34,7 +34,15 @@ Rules:
 3. Coordinates come from the [US Census geocoder](https://geocoding.geo.census.gov/geocoder/), using the listed street address.
 4. If you can’t confirm a listing is still operating, set `status: 'unconfirmed'` with a `note`. It stays in the list with a warning and is kept off the map.
 
-`npm test` validates every record: required fields, known categories, phone and URL formats, dates, sources, and that every coordinate falls inside Greater Richmond.
+`npm test` validates every record: required fields, known categories, phone and URL formats, dates, sources, and that every coordinate falls inside Greater Richmond. Every record is also checked against a JSON Schema ([`data/schema/resource.schema.json`](data/schema/resource.schema.json)), which rejects misspelled fields and wrong value types.
+
+### Structured fields
+
+Listings also carry structured fields that software can filter on: who each service sees (`serves`), walk-ins (`walkIn`), whether an appointment is needed, languages, ride help, 24/7 lines, opening hours as data (`openHours`) and nearby bus routes (`transit`). They follow one rule: `true` = verified yes, `false` = verified no, `null` or missing = not verified. They are only filled in from what the listing's own sources say, and `verification.structured` records how and when. `npm test` fails if `openHours` disagrees with the written `hours`.
+
+### Generated JSON
+
+[`data/resources.json`](data/resources.json) is generated from `resources.js` for tools that aren't the browser. After editing a listing, run `npm run build:data`; `npm test` fails if the JSON is out of date.
 
 ### Corrections made in this version (checked November 19, 2026)
 
@@ -70,6 +78,7 @@ assets/
     lib/                   Pure logic, no DOM — unit tested in Node
       search.js            Tokenizing, synonyms, scoring, filtering, sorting
       geo.js               Distances, which listings are mappable
+      hours.js             Parses written hours into data; open-at checks
       format.js            Escaping, phone/tel links, dates, directions URLs
       url.js               Filters ↔ query string
       store.js             Minimal observable store
@@ -79,12 +88,17 @@ assets/
   fonts/                   Atkinson Hyperlegible Next (self-hosted, OFL)
   img/                     Favicon, touch icons, social preview
 vendor/                    Leaflet 1.9.4 and Leaflet.markercluster 1.5.3 (pinned, with licenses)
-tests/                     Node test runner: data validation + search/filter logic
+data/
+  resources.json           Generated copy of the listings (don't edit by hand)
+  schema/                  JSON Schema every listing must pass
+scripts/build-data.mjs     Writes data/resources.json from resources.js
+tests/                     Node test runner: data, schema, hours, search/filter logic
+docs/PROGRESS.md           Build log for the AI navigator project
 ```
 
 ### Design decisions
 
-- **No framework, no build step.** The app is ~15 resources and a handful of views; native ES modules, `<dialog>` and CSS grid cover it with zero runtime dependencies beyond the map. It deploys to GitHub Pages as-is.
+- **No framework, no build step.** The app is ~15 resources and a handful of views; native ES modules, `<dialog>` and CSS grid cover it with zero runtime dependencies beyond the map. It deploys to GitHub Pages as-is. The only package (Ajv, for schema checks) is a development dependency used by the tests, never shipped to visitors.
 - **Data is separate from presentation.** The UI is generated from `resources.js`, so updating a phone number never means touching HTML.
 - **State → render.** A tiny store holds the search/filter state; the list, chips, map and URL all render from it. Cards are only re-rendered when the visible set changes, so keyboard focus is never lost.
 - **The map is progressive.** Leaflet loads only when the map is about to be seen. If the script or tiles fail (offline, blocked network), the map shows a clear error with *Try again* and *Use the list*, and the tile layer falls back from CARTO to openstreetmap.org first. The list never depends on the map.
@@ -100,8 +114,10 @@ Built to WCAG 2.2 AA: semantic landmarks and heading order, a skip link, visible
 ES modules need to be served over HTTP (opening `index.html` from disk won’t work):
 
 ```bash
+npm install        # once: installs the schema validator used by the tests
 npm start          # python3 -m http.server 8000 → http://localhost:8000
-npm test           # validates data + search logic (Node 18+)
+npm test           # validates data, schema, hours and search logic (Node 20+)
+npm run build:data # regenerate data/resources.json after editing listings
 ```
 
 ## Deploy (GitHub Pages)
@@ -112,7 +128,7 @@ The site is static and uses only relative paths, so it works under `/rva-health-
 2. In **Settings → Pages**, set **Source** to *Deploy from a branch*, branch `main`, folder `/ (root)` (this is likely already set).
 3. The `.nojekyll` file tells Pages to serve every file as-is.
 
-A GitHub Actions workflow (`.github/workflows/test.yml`) runs `npm test` on every push and pull request.
+A GitHub Actions workflow (`.github/workflows/test.yml`) runs `npm ci` and `npm test` on every push and pull request.
 
 ## Credits and licenses
 
