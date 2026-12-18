@@ -2,6 +2,18 @@
 
 What shipped, newest first, with a plain-language explanation of how each piece works.
 
+## 2026-12-18 (afternoon): AI check pipeline, freshness checker, live layer
+
+**AI emergency check (measured, not live).** Blind set 3 (32 emergencies, 22 calm requests that mention alarming words) was written without looking at the rules and committed on its own before any AI code existed. The live rules caught 26 of 32 emergencies (81%, 95% CI 65–91%) with 3 false alarms in 22; the misses were a pill overdose, a seizure, three heavy-bleeding cases and a broken leg. `evals/ai-run.mjs` scores rules alone, a model alone and rules + model on the same scenarios; the model's unreadable replies count as alarms (fail safe). It runs on GitHub Actions with the API key as a repository secret, and results appear in `/lab`. Nothing typed on the site is sent anywhere.
+
+**Freshness checker.** On the 1st of each month a GitHub Action re-reads every page each listing was verified against. It fingerprints only the phone numbers on each page (whole pages change for harmless reasons), and opens an issue listing broken pages, listings whose numbers no longer appear on their sources, numbers that changed since last month, and listings not re-checked in 90 days. It never edits a listing.
+
+**Live layer.** The hero map now shows which places are open right now, in Richmond time whatever the visitor's time zone, using the listings' structured hours; it updates every minute. A 24/7 crisis phone line doesn't make an office count as open. ⌘K / Ctrl+K (or the header's Search button) opens a command palette with instant results and live open/closed badges. The navigator sits on the dark "console" treatment.
+
+**Files:** `evals/scenarios/challenge3.js`, `evals/ai/screen.mjs`, `evals/ai-run.mjs`, `.github/workflows/ai-eval.yml`, `lab/ai.js`, `scripts/check-sources.mjs`, `.github/workflows/freshness.yml`, `assets/js/ui/hero-map.js`, `assets/js/ui/palette.js`, `assets/css/identity.css`; tests in `tests/ai-screen.test.mjs`, `tests/check-sources.test.mjs`, `tests/hero-map.test.mjs`.
+
+**Check:** add `ANTHROPIC_API_KEY` under GitHub → Settings → Secrets and variables → Actions, then run "AI screen evaluation" from the Actions tab. Run "Listing freshness check" once by hand to create the first fingerprints.
+
 ## 2026-12-18: Visual redesign
 
 **What shipped:** a new visual identity. Deep forest-night sections (arrival, verification, urgent help, footer) alternate with sage paper sections where people search and compare. Headlines use Instrument Serif; everything people read closely stays in Atkinson Hyperlegible Next, a typeface the Braille Institute designed for low-vision readers. Both fonts are self-hosted, so there's still no third-party tracking.
