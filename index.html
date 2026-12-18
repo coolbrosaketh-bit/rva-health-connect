@@ -6,7 +6,7 @@
   <title>RVA Health Connect — Free and low-cost health care in Richmond, VA</title>
   <meta name="description" content="Find free and low-cost clinics, dental care, mental health support, prescription help, food and Medicaid in Richmond, Virginia. Every listing is checked against official sources.">
   <link rel="canonical" href="https://coolbrosaketh-bit.github.io/rva-health-connect/">
-  <meta name="theme-color" content="#123f31">
+  <meta name="theme-color" content="#0c2920">
   <meta name="color-scheme" content="light">
 
   <meta property="og:type" content="website">
@@ -25,10 +25,12 @@
   <link rel="manifest" href="site.webmanifest">
 
   <link rel="preload" href="assets/fonts/ahn-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/map.css">
+  <link rel="stylesheet" href="assets/css/identity.css">
   <link rel="stylesheet" href="assets/css/print.css" media="print">
   <link rel="modulepreload" href="assets/js/main.js">
 
@@ -99,9 +101,10 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__glow" aria-hidden="true"></div>
       <div class="wrap hero__grid">
         <div class="hero__copy">
-          <h1 class="hero__title" id="hero-title">Free and low‑cost health care in Richmond.</h1>
+          <h1 class="hero__title" id="hero-title">Free and low&#8209;cost health care in Richmond.</h1>
           <p class="hero__lede">Clinics, dental care, mental health support, prescriptions and food help for people with little or no insurance — with the phone number, directions and rules for each place.</p>
           <form class="hero-search" role="search" aria-label="Search for care" data-hero-search>
             <label class="hero-search__label" for="hero-q">Search by what you need, a clinic name or a ZIP code</label>
@@ -117,24 +120,25 @@
           </button>
         </div>
 
-        <aside class="hero__trust" aria-labelledby="trust-title">
-          <h2 id="trust-title">How listings are checked</h2>
-          <ul class="trust-list">
-            <li>
-              <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>
-              <span>Phone numbers, addresses and eligibility rules are compared with each organization’s own site or a government directory.</span>
-            </li>
-            <li>
-              <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></svg>
-              <span>Every listing shows when it was last checked. <strong>This update: <time datetime="2026-11-19" data-reviewed>November 19, 2026</time>.</strong></span>
-            </li>
-            <li>
-              <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-              <span>No ads, accounts or tracking. Places you save stay on your device.</span>
-            </li>
-          </ul>
-        </aside>
-        <div class="route" data-route role="group" aria-labelledby="route-title">
+        <figure class="hero-map" aria-labelledby="hero-map-caption">
+          <div class="hero-map__plot" data-hero-map>
+            <div class="hero-map__scale" data-hero-scale aria-hidden="true"><span></span>1 mile</div>
+          </div>
+          <figcaption class="hero-map__caption" id="hero-map-caption">
+            <span data-hero-map-count>Every pin is a checked location from this directory.</span> Select one to see how to get started there.
+          </figcaption>
+          <ul class="hero-map__legend" data-hero-legend aria-label="Map key"></ul>
+        </figure>
+      </div>
+
+      <div class="wrap">
+        <dl class="hero-facts" data-hero-facts></dl>
+      </div>
+    </section>
+
+    <section class="choose" aria-labelledby="route-title">
+      <div class="wrap">
+          <div class="route" data-route role="group" aria-labelledby="route-title">
           <div class="route__head">
             <h2 class="route__title" id="route-title">What do you need help with?</h2>
             <button class="route__unsure" type="button" data-action="open-guide">
@@ -224,7 +228,38 @@
       </div>
     </section>
 
-    <section class="section section--rule" id="coverage" aria-labelledby="coverage-title">
+    <section class="verify" id="verify" aria-labelledby="verify-title">
+      <div class="wrap verify__grid">
+        <div class="verify__statement">
+          <h2 class="verify__title" id="verify-title">A wrong phone number is a closed door.</h2>
+          <p class="verify__lede">Someone without insurance may get one free afternoon to make calls. If the number is dead or the clinic stopped taking new patients, that afternoon is gone. So every listing is checked against official sources before it goes up, and it says when.</p>
+        </div>
+        <ul class="verify__list">
+          <li>
+            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <h3>Checked at the source</h3>
+            <p>Phone numbers, addresses and who-can-go rules are compared with each organization’s own site, a government directory or 211 Virginia.</p>
+          </li>
+          <li>
+            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></svg>
+            <h3>Dated and linked</h3>
+            <p>Every listing shows the day it was last checked and links to the pages it was checked against. This update: <time datetime="2026-11-19" data-reviewed>November 19, 2026</time>.</p>
+          </li>
+          <li>
+            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            <h3>Honest when unsure</h3>
+            <p>If we can’t confirm a place is still open, it’s labeled and kept off the map, so nobody is sent to a door that won’t open.</p>
+          </li>
+          <li>
+            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+            <h3>Nothing to sign up for</h3>
+            <p>No ads, accounts or tracking. Places you save stay on your device, and your location never leaves it.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section coverage-band" id="coverage" aria-labelledby="coverage-title">
       <div class="wrap coverage">
         <div>
           <h2 class="section__title" id="coverage-title">You may qualify for health coverage at no cost.</h2>
@@ -354,7 +389,7 @@
           </ul>
         </div>
       </div>
-      <p class="site-footer__legal">Map data © OpenStreetMap contributors, map tiles © CARTO. Typeface: Atkinson Hyperlegible Next by the Braille Institute.</p>
+      <p class="site-footer__legal">Map data and tiles © OpenStreetMap contributors. Typefaces: Atkinson Hyperlegible Next by the Braille Institute, and Instrument Serif.</p>
     </div>
   </footer>
 

@@ -16,6 +16,7 @@ import { renderResults, markSelected } from './ui/results.js';
 import { renderDetail, shareResource, copyText, printDetail } from './ui/detail.js';
 import { createGuide } from './ui/guide.js';
 import { createNavigator } from './ui/navigator.js';
+import { renderHeroMap, renderHeroFacts } from './ui/hero-map.js';
 import { createMap } from './map/map.js';
 
 prepareResources(RESOURCES);
@@ -466,6 +467,18 @@ document.addEventListener('keydown', (e) => {
   $('#q').focus();
 });
 
+/* ---------- Header: solid once the page scrolls ---------- */
+function initHeaderScroll() {
+  const header = $('.site-header');
+  if (!header) return;
+  const mark = document.createElement('div');
+  mark.setAttribute('aria-hidden', 'true');
+  mark.style.cssText = 'position:absolute;top:0;height:1px;width:1px';
+  document.body.prepend(mark);
+  new ResizeObserver(() => document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`)).observe(header);
+  new IntersectionObserver(([e]) => header.classList.toggle('is-scrolled', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' }).observe(mark);
+}
+
 /* ---------- Layout observers ---------- */
 // Keep the sticky toolbar height available to CSS (map height, scroll padding).
 new ResizeObserver(([entry]) => {
@@ -490,4 +503,12 @@ $$('[data-reviewed]').forEach((el) => { el.textContent = formatDate(DATA_REVIEWE
 initSelects();
 renderRoute();
 renderLimits();
+try {
+  renderHeroMap($('[data-hero-map]'), $('[data-hero-legend]'), $('[data-hero-map-count]'), RESOURCES, { reducedMotion: reducedMotion.matches });
+  renderHeroFacts($('[data-hero-facts]'), RESOURCES, DATA_REVIEWED);
+} catch (err) {
+  // The hero map is decoration on top of a working directory; never let it stop the page.
+  console.error(err);
+}
+initHeaderScroll();
 render(store.get(), null, null);

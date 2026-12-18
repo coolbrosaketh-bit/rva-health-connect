@@ -2,9 +2,8 @@
  * Interactive map (Leaflet + OpenStreetMap data).
  *
  * - Leaflet is vendored and loaded lazily the first time the map is shown.
- * - Tiles come from CARTO (OpenStreetMap data); if they fail, we fall back to
- *   openstreetmap.org tiles, then to a clear error state. The list never
- *   depends on the map.
+ * - Tiles come from openstreetmap.org (no API key); if they fail, the map shows a
+ *   clear error state. The list never depends on the map.
  * - Only confirmed, physical locations are pinned (see lib/geo.js).
  */
 import { CATEGORY_BY_ID, CATEGORIES } from '../data/taxonomy.js';
@@ -15,12 +14,10 @@ import { categoryTags, costBadge, callButton, directionsButton } from '../ui/ren
 
 const RICHMOND = [37.5407, -77.436];
 const OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+// CARTO's free basemaps began answering with an "API KEY REQUIRED" image instead of an
+// error, so the fallback never fired. OpenStreetMap's own tiles need no key; they are
+// toned to match the site in map.css.
 const TILE_PROVIDERS = [
-  {
-    name: 'CARTO Voyager',
-    url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-    options: { subdomains: 'abcd', maxZoom: 19, attribution: `${OSM_ATTR} &copy; <a href="https://carto.com/attributions">CARTO</a>` },
-  },
   {
     name: 'OpenStreetMap',
     url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',

@@ -1,0 +1,121 @@
+/**
+ * Hero "system map": every confirmed, physical location in the directory drawn as a
+ * station pin on a projected plan of Richmond. Built only from the listings' own
+ * verified coordinates — no basemap, no invented geography. Neighborhood labels come
+ * from the locations' `area` field. Pins are real buttons that open the listing.
+ */
+import { CATEGORY_BY_ID, CATEGORIES } from '../data/taxonomy.js';
+import { esc, formatDate, pluralize } from '../lib/format.js';
+import { mappableLocations } from '../lib/geo.js';
+
+const MILES_PER_DEG_LAT = 69.0;
+
+/** Projects lat/lng into 0–100% boxes with equal scale on both axes. Exported for tests. */
+export function projectPoints(points, { pad = 0.14, aspect = 1.25 } = {}) {
+  const lats = points.map((p) => p.lat);
+  const lngs = points.map((p) => p.lng);
+  const midLat = (Math.min(...lats) + Math.max(...lats)) / 2;
+  const k = Math.cos((midLat * Math.PI) / 180); // shrink longitude to true distance
+  const xs = lngs.map((l) => l * k);
+  let [x0, x1] = [Math.min(...xs), Math.max(...xs)];
+  let [y0, y1] = [Math.min(...lats), Math.max(...lats)];
+  // Pad, then grow the shorter side so the box matches the plot's aspect ratio.
+  let w = (x1 - x0) * (1 + pad * 2) || 0.01;
+  let h = (y1 - y0) * (1 + pad * 2) || 0.01;
+  if (w / h < aspect) w = h * aspect; else h = w / aspect;
+  const cx = (x0 + x1) / 2;
+  const cy = (y0 + y1) / 2;
+  x0 = cx - w / 2; y1 = cy + h / 2;
+  return {
+    points: points.map((p, i) => ({ ...p, x: ((xs[i] - x0) / w) * 100, y: ((y1 - p.lat) / h) * 100 })),
+    // Height of one mile as a share of the plot's width, for the scale bar.
+    mileWidthPct: (1 / MILES_PER_DEG_LAT / w) * 100,
+  };
+}
+
+export function heroPoints(resources) {
+  const out = [];
+  for (const r of resources) {
+    mappableLocations(r).forEach((l, locIndex) => {
+      out.push({ id: r.id, name: r.name, cat: r.categories[0], label: l.label, street: l.street, area: l.area, lat: l.lat, lng: l.lng, locIndex });
+    });
+  }
+  return out;
+}
+
+export function renderHeroMap(plot, legend, caption, resources, { reducedMotion = false } = {}) {
+  if (!plot) return;
+  const raw = heroPoints(resources);
+  if (!raw.length) { plot.closest('.hero-map')?.setAttribute('hidden', ''); return; }
+  const { points, mileWidthPct } = projectPoints(raw);
+
+  // Neighborhood labels at the centre of the pins in each named area.
+  const areas = new Map();
+  for (const p of points) {
+    if (!p.area) continue;
+    const a = areas.get(p.area) || { n: 0, x: 0, y: 0 };
+    a.n += 1; a.x += p.x; a.y += p.y;
+    areas.set(p.area, a);
+  }
+  // Busiest areas first; skip a label that would sit on top of one already placed.
+  const placed = [];
+  const labels = [...areas]
+    .map(([name, a]) => ({ name, n: a.n, x: a.x / a.n, y: a.y / a.n }))
+    .sort((a, b) => b.n - a.n || a.name.length - b.name.length)
+    .filter((l) => {
+      const clash = placed.some((p) => Math.abs(p.x - l.x) < 16 && Math.abs(p.y - l.y) < 9);
+      if (!clash) placed.push(l);
+      return !clash;
+    });
+  const areaHtml = labels.map(({ name, x, y }) => {
+    // Put the label on whichever side has more room.
+    const below = y < 75;
+    return `<span class="hero-map__area" style="left:${x.toFixed(2)}%; top:${y.toFixed(2)}%" data-side="${below ? 'below' : 'above'}" aria-hidden="true">${esc(name)}</span>`;
+  }).join('');
+
+  // Draw pins west→east so the arrival sweeps across the city.
+  const order = [...points].sort((a, b) => a.x - b.x);
+  const pinHtml = order.map((p, i) => {
+    const c = CATEGORY_BY_ID[p.cat];
+    const where = [p.label !== p.name ? p.label : '', p.street].filter(Boolean).join(', ');
+    return `
+      <button class="hero-pin" type="button" data-open="${esc(p.id)}" data-edge="${p.x > 72 ? 'right' : 'left'}"
+        style="left:${p.x.toFixed(2)}%; top:${p.y.toFixed(2)}%; --c:${c.color}; --i:${i}"
+        aria-label="${esc(p.name)}${where ? `, ${esc(where)}` : ''}. ${esc(c.label)}. Open details.">
+        <span class="hero-pin__dot" aria-hidden="true"></span>
+        <span class="hero-pin__tip" aria-hidden="true"><strong>${esc(p.name)}</strong>${where ? `<span>${esc(where)}</span>` : ''}</span>
+      </button>`;
+  }).join('');
+
+  plot.insertAdjacentHTML('beforeend', `<div class="hero-map__areas">${areaHtml}</div>${pinHtml}`);
+  const scale = plot.querySelector('[data-hero-scale] span');
+  if (scale) scale.style.width = `${mileWidthPct.toFixed(2)}%`;
+  plot.style.setProperty('--mile', `${mileWidthPct.toFixed(2)}%`);
+
+  const used = new Set(points.map((p) => p.cat));
+  if (legend) {
+    legend.innerHTML = CATEGORIES.filter((c) => used.has(c.id))
+      .map((c) => `<li style="--c:${c.color}"><span class="hero-map__key" aria-hidden="true"></span>${esc(c.label)}</li>`).join('');
+  }
+  const places = new Set(points.map((p) => p.id)).size;
+  if (caption) caption.textContent = `${pluralize(points.length, 'checked location')} from ${pluralize(places, 'place')} in this directory.`;
+
+  if (!reducedMotion) {
+    plot.classList.add('is-arriving');
+    setTimeout(() => plot.classList.remove('is-arriving'), 2600);
+  }
+}
+
+/** Plain, verifiable numbers about the directory — no live-looking counters. */
+export function renderHeroFacts(el, resources, reviewed) {
+  if (!el) return;
+  const mapped = resources.reduce((n, r) => n + mappableLocations(r).length, 0);
+  const free = resources.filter((r) => r.cost === 'free').length;
+  const facts = [
+    [String(resources.length), 'places, each checked by hand'],
+    [String(mapped), 'locations you can walk into'],
+    [String(free), 'that are free to use'],
+    [formatDate(reviewed, { short: true }), 'last full review'],
+  ];
+  el.innerHTML = facts.map(([n, label]) => `<div class="hero-facts__item"><dt>${esc(label)}</dt><dd>${esc(n)}</dd></div>`).join('');
+}
