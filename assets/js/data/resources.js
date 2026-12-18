@@ -47,7 +47,7 @@
  *                      when the structured fields were filled in.
  */
 
-export const DATA_REVIEWED = '2026-11-19';
+export const DATA_REVIEWED = '2026-12-17';
 
 export const RESOURCES = [
   {
@@ -293,6 +293,109 @@ export const RESOURCES = [
   },
 
   {
+    id: 'cahn-bermuda',
+    name: 'Bermuda Medical Center',
+    org: 'Capital Area Health Network (CAHN)',
+    kind: 'Community health center',
+    categories: ['medical'],
+    cost: 'sliding',
+    costNote: 'CAHN offers a sliding fee scale and care regardless of ability to pay. Accepts Medicare, Medicaid and most insurance.',
+    accepts: { uninsured: true, medicaid: true, private: true },
+    access: 'in-person',
+    transportAssistance: true,
+    summary:
+      'A Capital Area Health Network primary care clinic in Chesterfield County, with fees on a sliding scale. Open until 6 p.m. on weekdays.',
+    services: [
+      'Primary care',
+      'Rides to appointments for CAHN patients within 12 miles, whatever insurance they have — ask when you book',
+    ],
+    eligibility: [
+      'Open to everyone: CAHN accepts Medicare, Medicaid and most insurance',
+      'Sliding fee scale and care regardless of ability to pay',
+    ],
+    howToStart: ['Call (804) 780-0840 (one number for all CAHN locations) or book an appointment online.'],
+    phone: '(804) 780-0840',
+    website: 'https://cahealthnet.org/locations/bermuda-medical-center/',
+    locations: [
+      {
+        label: 'Bermuda Medical Center',
+        street: '2740 Bensley Commons Blvd',
+        city: 'Richmond',
+        zip: '23237',
+        area: 'Chesterfield County',
+        lat: 37.42427,
+        lng: -77.440109,
+        hours: ['Mon–Fri 9 a.m.–6 p.m.'],
+        openHours: [{ service: null, days: ['mon', 'tue', 'wed', 'thu', 'fri'], open: '09:00', close: '18:00' }],
+      },
+    ],
+    tags: ['cahn', 'fqhc', 'community health center', 'primary care', 'chesterfield', 'bensley', 'sliding scale', 'transportation'],
+    verification: {
+      status: 'confirmed',
+      checked: '2026-12-17',
+      structured: { method: 'source-check', date: '2026-12-17' },
+      sources: [
+        { label: 'CAHN — Bermuda Medical Center', url: 'https://cahealthnet.org/locations/bermuda-medical-center/' },
+        { label: 'CAHN — Home page (fees, insurance, transportation)', url: 'https://cahealthnet.org/' },
+        { label: 'Henrico County — Primary care for patients with Medicaid, Medicare or who are uninsured', url: 'https://henrico.us/health/primary-care/' },
+      ],
+    },
+  },
+
+  {
+    id: 'cahn-pediatrics',
+    name: 'Pediatrics Medical Center',
+    org: 'Capital Area Health Network (CAHN)',
+    kind: 'Community health center for children',
+    categories: ['medical'],
+    cost: 'sliding',
+    costNote: 'Uninsured families and families facing economic hardship can use CAHN’s sliding-fee scale. Accepts all insurance, including Medicaid.',
+    accepts: { uninsured: true, medicaid: true, private: true },
+    access: 'in-person',
+    serves: { medical: { adults: false, children: true } },
+    transportAssistance: true,
+    summary:
+      'CAHN’s children’s clinic on the St. Mary’s Hospital campus, caring for kids from infancy through adolescence, with a sliding-fee scale for uninsured families.',
+    services: [
+      'Primary care for children, from infancy through adolescence',
+      'Rides to appointments for CAHN patients within 12 miles, whatever insurance they have — ask when you book',
+    ],
+    eligibility: [
+      'Children from infancy through adolescence',
+      'Accepts all insurance, including Medicaid and Medicare',
+      'Sliding-fee scale for uninsured patients and families with economic hardship',
+    ],
+    howToStart: ['Call (804) 780-0840 (one number for all CAHN locations) or book an appointment online.'],
+    phone: '(804) 780-0840',
+    website: 'https://cahealthnet.org/locations/pediatrics/',
+    locations: [
+      {
+        label: 'Pediatrics Medical Center',
+        street: '5855 Bremo Rd, Suite 302',
+        city: 'Richmond',
+        zip: '23226',
+        area: 'St. Mary’s Hospital campus',
+        lat: 37.584003,
+        lng: -77.513624,
+        hours: ['Mon–Fri 8 a.m.–5 p.m.'],
+        openHours: [{ service: null, days: ['mon', 'tue', 'wed', 'thu', 'fri'], open: '08:00', close: '17:00' }],
+        notes: 'Henrico County’s directory lists shorter Friday hours (9 a.m.–2 p.m.). Call before a Friday visit.',
+      },
+    ],
+    tags: ['cahn', 'fqhc', 'community health center', 'pediatrics', 'pediatrician', 'children', 'kids', 'baby', 'teens', 'sliding scale', 'st marys', 'transportation'],
+    verification: {
+      status: 'confirmed',
+      checked: '2026-12-17',
+      structured: { method: 'source-check', date: '2026-12-17' },
+      sources: [
+        { label: 'CAHN — Pediatrics Medical Center', url: 'https://cahealthnet.org/locations/pediatrics/' },
+        { label: 'CAHN — Home page (fees, insurance, transportation)', url: 'https://cahealthnet.org/' },
+        { label: 'Henrico County — Primary care for patients with Medicaid, Medicare or who are uninsured', url: 'https://henrico.us/health/primary-care/' },
+      ],
+    },
+  },
+
+  {
     id: 'daily-planet',
     name: 'Daily Planet Health Services',
     kind: 'Community health center',
@@ -435,6 +538,97 @@ export const RESOURCES = [
   },
 
   {
+    id: 'rchd-clinics',
+    name: 'Richmond and Henrico Health District Clinics',
+    aka: ['Richmond City Health District', 'RCHD', 'Richmond Health Department', 'Henrico Health Department'],
+    org: 'Virginia Department of Health',
+    kind: 'Public health clinics',
+    categories: ['medical'],
+    cost: 'sliding',
+    costNote: 'The health district says its STI and HIV services are offered to anyone, with cost on a sliding scale based on what you can pay. Ask about the cost of other services when you call.',
+    accepts: { uninsured: true, medicaid: true, private: true },
+    access: 'in-person',
+    appointmentRequired: true,
+    summary:
+      'Public health clinics run by the Richmond and Henrico health districts for STI testing, family planning, immunizations and tuberculosis care, open to insured and uninsured people and to teens.',
+    services: [
+      'STI testing',
+      'PrEP to prevent HIV (Downtown and Henrico East clinics)',
+      'Family planning',
+      'Immunizations',
+      'Pregnancy testing at some clinics — ask when you call',
+      'Tuberculosis testing and treatment (Downtown and Henrico West clinics)',
+    ],
+    eligibility: [
+      'Available to insured, uninsured and underinsured residents, the general public and teens',
+      'PrEP is offered to Virginia residents',
+    ],
+    howToStart: [
+      'Call the clinic to make an appointment: Downtown or Mosby (804) 205-3500, Henrico East (804) 652-3190, Henrico West (804) 501-4651.',
+    ],
+    phone: '(804) 205-3500',
+    website: 'https://www.vdh.virginia.gov/richmond-city/clinical-services/',
+    links: [{ label: 'STI and HIV services', url: 'https://vdh.virginia.gov/richmond-city/stihiv-prevention-program' }],
+    locations: [
+      {
+        label: 'Downtown Clinic',
+        street: '400 E Cary St',
+        city: 'Richmond',
+        zip: '23219',
+        area: 'Downtown',
+        lat: 37.54005,
+        lng: -77.441511,
+        phone: '(804) 205-3500',
+        notes: 'The front entrance is on Main Street.',
+      },
+      {
+        label: 'Mosby Resource Center',
+        street: '1536 Coalter St',
+        city: 'Richmond',
+        zip: '23223',
+        area: 'East End',
+        lat: 37.547347,
+        lng: -77.418996,
+        phone: '(804) 205-3500',
+        hours: ['Wed 9 a.m.–4:30 p.m.'],
+        openHours: [{ service: null, days: ['wed'], open: '09:00', close: '16:30' }],
+        notes: 'Clinical hours for STI testing and family planning.',
+      },
+      {
+        label: 'Henrico East Clinic',
+        street: '1400 N Laburnum Ave',
+        city: 'Richmond',
+        zip: '23223',
+        area: 'Eastern Henrico',
+        lat: 37.564533,
+        lng: -77.37755,
+        phone: '(804) 652-3190',
+      },
+      {
+        label: 'Henrico West Clinic',
+        street: '8600 Dixon Powers Dr',
+        city: 'Henrico',
+        zip: '23228',
+        area: 'Western Henrico',
+        lat: 37.628358,
+        lng: -77.509645,
+        phone: '(804) 501-4651',
+      },
+    ],
+    tags: ['health department', 'public health', 'sti', 'std', 'testing', 'hiv', 'prep', 'family planning', 'birth control', 'immunizations', 'vaccines', 'shots', 'tb', 'tuberculosis', 'pregnancy test', 'teens', 'henrico', 'downtown', 'east end'],
+    verification: {
+      status: 'confirmed',
+      checked: '2026-12-17',
+      structured: { method: 'source-check', date: '2026-12-17' },
+      sources: [
+        { label: 'Virginia Department of Health — Richmond City Health District clinical services', url: 'https://www.vdh.virginia.gov/richmond-city/clinical-services/' },
+        { label: 'Virginia Department of Health — STI and HIV services', url: 'https://vdh.virginia.gov/richmond-city/stihiv-prevention-program' },
+        { label: 'CDC GetTested — Richmond City Health District', url: 'https://gettested.cdc.gov/organizations/richmond-city-health-district' },
+      ],
+    },
+  },
+
+  {
     id: 'rbha',
     name: 'Richmond Behavioral Health Authority',
     aka: ['RBHA', 'RBH'],
@@ -491,6 +685,127 @@ export const RESOURCES = [
       sources: [
         { label: 'RBHA — Your go-to guide for RBHA services (PDF)', url: 'https://www.rbha.org/resources/docs/Your%20go-to%20guide%20for%20RBHA%20Services.pdf' },
         { label: '211 Virginia — RBHA Rapid Access', url: 'https://search.211virginia.org/search/f168f3c0-bf79-57df-b872-6beb3bdb0631' },
+      ],
+    },
+  },
+
+  {
+    id: 'hamhds',
+    name: 'Henrico Area Mental Health & Developmental Services',
+    aka: ['HAMHDS', 'Henrico CSB', 'Henrico Mental Health'],
+    kind: 'Public mental health and substance use services',
+    categories: ['mental'],
+    cost: 'sliding',
+    costNote: 'Sliding-scale fees. Accepts Medicaid, Medicare, private insurance and self-pay. Call for fee information.',
+    accepts: { uninsured: true, medicaid: true, private: true },
+    access: 'in-person',
+    summary:
+      'The public provider of mental health, substance use and developmental disability services for Henrico, Charles City and New Kent counties, with 24/7 emergency services.',
+    services: [
+      '24/7 emergency services for a mental health or substance use crisis',
+      'Same Day Access for new mental health and substance use services',
+      'Mental health and substance use treatment',
+      'Developmental services and the Infant and Toddler Connection for young children',
+    ],
+    eligibility: ['Serves people in Henrico, Charles City and New Kent counties'],
+    howToStart: [
+      'For new mental health or substance use services, call Access Services at (804) 727-8515 and ask about Same Day Access.',
+      'In a crisis, call (804) 727-8484 at any time.',
+    ],
+    phone: '(804) 727-8515',
+    phones: [
+      { label: '24/7 emergency services', number: '(804) 727-8484', urgent: true },
+      { label: 'Main office', number: '(804) 727-8500' },
+      { label: 'Developmental services intake', number: '(804) 727-8546' },
+    ],
+    website: 'https://henrico.gov/mhds/',
+    locations: [
+      {
+        label: 'Woodman Road main office',
+        street: '10299 Woodman Rd',
+        city: 'Glen Allen',
+        zip: '23060',
+        area: 'Northern Henrico',
+        lat: 37.654639,
+        lng: -77.494289,
+        hours: ['Office: Mon–Fri 8:30 a.m.–5 p.m.', 'Crisis line: 24 hours, every day'],
+        openHours: [
+          { service: 'office', days: ['mon', 'tue', 'wed', 'thu', 'fri'], open: '08:30', close: '17:00' },
+          { service: 'crisis-line', days: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'], open: '00:00', close: '24:00' },
+        ],
+      },
+    ],
+    tags: ['crisis', 'mental health', 'counseling', 'therapy', 'psychiatry', 'substance use', 'addiction', 'recovery', 'same day', 'csb', 'developmental disability', 'henrico', 'glen allen'],
+    verification: {
+      status: 'confirmed',
+      checked: '2026-12-17',
+      structured: { method: 'source-check', date: '2026-12-17' },
+      sources: [
+        { label: 'Henrico County — Mental Health & Developmental Services', url: 'https://henrico.gov/mhds/' },
+        { label: 'Henrico County — FY26 Emergency Services program description', url: 'https://henrico.gov/assets/FY26-MH-Emergency-Services-Program-Description.docx' },
+        { label: 'Senior Navigator — Henrico Area Mental Health and Developmental Services', url: 'https://seniornavigator.org/node/28940' },
+      ],
+    },
+  },
+
+  {
+    id: 'chesterfield-mhss',
+    name: 'Chesterfield Mental Health Support Services',
+    aka: ['MHSS', 'Chesterfield Community Services Board', 'Chesterfield CSB'],
+    kind: 'Public mental health and substance use services',
+    categories: ['mental'],
+    cost: 'varies',
+    costNote: 'Crisis calls are free. Ask Access Services about fees for other services.',
+    accepts: { uninsured: null, medicaid: null, private: null },
+    access: 'in-person',
+    serves: { mental: { adults: true, children: true } },
+    walkIn: { mental: true },
+    appointmentRequired: false,
+    summary:
+      'Chesterfield County’s public provider of mental health, substance use and developmental disability services for children and adults, with walk-in same-day enrollment and a 24/7 crisis line.',
+    services: [
+      '24/7 crisis line',
+      'Walk-in, same-day enrollment in services through Access Services',
+      'Mental health, substance use and developmental disability services for children and adults',
+      'Psychiatric services for county residents enrolled in an MHSS service',
+    ],
+    eligibility: ['Serves children and adults in Chesterfield County'],
+    howToStart: [
+      'Walk in for same-day enrollment, or call Access Services at (804) 768-7318.',
+      'In a crisis, call (804) 748-6356 at any time.',
+    ],
+    phone: '(804) 748-1227',
+    phones: [
+      { label: '24/7 crisis line', number: '(804) 748-6356', urgent: true },
+      { label: 'Access Services', number: '(804) 768-7318' },
+    ],
+    website: 'https://www.chesterfield.gov/878/Mental-Health-Support-Services',
+    locations: [
+      {
+        label: 'Mental Health Support Services',
+        street: '6801 Lucy Corr Blvd',
+        city: 'Chesterfield',
+        zip: '23832',
+        area: 'Chesterfield County',
+        lat: 37.382926,
+        lng: -77.504948,
+        hours: ['Office: Mon 8 a.m.–5 p.m., Tue–Thu 8 a.m.–9 p.m., Fri 8 a.m.–5 p.m.', 'Crisis line: 24 hours, every day'],
+        openHours: [
+          { service: 'office', days: ['mon'], open: '08:00', close: '17:00' },
+          { service: 'office', days: ['tue', 'wed', 'thu'], open: '08:00', close: '21:00' },
+          { service: 'office', days: ['fri'], open: '08:00', close: '17:00' },
+          { service: 'crisis-line', days: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'], open: '00:00', close: '24:00' },
+        ],
+      },
+    ],
+    tags: ['crisis', 'mental health', 'counseling', 'therapy', 'psychiatry', 'substance use', 'addiction', 'recovery', 'same day', 'walk in', 'csb', 'developmental disability', 'chesterfield', 'evening'],
+    verification: {
+      status: 'confirmed',
+      checked: '2026-12-17',
+      structured: { method: 'source-check', date: '2026-12-17' },
+      sources: [
+        { label: 'Chesterfield County — Mental Health Support Services', url: 'https://www.chesterfield.gov/878/Mental-Health-Support-Services' },
+        { label: 'Virginia DBHDS — Chesterfield Community Services Board', url: 'https://dbhds.virginia.gov/resources/chesterfield-community-services-board/' },
       ],
     },
   },

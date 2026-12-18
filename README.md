@@ -98,7 +98,7 @@ docs/PROGRESS.md           Build log for the AI navigator project
 
 ### Design decisions
 
-- **No framework, no build step.** The app is ~15 resources and a handful of views; native ES modules, `<dialog>` and CSS grid cover it with zero runtime dependencies beyond the map. It deploys to GitHub Pages as-is. The only package (Ajv, for schema checks) is a development dependency used by the tests, never shipped to visitors.
+- **No framework, no build step.** The app is a few dozen resources and a handful of views; native ES modules, `<dialog>` and CSS grid cover it with zero runtime dependencies beyond the map. It deploys to GitHub Pages as-is. The only package (Ajv, for schema checks) is a development dependency used by the tests, never shipped to visitors.
 - **Data is separate from presentation.** The UI is generated from `resources.js`, so updating a phone number never means touching HTML.
 - **State → render.** A tiny store holds the search/filter state; the list, chips, map and URL all render from it. Cards are only re-rendered when the visible set changes, so keyboard focus is never lost.
 - **The map is progressive.** Leaflet loads only when the map is about to be seen. If the script or tiles fail (offline, blocked network), the map shows a clear error with *Try again* and *Use the list*, and the tile layer falls back from CARTO to openstreetmap.org first. The list never depends on the map.

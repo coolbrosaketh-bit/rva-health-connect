@@ -6,9 +6,9 @@ https://claude.ai/artifact/Ax3FBP6fFATJA3HfuAmNnM
 
 ## Current stage
 
-**Stage 1a: data foundation**, first half done (schema, JSON export, structured
-fields for the existing 15 listings). Second half (growing the directory to
-roughly 40 to 60 sourced listings) is next.
+**Stage 1a: data foundation.** Part 1 done (schema, JSON export, structured
+fields). Part 2 in progress: first batch of 5 new listings added (20 total);
+the goal is roughly 40 to 60.
 
 ## Decisions made
 
@@ -35,6 +35,21 @@ roughly 40 to 60 sourced listings) is next.
 - Tests: schema validation per listing, `openHours` must equal the parsed `hours`, structured keys must be the listing's own categories, the JSON must be current, plus hours-parser tests.
 - CI now runs `npm ci` then `npm test`.
 
+### Stage 1a, part 2, batch 1 (2026-12-17), same branch
+Five new listings, each checked against the organization's own or a government page, with coordinates from the US Census geocoder:
+
+| Listing | Area | Why it matters for the navigator |
+| --- | --- | --- |
+| CAHN Bermuda Medical Center | Chesterfield County | First medical clinic south of the river outside the city; open until 6 p.m. |
+| CAHN Pediatrics Medical Center | St. Mary's campus | A children-only clinic with a sliding fee |
+| Richmond and Henrico Health District Clinics | 4 sites | STI testing, PrEP, family planning, immunizations, TB; open to teens |
+| Henrico Area Mental Health & Developmental Services | Glen Allen | Henrico's public mental health provider and 24/7 crisis line |
+| Chesterfield Mental Health Support Services | Chesterfield | Walk-in same-day enrollment; open until 9 p.m. Tue to Thu; 24/7 crisis line |
+
+Also: the site's "Listings last reviewed" footer now reads "Directory last updated", because listings now carry different check dates.
+
+**Findings to verify, not applied.** Henrico County's primary care page (undated) disagrees with current data in places. It lists three CAHN sites (Greater Fulton, Henderson, Southside) that CAHN's own site no longer shows, so it is partly out of date. It also says Health Brigade has no pediatrics, that Health Brigade, Daily Planet and CrossOver have Spanish-speaking staff, that Daily Planet offers first-come walk-in medical care at 511 W Grace St, and that CrossOver's Richmond clinic opens at 8:30 a.m. (our listing says 8 a.m.). Each needs checking against the clinic's own site before it changes a listing. This is exactly the kind of drift the Stage 2 verification agent is meant to catch.
+
 ## Files created or changed in Stage 1a, part 1
 
 - New: `assets/js/lib/hours.js`, `data/schema/resource.schema.json`, `data/resources.json`, `scripts/build-data.mjs`, `tests/schema.test.mjs`, `tests/hours.test.mjs`, `docs/PROGRESS.md`, `.gitignore`, `package-lock.json`
@@ -46,6 +61,7 @@ roughly 40 to 60 sourced listings) is next.
 | Date | Result |
 | --- | --- |
 | 2026-12-17 | 144 of 144 pass on Node 22 (76 existing + 68 new). Deliberately breaking an `openHours` value or a field type makes the suite fail, as intended. |
+| 2026-12-17 | After batch 1: 184 of 184 pass. Simulated browser shows 20 cards, a "crisis" search finds 8, a "23237" search finds Bermuda, no script errors. |
 
 ## Dependencies
 
@@ -65,10 +81,12 @@ None yet. Needed from Stage 1c: `ANTHROPIC_API_KEY` (Worker secret and Actions s
 
 ## Next steps
 
-1. Stage 1a, part 2: research and add new listings, each with sources and structured fields, in batches the owner can spot-check.
-2. Neighborhood and ZIP lookup table for the navigator's location reading.
-3. Bus-stop data for transit estimates, after reading GRTC's developer license.
-4. Stage 1a gate review with the owner.
+1. Owner spot-checks batch 1 (at least one of the five listings against its sources).
+2. Verify the Henrico-page findings above against each clinic's own site.
+3. Next batches toward 40 to 60 listings: free clinics and charitable clinics outside the city, low-cost dental and vision, prescription help, more Spanish-language and evening options.
+4. Neighborhood and ZIP lookup table for the navigator's location reading.
+5. Bus-stop data for transit estimates, after reading GRTC's developer license.
+6. Stage 1a gate review with the owner.
 
 ## Open questions for the owner
 
