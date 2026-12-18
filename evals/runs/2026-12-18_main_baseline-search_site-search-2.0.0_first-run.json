@@ -6,7 +6,7 @@
  "describe": "The site’s existing keyword search, given the whole message. No emergency screen, no reading of needs.",
  "dataset": "main",
  "datasetVersion": "55700951001c",
- "commit": "dc27820 (navigator 1.0.0, current grader)",
+ "commit": "dc27820 (current grader)",
  "timestamp": "2026-12-18T04:23:49.302Z",
  "node": "v22.23.5",
  "config": {

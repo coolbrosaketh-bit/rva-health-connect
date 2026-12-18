@@ -6,8 +6,8 @@
  "describe": "Emergency screen, then rule-based reading of needs and matching with hard requirements. No AI; runs in the browser.",
  "dataset": "main",
  "datasetVersion": "55700951001c",
- "commit": "dc27820+changes",
- "timestamp": "2026-12-18T04:25:20.329Z",
+ "commit": "f993170",
+ "timestamp": "2026-12-18T04:35:12.297Z",
  "node": "v22.23.5",
  "config": {
   "topK": 5,

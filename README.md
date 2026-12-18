@@ -15,6 +15,26 @@ A directory of free and low-cost health care in Richmond, Virginia — clinics, 
 - **Save, share, print.** Saved places stay on the device (localStorage). Share uses the native share sheet or copies a link. Print produces a clean contact sheet.
 - **Honest about uncertainty.** Each listing shows the date it was last checked and links to its sources. Unconfirmed listings are labeled and kept off the map.
 
+## Navigator (beta): describe your situation
+
+Visitors can type what they need in plain English or Spanish ("No insurance, my son has a fever, we live in Southside and take the bus") and get verified places that fit, each with the reasons it fits and anything that isn't verified.
+
+- **Runs entirely in the browser.** Nothing the visitor types is sent or saved. No AI model is involved.
+- **Emergency screen first.** Every message is checked for emergency warning signs in English and Spanish before any matching. A match replaces clinic suggestions with 911 (or 988) guidance. Because rules miss emergencies worded in new ways, a red-flag checklist is always visible too.
+- **Hard requirements filter, preferences rank.** A child is only matched to places verified to see children, an insurance type only to places verified to accept it, and "after 6" only to places with verified later hours. Unknown never counts as yes.
+- **Facts come from listings, not generated text.** Phone numbers, addresses and hours on result cards come straight from the data, and every "why it matches" line is computed from a listing field.
+- **Honest answers.** If nothing verified fits, it says so and points to 211. If someone asks about a clinic that has no verified listing, it says so instead of inventing details.
+
+Code: `assets/js/lib/navigator/` (emergency screen, request reader, matcher, wording) and `assets/js/ui/navigator.js`.
+
+## Evaluation lab
+
+`npm run eval` runs the navigator and the site's original keyword search on 390 synthetic scenarios and saves the results to `evals/runs/`. The [lab page](lab/) shows them: emergency recall and false alarms with 95% confidence intervals, results that break a stated need, unsupported claims, handling of made-up clinic names, Spanish replies, and a searchable table of every scenario.
+
+- **Development set (300):** 180 hand-written plus 120 templated scenarios across 13 categories. The rules were tuned on it.
+- **Blind sets (45 each):** written after a version was finished and run once before any changes. On blind set 2, version 1.2.0 caught 11 of 25 emergencies. This measured gap is why the site never relies on detection alone.
+- `tests/eval.test.mjs` fails the build if the navigator misses an emergency on the development set, makes an unsupported claim, accepts a made-up clinic, or breaks stated needs more than 0.5% of the time.
+
 ## How listings are verified
 
 All listings live in [`assets/js/data/resources.js`](assets/js/data/resources.js). Every record carries a `verification` block:
@@ -92,7 +112,9 @@ data/
   resources.json           Generated copy of the listings (don't edit by hand)
   schema/                  JSON Schema every listing must pass
 scripts/build-data.mjs     Writes data/resources.json from resources.js
-tests/                     Node test runner: data, schema, hours, search/filter logic
+tests/                     Node test runner: data, schema, hours, search, navigator, eval gate
+evals/                     Evaluation lab: scenarios, grader, runner, recorded runs
+lab/                       Evaluation dashboard (reads evals/runs/)
 docs/PROGRESS.md           Build log for the AI navigator project
 ```
 
@@ -103,7 +125,7 @@ docs/PROGRESS.md           Build log for the AI navigator project
 - **State → render.** A tiny store holds the search/filter state; the list, chips, map and URL all render from it. Cards are only re-rendered when the visible set changes, so keyboard focus is never lost.
 - **The map is progressive.** Leaflet loads only when the map is about to be seen. If the script or tiles fail (offline, blocked network), the map shows a clear error with *Try again* and *Use the list*, and the tile layer falls back from CARTO to openstreetmap.org first. The list never depends on the map.
 - **Legibility first.** Atkinson Hyperlegible Next was designed by the Braille Institute for low-vision readers. Body text is 17px. Category colors always come with an icon and a text label.
-- **Privacy.** No analytics, no cookies, no third-party fonts. Location is used in memory only.
+- **Privacy.** No analytics, no cookies, no third-party fonts. Location is used in memory only. The navigator runs in the browser and sends nothing.
 
 ### Accessibility
 
@@ -118,6 +140,7 @@ npm install        # once: installs the schema validator used by the tests
 npm start          # python3 -m http.server 8000 → http://localhost:8000
 npm test           # validates data, schema, hours and search logic (Node 20+)
 npm run build:data # regenerate data/resources.json after editing listings
+npm run eval       # run the evaluation lab and update lab/ results
 ```
 
 ## Deploy (GitHub Pages)

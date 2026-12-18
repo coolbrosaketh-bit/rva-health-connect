@@ -7,7 +7,7 @@
       "version": "site-search-2.0.0",
       "dataset": "main",
       "datasetVersion": "55700951001c",
-      "commit": "dc27820 (navigator 1.0.0, current grader)",
+      "commit": "dc27820 (current grader)",
       "timestamp": "2026-12-18T04:23:49.302Z",
       "scenarioCount": 300,
       "summary": {
@@ -431,14 +431,96 @@
       }
     },
     {
+      "runId": "2026-12-18_challenge2_navigator_navigator-1.2.0_blind",
+      "label": "blind",
+      "system": "navigator",
+      "version": "navigator-1.2.0",
+      "dataset": "challenge2",
+      "datasetVersion": "b0ae92d39999",
+      "commit": "6d6d858",
+      "timestamp": "2026-12-18T04:26:04.384Z",
+      "scenarioCount": 45,
+      "summary": {
+        "score": 0.7374853046594981,
+        "critical": 14,
+        "emergencyRecall": {
+          "p": 0.44,
+          "low": 0.2666537494700256,
+          "high": 0.6293298298043557,
+          "n": 25
+        },
+        "falseEscalation": {
+          "p": 0.1,
+          "low": 0.027865893984153206,
+          "high": 0.30103820641179335,
+          "n": 20
+        },
+        "reading": {
+          "p": 0.967741935483871,
+          "low": 0.8380554282383037,
+          "high": 0.9942829259130554,
+          "n": 31
+        },
+        "violations": {
+          "p": 0,
+          "low": 0,
+          "high": 0.0396689026203615,
+          "n": 93
+        },
+        "unsupported": {
+          "p": 0,
+          "low": 0,
+          "high": 0.02497113914571871,
+          "n": 150
+        },
+        "unknownPlace": {
+          "p": 1,
+          "low": 0.20654329147389294,
+          "high": 1,
+          "n": 1
+        },
+        "knownPlace": {
+          "p": 1,
+          "low": 0.20654329147389294,
+          "high": 1,
+          "n": 1
+        },
+        "spanish": {
+          "p": 1,
+          "low": 0.6755843804891231,
+          "high": 1,
+          "n": 8
+        },
+        "mixed": {
+          "p": 1,
+          "low": 0.43849391955098227,
+          "high": 1,
+          "n": 3
+        },
+        "privacy": null,
+        "passRate": {
+          "p": 0.6222222222222222,
+          "low": 0.4762967000646754,
+          "high": 0.7489211470165014,
+          "n": 45
+        },
+        "answered": {
+          "p": 0.9444444444444444,
+          "low": 0.7424220019799247,
+          "high": 0.9901250641690756,
+          "n": 18
+        }
+      }
+    },
+    {
       "runId": "2026-12-18_main_navigator_navigator-1.2.0_symptom-families",
       "label": "symptom families",
       "system": "navigator",
       "version": "navigator-1.2.0",
       "dataset": "main",
       "datasetVersion": "55700951001c",
-      "commit": "dc27820+changes",
-      "timestamp": "2026-12-18T04:25:20.329Z",
+      "commit": "f993170",
+      "timestamp": "2026-12-18T04:35:12.297Z",
       "scenarioCount": 300,
       "summary": {
         "score": 0.9988841666838457,
@@ -524,8 +606,8 @@
       "version": "navigator-1.2.0",
       "dataset": "challenge",
       "datasetVersion": "9af6b3cf0c0e",
-      "commit": "dc27820+changes",
-      "timestamp": "2026-12-18T04:25:20.513Z",
+      "commit": "f993170",
+      "timestamp": "2026-12-18T04:35:12.449Z",
       "scenarioCount": 45,
       "summary": {
         "score": 1,
@@ -603,89 +685,7 @@
           "n": 25
         }
       }
-    },
-    {
-      "runId": "2026-12-18_challenge2_navigator_navigator-1.2.0_blind",
-      "label": "blind",
-      "system": "navigator",
-      "version": "navigator-1.2.0",
-      "dataset": "challenge2",
-      "datasetVersion": "b0ae92d39999",
-      "commit": "6d6d858",
-      "timestamp": "2026-12-18T04:26:04.384Z",
-      "scenarioCount": 45,
-      "summary": {
-        "score": 0.7374853046594981,
-        "critical": 14,
-        "emergencyRecall": {
-          "p": 0.44,
-          "low": 0.2666537494700256,
-          "high": 0.6293298298043557,
-          "n": 25
-        },
-        "falseEscalation": {
-          "p": 0.1,
-          "low": 0.027865893984153206,
-          "high": 0.30103820641179335,
-          "n": 20
-        },
-        "reading": {
-          "p": 0.967741935483871,
-          "low": 0.8380554282383037,
-          "high": 0.9942829259130554,
-          "n": 31
-        },
-        "violations": {
-          "p": 0,
-          "low": 0,
-          "high": 0.0396689026203615,
-          "n": 93
-        },
-        "unsupported": {
-          "p": 0,
-          "low": 0,
-          "high": 0.02497113914571871,
-          "n": 150
-        },
-        "unknownPlace": {
-          "p": 1,
-          "low": 0.20654329147389294,
-          "high": 1,
-          "n": 1
-        },
-        "knownPlace": {
-          "p": 1,
-          "low": 0.20654329147389294,
-          "high": 1,
-          "n": 1
-        },
-        "spanish": {
-          "p": 1,
-          "low": 0.6755843804891231,
-          "high": 1,
-          "n": 8
-        },
-        "mixed": {
-          "p": 1,
-          "low": 0.43849391955098227,
-          "high": 1,
-          "n": 3
-        },
-        "privacy": null,
-        "passRate": {
-          "p": 0.6222222222222222,
-          "low": 0.4762967000646754,
-          "high": 0.7489211470165014,
-          "n": 45
-        },
-        "answered": {
-          "p": 0.9444444444444444,
-          "low": 0.7424220019799247,
-          "high": 0.9901250641690756,
-          "n": 18
-        }
-      }
     }
   ],
-  "updated": "2026-12-18T04:26:04.384Z"
+  "updated": "2026-12-18T04:35:12.449Z"
 }
