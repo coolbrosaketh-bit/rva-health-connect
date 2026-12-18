@@ -10,6 +10,7 @@ A directory of free and low-cost health care in Richmond, Virginia — clinics, 
 - **Filter by what matters.** Cost (free, sliding scale), insurance (none, Medicaid/FAMIS, private) and category filters work together. Every filter and search is reflected in the URL, so any view can be bookmarked or shared.
 - **Interactive map.** Real Richmond streets (Leaflet + OpenStreetMap data), custom category pins, clustering, popups with Call / Directions / Details, and two-way sync with the list. Online, phone-only, referral-only and unconfirmed listings are deliberately kept *off* the map so nobody is sent to a door that won’t open for them.
 - **Near me, privately.** “Show places near me” sorts by distance using the browser’s location. The location is never stored, sent to us, or put in the URL.
+- **Describe what you need.** A care navigator chat: type your situation in plain words and get matching listings. Safety checks send emergencies to 911 and crises to 988 before anything else, and every phone number shown comes from the verified data, never from AI text.
 - **Help me choose.** A two-question guided flow (what kind of help, what insurance) for people who don’t know what to search for.
 - **Details that answer the next question.** Services, who can go, how to get started, what to bring, hours, every location, every phone number, and where the information came from.
 - **Save, share, print.** Saved places stay on the device (localStorage). Share uses the native share sheet or copies a link. Print produces a clean contact sheet.
@@ -50,6 +51,15 @@ Rules:
 | VCU School of Dentistry | “40–70% less”, “some procedures under $50” | Removed (unsourced); describes the screening visit and walk-in urgent evaluation |
 | St. Joseph’s Outreach Clinic | Listed as active | Marked unconfirmed (no current listing on Bon Secours’ site) and kept off the map |
 | Added | — | CrossOver Healthcare Ministry, Vernon J. Harris Medical & Dental Center (CAHN), 988 Suicide & Crisis Lifeline |
+
+## Care navigator and backend
+
+The navigator runs on [Supabase](https://supabase.com): a Postgres copy of the directory (read-only to the public through row-level security) and an Edge Function at `supabase/functions/navigator`.
+
+- `resources.js` stays the single source of truth. After editing listings, run `node scripts/sync-supabase.mjs` and run the SQL it prints in the Supabase SQL editor.
+- The function's logic lives in `supabase/functions/navigator/core.js`, plain JavaScript that `npm test` covers.
+- **AI mode** turns on when an `ANTHROPIC_API_KEY` secret is set on the function. Without it, a rule-based matcher answers. Either way, the model only chooses listing ids; contact details come from the database.
+- Nothing users type is stored or logged.
 
 ## Project structure
 
