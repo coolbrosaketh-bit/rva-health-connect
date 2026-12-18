@@ -314,3 +314,8 @@ html { scroll-padding-top: calc(var(--header-h, 72px) + var(--toolbar-h) + var(-
   .hero-facts dd { font-size: 1.9rem; }
   .hero-facts__item:last-child dd { font-size: 1.5rem; white-space: nowrap; }
 }
+
+/* ---------- Navigator section, in the shared type system ---------- */
+.ask__title { font-family: var(--font-display); font-weight: 400; font-size: var(--display-md); line-height: 1.02; letter-spacing: -0.012em; }
+.site-header .site-nav a { white-space: nowrap; padding-inline: var(--s-2); }
+@media (min-width: 961px) and (max-width: 1180px) { .site-header .site-nav a { font-size: var(--text-sm); } }
