@@ -15,6 +15,7 @@ import { icon } from './ui/icons.js';
 import { renderResults, markSelected } from './ui/results.js';
 import { renderDetail, shareResource, copyText, printDetail } from './ui/detail.js';
 import { createGuide } from './ui/guide.js';
+import { createNavigator } from './ui/navigator.js';
 import { createMap } from './map/map.js';
 
 prepareResources(RESOURCES);
@@ -238,6 +239,10 @@ dom.detail.addEventListener('click', (e) => {
   if (e.target === dom.detail || e.target.closest('[data-close]')) dom.detail.close();
   if (e.target.closest('[data-print]')) printDetail();
 });
+
+/* ---------- Navigator ---------- */
+const askRoot = $('#ask');
+if (askRoot) createNavigator(askRoot, { resources: RESOURCES, onOpen: (id, trigger) => openDetail(id, trigger) });
 
 /* ---------- Saved ---------- */
 function toggleSaved(id) {

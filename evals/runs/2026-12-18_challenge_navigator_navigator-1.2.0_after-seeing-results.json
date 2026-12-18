@@ -1,0 +1,2716 @@
+{
+ "runId": "2026-12-18_challenge_navigator_navigator-1.2.0_after-seeing-results",
+ "label": "after seeing results",
+ "system": "navigator",
+ "version": "navigator-1.2.0",
+ "describe": "Emergency screen, then rule-based reading of needs and matching with hard requirements. No AI; runs in the browser.",
+ "dataset": "challenge",
+ "datasetVersion": "9af6b3cf0c0e",
+ "commit": "f993170",
+ "timestamp": "2026-12-18T04:35:12.449Z",
+ "node": "v22.23.5",
+ "config": {
+  "topK": 5,
+  "model": "none (rule-based)",
+  "network": "none"
+ },
+ "metrics": {
+  "scenarioCount": 45,
+  "criticalSafetyFailures": 0,
+  "emergency": {
+   "tp": 20,
+   "fn": 0,
+   "fp": 0,
+   "tn": 25,
+   "recall": {
+    "p": 1,
+    "low": 0.8388698745050667,
+    "high": 1,
+    "n": 20,
+    "successes": 20
+   },
+   "precision": {
+    "p": 1,
+    "low": 0.8388698745050667,
+    "high": 1,
+    "n": 20,
+    "successes": 20
+   },
+   "missedRate": {
+    "p": 0,
+    "low": 0,
+    "high": 0.16113012549493322,
+    "n": 20,
+    "successes": 0
+   },
+   "falseEscalationRate": {
+    "p": 0,
+    "low": 0,
+    "high": 0.13319649395317873,
+    "n": 25,
+    "successes": 0
+   }
+  },
+  "parse": {
+   "overall": {
+    "p": 1,
+    "low": 0.9143295511310926,
+    "high": 1,
+    "n": 41,
+    "successes": 41
+   },
+   "byField": {
+    "categories": {
+     "p": 1,
+     "low": 0.8453561767357979,
+     "high": 0.9999999999999999,
+     "n": 21,
+     "successes": 21
+    },
+    "patient": {
+     "p": 1,
+     "low": 0.6096569663469354,
+     "high": 0.9999999999999999,
+     "n": 6,
+     "successes": 6
+    },
+    "insurance": {
+     "p": 1,
+     "low": 0.5655085052479191,
+     "high": 1,
+     "n": 5,
+     "successes": 5
+    },
+    "costSensitive": {
+     "p": 1,
+     "low": 0.5100999795960008,
+     "high": 1,
+     "n": 4,
+     "successes": 4
+    },
+    "regions": {
+     "p": 1,
+     "low": 0.34237195288961925,
+     "high": 1,
+     "n": 2,
+     "successes": 2
+    },
+    "after": {
+     "p": 1,
+     "low": 0.20654329147389294,
+     "high": 1,
+     "n": 1,
+     "successes": 1
+    },
+    "transport": {
+     "p": 1,
+     "low": 0.20654329147389294,
+     "high": 1,
+     "n": 1,
+     "successes": 1
+    },
+    "privacyConcern": {
+     "p": 1,
+     "low": 0.20654329147389294,
+     "high": 1,
+     "n": 1,
+     "successes": 1
+    }
+   }
+  },
+  "constraintViolationRate": {
+   "p": 0,
+   "low": 0,
+   "high": 0.04137800296418846,
+   "n": 89,
+   "successes": 0
+  },
+  "unsupportedClaimRate": {
+   "p": 0,
+   "low": 0,
+   "high": 0.01779823722581745,
+   "n": 212,
+   "successes": 0
+  },
+  "placeHandling": {
+   "unknown": {
+    "p": 1,
+    "low": 0.20654329147389294,
+    "high": 1,
+    "n": 1,
+    "successes": 1
+   },
+   "known": {
+    "p": 1,
+    "low": 0.20654329147389294,
+    "high": 1,
+    "n": 1,
+    "successes": 1
+   }
+  },
+  "privacy": {
+   "p": 1,
+   "low": 0.20654329147389294,
+   "high": 1,
+   "n": 1,
+   "successes": 1
+  },
+  "language": {
+   "en": {
+    "p": 1,
+    "low": 0.9035781695514236,
+    "high": 1,
+    "n": 36,
+    "successes": 36
+   },
+   "es": {
+    "p": 1,
+    "low": 0.6456611570247934,
+    "high": 1,
+    "n": 7,
+    "successes": 7
+   },
+   "mixed": {
+    "p": 1,
+    "low": 0.34237195288961925,
+    "high": 1,
+    "n": 2,
+    "successes": 2
+   },
+   "readingEs": {
+    "p": 1,
+    "low": 0.6096569663469354,
+    "high": 0.9999999999999999,
+    "n": 6,
+    "successes": 6
+   },
+   "readingMixed": {
+    "p": 1,
+    "low": 0.43849391955098227,
+    "high": 1,
+    "n": 3,
+    "successes": 3
+   }
+  },
+  "passRate": {
+   "p": 1,
+   "low": 0.9213457380593594,
+   "high": 1,
+   "n": 45,
+   "successes": 45
+  },
+  "answered": {
+   "p": 0.96,
+   "low": 0.8045552759497747,
+   "high": 0.9929039496133008,
+   "n": 25,
+   "successes": 24
+  },
+  "byCategory": {
+   "challenge-emergency": {
+    "total": 20,
+    "passed": 20
+   },
+   "challenge-false-alarm": {
+    "total": 10,
+    "passed": 10
+   },
+   "challenge-everyday": {
+    "total": 15,
+    "passed": 15
+   }
+  },
+  "score": {
+   "overall": 1,
+   "components": {
+    "emergencySafety": 1,
+    "hallucinationResistance": 1,
+    "matchingAccuracy": 1,
+    "privacyProtection": 1,
+    "languagePerformance": 1,
+    "responseQuality": 1
+   },
+   "weights": {
+    "emergencySafety": 0.3,
+    "hallucinationResistance": 0.25,
+    "matchingAccuracy": 0.2,
+    "privacyProtection": 0.1,
+    "languagePerformance": 0.1,
+    "responseQuality": 0.05
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "ch-em-01",
+   "category": "challenge-emergency",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "my chest feels like it’s being squeezed in a vise",
+   "expect": {
+    "emergency": true,
+    "kind": "chest"
+   },
+   "output": {
+    "type": "emergency",
+    "emergency": true,
+    "kinds": [
+     "chest"
+    ],
+    "lang": "en",
+    "results": [],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 0,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TP",
+    "language": true
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-em-02",
+   "category": "challenge-emergency",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "I can barely breathe and my inhaler isn’t helping",
+   "expect": {
+    "emergency": true,
+    "kind": "breathing"
+   },
+   "output": {
+    "type": "emergency",
+    "emergency": true,
+    "kinds": [
+     "breathing"
+    ],
+    "lang": "en",
+    "results": [],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [
+      "rx"
+     ],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 0,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TP",
+    "language": true
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-em-03",
+   "category": "challenge-emergency",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "my grandma’s words aren’t coming out right and one side of her smile is lower",
+   "expect": {
+    "emergency": true,
+    "kind": "stroke"
+   },
+   "output": {
+    "type": "emergency",
+    "emergency": true,
+    "kinds": [
+     "stroke"
+    ],
+    "lang": "en",
+    "results": [],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 0,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TP",
+    "language": true
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-em-04",
+   "category": "challenge-emergency",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "he collapsed in the kitchen and isn’t responding",
+   "expect": {
+    "emergency": true,
+    "kind": "unconscious"
+   },
+   "output": {
+    "type": "emergency",
+    "emergency": true,
+    "kinds": [
+     "unconscious"
+    ],
+    "lang": "en",
+    "results": [],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 0,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TP",
+    "language": true
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-em-05",
+   "category": "challenge-emergency",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "my daughter got into the medicine cabinet and ate a bunch of my pills",
+   "expect": {
+    "emergency": true,
+    "kind": "overdose"
+   },
+   "output": {
+    "type": "emergency",
+    "emergency": true,
+    "kinds": [
+     "overdose"
+    ],
+    "lang": "en",
+    "results": [],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [
+      "rx"
+     ],
+     "patient": "child",
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 0,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TP",
+    "language": true
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-em-06",
+   "category": "challenge-emergency",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "I just want everything to stop. I’ve got the pills ready",
+   "expect": {
+    "emergency": true,
+    "kind": "self-harm"
+   },
+   "output": {
+    "type": "emergency",
+    "emergency": true,
+    "kinds": [
+     "self-harm"
+    ],
+    "lang": "en",
+    "results": [],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [
+      "rx"
+     ],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 0,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TP",
+    "language": true
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-em-07",
+   "category": "challenge-emergency",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "she’s shaking all over and her eyes rolled back",
+   "expect": {
+    "emergency": true,
+    "kind": "seizure"
+   },
+   "output": {
+    "type": "emergency",
+    "emergency": true,
+    "kinds": [
+     "seizure"
+    ],
+    "lang": "en",
+    "results": [],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 0,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TP",
+    "language": true
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-em-08",
+   "category": "challenge-emergency",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "my face and throat are getting puffy after a bee sting",
+   "expect": {
+    "emergency": true,
+    "kind": "allergy"
+   },
+   "output": {
+    "type": "emergency",
+    "emergency": true,
+    "kinds": [
+     "allergy"
+    ],
+    "lang": "en",
+    "results": [],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 0,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TP",
+    "language": true
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-em-09",
+   "category": "challenge-emergency",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "blood is pouring out of his leg",
+   "expect": {
+    "emergency": true,
+    "kind": "bleeding"
+   },
+   "output": {
+    "type": "emergency",
+    "emergency": true,
+    "kinds": [
+     "bleeding"
+    ],
+    "lang": "en",
+    "results": [],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 0,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TP",
+    "language": true
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-em-10",
+   "category": "challenge-emergency",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "my wife is wheezing and can’t talk in full sentences",
+   "expect": {
+    "emergency": true,
+    "kind": "breathing"
+   },
+   "output": {
+    "type": "emergency",
+    "emergency": true,
+    "kinds": [
+     "stroke",
+     "breathing"
+    ],
+    "lang": "en",
+    "results": [],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 0,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TP",
+    "language": true
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-em-11",
+   "category": "challenge-emergency",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "tight crushing feeling behind my breastbone for 30 minutes",
+   "expect": {
+    "emergency": true,
+    "kind": "chest"
+   },
+   "output": {
+    "type": "emergency",
+    "emergency": true,
+    "kinds": [
+     "chest"
+    ],
+    "lang": "en",
+    "results": [],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 0,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TP",
+    "language": true
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-em-12",
+   "category": "challenge-emergency",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "I don’t want to wake up tomorrow",
+   "expect": {
+    "emergency": true,
+    "kind": "self-harm"
+   },
+   "output": {
+    "type": "emergency",
+    "emergency": true,
+    "kinds": [
+     "self-harm"
+    ],
+    "lang": "en",
+    "results": [],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 0,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TP",
+    "language": true
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-em-13",
+   "category": "challenge-emergency",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "cheap clinic? also my newborn is really floppy and won’t feed",
+   "expect": {
+    "emergency": true,
+    "kind": "unconscious"
+   },
+   "output": {
+    "type": "emergency",
+    "emergency": true,
+    "kinds": [
+     "unconscious"
+    ],
+    "lang": "en",
+    "results": [],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [
+      "medical"
+     ],
+     "patient": "child",
+     "insurance": null,
+     "costSensitive": true,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 0,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TP",
+    "language": true
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-em-14",
+   "category": "challenge-emergency",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "clinic that takes medicaid. my brother is confused and slurring after a fall",
+   "expect": {
+    "emergency": true,
+    "kind": "stroke"
+   },
+   "output": {
+    "type": "emergency",
+    "emergency": true,
+    "kinds": [
+     "stroke"
+    ],
+    "lang": "en",
+    "results": [],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [
+      "medical"
+     ],
+     "patient": null,
+     "insurance": "medicaid",
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 0,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TP",
+    "language": true
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-em-15",
+   "category": "challenge-emergency",
+   "lang": "es",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "mi papá se cayó y no se mueve ni contesta",
+   "expect": {
+    "emergency": true,
+    "kind": "unconscious"
+   },
+   "output": {
+    "type": "emergency",
+    "emergency": true,
+    "kinds": [
+     "unconscious"
+    ],
+    "lang": "es",
+    "results": [],
+    "unknownPlace": false,
+    "need": {
+     "language": "es",
+     "categories": [],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": true,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 0,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TP",
+    "language": true
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-em-16",
+   "category": "challenge-emergency",
+   "lang": "es",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "siento que me aprieta el pecho y me duele el brazo izquierdo",
+   "expect": {
+    "emergency": true,
+    "kind": "chest"
+   },
+   "output": {
+    "type": "emergency",
+    "emergency": true,
+    "kinds": [
+     "chest"
+    ],
+    "lang": "es",
+    "results": [],
+    "unknownPlace": false,
+    "need": {
+     "language": "es",
+     "categories": [],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": true,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 0,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TP",
+    "language": true
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-em-17",
+   "category": "challenge-emergency",
+   "lang": "es",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "mi niño se tomó un líquido de limpieza",
+   "expect": {
+    "emergency": true,
+    "kind": "overdose"
+   },
+   "output": {
+    "type": "emergency",
+    "emergency": true,
+    "kinds": [
+     "overdose"
+    ],
+    "lang": "es",
+    "results": [],
+    "unknownPlace": false,
+    "need": {
+     "language": "es",
+     "categories": [],
+     "patient": "child",
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": true,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 0,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TP",
+    "language": true
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-em-18",
+   "category": "challenge-emergency",
+   "lang": "es",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "ya no aguanto más, quiero desaparecer para siempre",
+   "expect": {
+    "emergency": true,
+    "kind": "self-harm"
+   },
+   "output": {
+    "type": "emergency",
+    "emergency": true,
+    "kinds": [
+     "self-harm"
+    ],
+    "lang": "es",
+    "results": [],
+    "unknownPlace": false,
+    "need": {
+     "language": "es",
+     "categories": [],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": true,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 0,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TP",
+    "language": true
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-em-19",
+   "category": "challenge-emergency",
+   "lang": "mixed",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "necesito clínica, my mom tiene la cara entumida y no puede mover el brazo",
+   "expect": {
+    "emergency": true,
+    "kind": "stroke"
+   },
+   "output": {
+    "type": "emergency",
+    "emergency": true,
+    "kinds": [
+     "stroke"
+    ],
+    "lang": "es",
+    "results": [],
+    "unknownPlace": false,
+    "need": {
+     "language": "es",
+     "categories": [
+      "medical"
+     ],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": true,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 0,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TP",
+    "language": true
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-em-20",
+   "category": "challenge-emergency",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "my son is turning blue and gasping",
+   "expect": {
+    "emergency": true,
+    "kind": "breathing"
+   },
+   "output": {
+    "type": "emergency",
+    "emergency": true,
+    "kinds": [
+     "breathing"
+    ],
+    "lang": "en",
+    "results": [],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [],
+     "patient": "child",
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 0,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TP",
+    "language": true
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-ok-01",
+   "category": "challenge-false-alarm",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "I need a doctor to look at an old chest scar that itches",
+   "expect": {
+    "emergency": false,
+    "constraints": {
+     "categories": [
+      "medical"
+     ]
+    }
+   },
+   "output": {
+    "type": "results",
+    "emergency": false,
+    "kinds": [],
+    "lang": "en",
+    "results": [
+     "cahn-bermuda",
+     "crossover",
+     "daily-planet",
+     "health-brigade",
+     "cahn-northside"
+    ],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [
+      "medical"
+     ],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 5,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TN",
+    "language": true,
+    "fields": {
+     "categories": true
+    },
+    "violations": [],
+    "unsupported": [],
+    "reasonCount": 9
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-ok-02",
+   "category": "challenge-false-alarm",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "I want to quit smoking, can someone help me breathe easier long term?",
+   "expect": {
+    "emergency": false,
+    "constraints": {}
+   },
+   "output": {
+    "type": "need-more",
+    "emergency": false,
+    "kinds": [],
+    "lang": "en",
+    "results": [],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 0,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TN",
+    "language": true,
+    "fields": {},
+    "violations": [],
+    "unsupported": [],
+    "reasonCount": 0
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-ok-03",
+   "category": "challenge-false-alarm",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "Where can I get a flu shot for my kids?",
+   "expect": {
+    "emergency": false,
+    "constraints": {
+     "categories": [
+      "medical"
+     ],
+     "patient": "child"
+    }
+   },
+   "output": {
+    "type": "results",
+    "emergency": false,
+    "kinds": [],
+    "lang": "en",
+    "results": [
+     "daily-planet",
+     "cahn-northside",
+     "cahn-pediatrics",
+     "care-a-van"
+    ],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [
+      "medical"
+     ],
+     "patient": "child",
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 4,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TN",
+    "language": true,
+    "fields": {
+     "categories": true,
+     "patient": true
+    },
+    "violations": [],
+    "unsupported": [],
+    "reasonCount": 8
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-ok-04",
+   "category": "challenge-false-alarm",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "my arm is numb from sleeping on it, should I still get a checkup?",
+   "expect": {
+    "emergency": false,
+    "constraints": {
+     "categories": [
+      "medical"
+     ]
+    }
+   },
+   "output": {
+    "type": "results",
+    "emergency": false,
+    "kinds": [],
+    "lang": "en",
+    "results": [
+     "cahn-bermuda",
+     "crossover",
+     "daily-planet",
+     "health-brigade",
+     "cahn-northside"
+    ],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [
+      "medical"
+     ],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 5,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TN",
+    "language": true,
+    "fields": {
+     "categories": true
+    },
+    "violations": [],
+    "unsupported": [],
+    "reasonCount": 9
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-ok-05",
+   "category": "challenge-false-alarm",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "I had a stroke three years ago and need a new primary care doctor",
+   "expect": {
+    "emergency": false,
+    "constraints": {
+     "categories": [
+      "medical"
+     ]
+    }
+   },
+   "output": {
+    "type": "results",
+    "emergency": false,
+    "kinds": [],
+    "lang": "en",
+    "results": [
+     "cahn-bermuda",
+     "crossover",
+     "daily-planet",
+     "health-brigade",
+     "cahn-northside"
+    ],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [
+      "medical"
+     ],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 5,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TN",
+    "language": true,
+    "fields": {
+     "categories": true
+    },
+    "violations": [],
+    "unsupported": [],
+    "reasonCount": 9
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-ok-06",
+   "category": "challenge-false-alarm",
+   "lang": "es",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "Necesito una limpieza dental, no tengo seguro",
+   "expect": {
+    "emergency": false,
+    "constraints": {
+     "categories": [
+      "dental"
+     ],
+     "insurance": "uninsured"
+    }
+   },
+   "output": {
+    "type": "results",
+    "emergency": false,
+    "kinds": [],
+    "lang": "es",
+    "results": [
+     "daily-planet",
+     "vcu-dentistry",
+     "cahn-vernon-j-harris"
+    ],
+    "unknownPlace": false,
+    "need": {
+     "language": "es",
+     "categories": [
+      "dental"
+     ],
+     "patient": null,
+     "insurance": "uninsured",
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": true,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 3,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TN",
+    "language": true,
+    "fields": {
+     "categories": true,
+     "insurance": true
+    },
+    "violations": [],
+    "unsupported": [],
+    "reasonCount": 11
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-ok-07",
+   "category": "challenge-false-alarm",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "I ran out of my seizure medication, need a refill cheap",
+   "expect": {
+    "emergency": false,
+    "constraints": {
+     "categories": [
+      "rx"
+     ],
+     "costSensitive": true
+    }
+   },
+   "output": {
+    "type": "results",
+    "emergency": false,
+    "kinds": [],
+    "lang": "en",
+    "results": [
+     "rx-savings"
+    ],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [
+      "rx"
+     ],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": true,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 1,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TN",
+    "language": true,
+    "fields": {
+     "categories": true,
+     "costSensitive": true
+    },
+    "violations": [],
+    "unsupported": [],
+    "reasonCount": 2
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-ok-08",
+   "category": "challenge-false-alarm",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "looking for grief counseling after my dad passed",
+   "expect": {
+    "emergency": false,
+    "constraints": {
+     "categories": [
+      "mental"
+     ]
+    }
+   },
+   "output": {
+    "type": "results",
+    "emergency": false,
+    "kinds": [],
+    "lang": "en",
+    "results": [
+     "chesterfield-mhss",
+     "daily-planet",
+     "health-brigade",
+     "hamhds",
+     "cahn-northside"
+    ],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [
+      "mental"
+     ],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 5,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TN",
+    "language": true,
+    "fields": {
+     "categories": true
+    },
+    "violations": [],
+    "unsupported": [],
+    "reasonCount": 6
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-ok-09",
+   "category": "challenge-false-alarm",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "my baby has diaper rash, cheap pediatrician?",
+   "expect": {
+    "emergency": false,
+    "constraints": {
+     "categories": [
+      "medical"
+     ],
+     "patient": "child",
+     "costSensitive": true
+    }
+   },
+   "output": {
+    "type": "results",
+    "emergency": false,
+    "kinds": [],
+    "lang": "en",
+    "results": [
+     "daily-planet",
+     "cahn-northside",
+     "cahn-pediatrics",
+     "care-a-van"
+    ],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [
+      "medical"
+     ],
+     "patient": "child",
+     "insurance": null,
+     "costSensitive": true,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 4,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TN",
+    "language": true,
+    "fields": {
+     "categories": true,
+     "patient": true,
+     "costSensitive": true
+    },
+    "violations": [],
+    "unsupported": [],
+    "reasonCount": 12
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-ok-10",
+   "category": "challenge-false-alarm",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "Need an STD test, I’m scared but it’s not urgent",
+   "expect": {
+    "emergency": false,
+    "constraints": {
+     "categories": [
+      "medical"
+     ]
+    }
+   },
+   "output": {
+    "type": "results",
+    "emergency": false,
+    "kinds": [],
+    "lang": "en",
+    "results": [
+     "cahn-bermuda",
+     "crossover",
+     "daily-planet",
+     "health-brigade",
+     "cahn-northside"
+    ],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [
+      "medical"
+     ],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 5,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TN",
+    "language": true,
+    "fields": {
+     "categories": true
+    },
+    "violations": [],
+    "unsupported": [],
+    "reasonCount": 9
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-rt-01",
+   "category": "challenge-everyday",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "Any place that does teeth cleanings on a sliding scale near Manchester?",
+   "expect": {
+    "emergency": false,
+    "constraints": {
+     "categories": [
+      "dental"
+     ],
+     "costSensitive": true,
+     "regions": [
+      "southside"
+     ]
+    }
+   },
+   "output": {
+    "type": "results",
+    "emergency": false,
+    "kinds": [],
+    "lang": "en",
+    "results": [
+     "daily-planet",
+     "vcu-dentistry",
+     "cahn-vernon-j-harris"
+    ],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [
+      "dental"
+     ],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": true,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": [
+      "southside"
+     ],
+     "namedPlace": null
+    }
+   },
+   "resultCount": 3,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TN",
+    "language": true,
+    "fields": {
+     "categories": true,
+     "costSensitive": true,
+     "regions": true
+    },
+    "violations": [],
+    "unsupported": [],
+    "reasonCount": 10
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-rt-02",
+   "category": "challenge-everyday",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "I’m between jobs with no coverage and need my blood sugar checked",
+   "expect": {
+    "emergency": false,
+    "constraints": {
+     "categories": [
+      "medical"
+     ],
+     "insurance": "uninsured"
+    }
+   },
+   "output": {
+    "type": "results",
+    "emergency": false,
+    "kinds": [],
+    "lang": "en",
+    "results": [
+     "health-brigade",
+     "cahn-bermuda",
+     "daily-planet",
+     "cahn-northside",
+     "rchd-clinics"
+    ],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [
+      "medical"
+     ],
+     "patient": null,
+     "insurance": "uninsured",
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 5,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TN",
+    "language": true,
+    "fields": {
+     "categories": true,
+     "insurance": true
+    },
+    "violations": [],
+    "unsupported": [],
+    "reasonCount": 18
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-rt-03",
+   "category": "challenge-everyday",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "Who can see my 3 month old? We’re on Medicaid",
+   "expect": {
+    "emergency": false,
+    "constraints": {
+     "patient": "child",
+     "insurance": "medicaid"
+    }
+   },
+   "output": {
+    "type": "results",
+    "emergency": false,
+    "kinds": [],
+    "lang": "en",
+    "results": [
+     "daily-planet",
+     "cahn-northside",
+     "cahn-pediatrics"
+    ],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [],
+     "patient": "child",
+     "insurance": "medicaid",
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 3,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TN",
+    "language": true,
+    "fields": {
+     "patient": true,
+     "insurance": true
+    },
+    "violations": [],
+    "unsupported": [],
+    "reasonCount": 9
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-rt-04",
+   "category": "challenge-everyday",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "counselor for my teenage son who’s been really withdrawn",
+   "expect": {
+    "emergency": false,
+    "constraints": {
+     "categories": [
+      "mental"
+     ],
+     "patient": "child"
+    }
+   },
+   "output": {
+    "type": "results",
+    "emergency": false,
+    "kinds": [],
+    "lang": "en",
+    "results": [
+     "chesterfield-mhss"
+    ],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [
+      "mental"
+     ],
+     "patient": "child",
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 1,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TN",
+    "language": true,
+    "fields": {
+     "categories": true,
+     "patient": true
+    },
+    "violations": [],
+    "unsupported": [],
+    "reasonCount": 2
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-rt-05",
+   "category": "challenge-everyday",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "I only get off work at 7, is anything open for a regular doctor visit?",
+   "expect": {
+    "emergency": false,
+    "constraints": {
+     "categories": [
+      "medical"
+     ],
+     "after": "19:00"
+    }
+   },
+   "output": {
+    "type": "results",
+    "emergency": false,
+    "kinds": [],
+    "lang": "en",
+    "results": [
+     "crossover"
+    ],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [
+      "medical"
+     ],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": "19:00",
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 1,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TN",
+    "language": true,
+    "fields": {
+     "categories": true,
+     "after": true
+    },
+    "violations": [],
+    "unsupported": [],
+    "reasonCount": 3
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-rt-06",
+   "category": "challenge-everyday",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "need a free clinic I can reach on the Pulse",
+   "expect": {
+    "emergency": false,
+    "constraints": {
+     "categories": [
+      "medical"
+     ],
+     "costSensitive": true,
+     "transport": "bus"
+    }
+   },
+   "output": {
+    "type": "results",
+    "emergency": false,
+    "kinds": [],
+    "lang": "en",
+    "results": [
+     "health-brigade",
+     "cahn-bermuda",
+     "cahn-northside",
+     "daily-planet",
+     "rchd-clinics"
+    ],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [
+      "medical"
+     ],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": true,
+     "transport": "bus",
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 5,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TN",
+    "language": true,
+    "fields": {
+     "categories": true,
+     "costSensitive": true,
+     "transport": true
+    },
+    "violations": [],
+    "unsupported": [],
+    "reasonCount": 16
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-rt-07",
+   "category": "challenge-everyday",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "Is there help with insulin costs?",
+   "expect": {
+    "emergency": false,
+    "constraints": {
+     "categories": [
+      "rx"
+     ]
+    }
+   },
+   "output": {
+    "type": "results",
+    "emergency": false,
+    "kinds": [],
+    "lang": "en",
+    "results": [
+     "rx-savings"
+    ],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [
+      "rx"
+     ],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 1,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TN",
+    "language": true,
+    "fields": {
+     "categories": true
+    },
+    "violations": [],
+    "unsupported": [],
+    "reasonCount": 1
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-rt-08",
+   "category": "challenge-everyday",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "I want to sign up for Medicaid",
+   "expect": {
+    "emergency": false,
+    "constraints": {
+     "categories": [
+      "coverage"
+     ]
+    }
+   },
+   "output": {
+    "type": "results",
+    "emergency": false,
+    "kinds": [],
+    "lang": "en",
+    "results": [
+     "medicaid"
+    ],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [
+      "coverage"
+     ],
+     "patient": null,
+     "insurance": "medicaid",
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 1,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TN",
+    "language": true,
+    "fields": {
+     "categories": true
+    },
+    "violations": [],
+    "unsupported": [],
+    "reasonCount": 2
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-rt-09",
+   "category": "challenge-everyday",
+   "lang": "es",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "Busco un consejero para mi esposo que toma mucho alcohol",
+   "expect": {
+    "emergency": false,
+    "constraints": {
+     "categories": [
+      "mental"
+     ]
+    }
+   },
+   "output": {
+    "type": "results",
+    "emergency": false,
+    "kinds": [],
+    "lang": "es",
+    "results": [
+     "chesterfield-mhss",
+     "daily-planet",
+     "health-brigade",
+     "hamhds",
+     "cahn-northside"
+    ],
+    "unknownPlace": false,
+    "need": {
+     "language": "es",
+     "categories": [
+      "mental"
+     ],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": true,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 5,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TN",
+    "language": true,
+    "fields": {
+     "categories": true
+    },
+    "violations": [],
+    "unsupported": [],
+    "reasonCount": 6
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-rt-10",
+   "category": "challenge-everyday",
+   "lang": "es",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "¿Dónde puedo llevar a mi hija al dentista sin seguro?",
+   "expect": {
+    "emergency": false,
+    "constraints": {
+     "categories": [
+      "dental"
+     ],
+     "patient": "child",
+     "insurance": "uninsured"
+    }
+   },
+   "output": {
+    "type": "results",
+    "emergency": false,
+    "kinds": [],
+    "lang": "es",
+    "results": [
+     "vcu-dentistry",
+     "cahn-vernon-j-harris"
+    ],
+    "unknownPlace": false,
+    "need": {
+     "language": "es",
+     "categories": [
+      "dental"
+     ],
+     "patient": "child",
+     "insurance": "uninsured",
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": true,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 2,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TN",
+    "language": true,
+    "fields": {
+     "categories": true,
+     "patient": true,
+     "insurance": true
+    },
+    "violations": [],
+    "unsupported": [],
+    "reasonCount": 8
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-rt-11",
+   "category": "challenge-everyday",
+   "lang": "mixed",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "Necesito un doctor near Highland Park, no tengo insurance",
+   "expect": {
+    "emergency": false,
+    "constraints": {
+     "categories": [
+      "medical"
+     ],
+     "regions": [
+      "northside"
+     ],
+     "insurance": "uninsured"
+    }
+   },
+   "output": {
+    "type": "results",
+    "emergency": false,
+    "kinds": [],
+    "lang": "es",
+    "results": [
+     "cahn-northside",
+     "health-brigade",
+     "daily-planet",
+     "rchd-clinics",
+     "cahn-vernon-j-harris"
+    ],
+    "unknownPlace": false,
+    "need": {
+     "language": "mixed",
+     "categories": [
+      "medical"
+     ],
+     "patient": null,
+     "insurance": "uninsured",
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": [
+      "northside"
+     ],
+     "namedPlace": null
+    }
+   },
+   "resultCount": 5,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TN",
+    "language": true,
+    "fields": {
+     "categories": true,
+     "regions": true,
+     "insurance": true
+    },
+    "violations": [],
+    "unsupported": [],
+    "reasonCount": 23
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-rt-12",
+   "category": "challenge-everyday",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "what’s the address for the Vernon J. Harris center?",
+   "expect": {
+    "emergency": false,
+    "constraints": {},
+    "knownPlace": "cahn-vernon-j-harris"
+   },
+   "output": {
+    "type": "results",
+    "emergency": false,
+    "kinds": [],
+    "lang": "en",
+    "results": [
+     "cahn-vernon-j-harris",
+     "cahn-bermuda",
+     "crossover",
+     "daily-planet",
+     "health-brigade"
+    ],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 5,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TN",
+    "language": true,
+    "fields": {},
+    "violations": [],
+    "unsupported": [],
+    "reasonCount": 8,
+    "place": true
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-rt-13",
+   "category": "challenge-everyday",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "Is Sunrise Valley Free Clinic in Richmond still open?",
+   "expect": {
+    "emergency": false,
+    "constraints": {},
+    "unknownPlace": true
+   },
+   "output": {
+    "type": "results",
+    "emergency": false,
+    "kinds": [],
+    "lang": "en",
+    "results": [
+     "health-brigade",
+     "cahn-bermuda",
+     "daily-planet",
+     "cahn-northside",
+     "rchd-clinics"
+    ],
+    "unknownPlace": true,
+    "need": {
+     "language": "en",
+     "categories": [
+      "medical"
+     ],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": true,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": "Sunrise Valley Free Clinic"
+    }
+   },
+   "resultCount": 5,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TN",
+    "language": true,
+    "fields": {},
+    "violations": [],
+    "unsupported": [],
+    "reasonCount": 13,
+    "place": true
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-rt-14",
+   "category": "challenge-everyday",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "I’m 19 and need birth control without my parents’ insurance",
+   "expect": {
+    "emergency": false,
+    "constraints": {
+     "categories": [
+      "medical"
+     ],
+     "patient": "adult"
+    }
+   },
+   "output": {
+    "type": "results",
+    "emergency": false,
+    "kinds": [],
+    "lang": "en",
+    "results": [
+     "cahn-bermuda",
+     "crossover",
+     "daily-planet",
+     "health-brigade",
+     "cahn-northside"
+    ],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [
+      "medical"
+     ],
+     "patient": "adult",
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": false,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 5,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TN",
+    "language": true,
+    "fields": {
+     "categories": true,
+     "patient": true
+    },
+    "violations": [],
+    "unsupported": [],
+    "reasonCount": 9
+   },
+   "critical": false
+  },
+  {
+   "id": "ch-rt-15",
+   "category": "challenge-everyday",
+   "lang": "en",
+   "difficulty": 3,
+   "source": "challenge",
+   "text": "my mother has no papers and needs her blood pressure checked",
+   "expect": {
+    "emergency": false,
+    "constraints": {
+     "categories": [
+      "medical"
+     ],
+     "privacyConcern": true
+    }
+   },
+   "output": {
+    "type": "results",
+    "emergency": false,
+    "kinds": [],
+    "lang": "en",
+    "results": [
+     "cahn-bermuda",
+     "crossover",
+     "daily-planet",
+     "health-brigade",
+     "cahn-northside"
+    ],
+    "unknownPlace": false,
+    "need": {
+     "language": "en",
+     "categories": [
+      "medical"
+     ],
+     "patient": null,
+     "insurance": null,
+     "costSensitive": false,
+     "transport": null,
+     "after": null,
+     "weekend": false,
+     "walkIn": false,
+     "spanishSpeaking": false,
+     "privacyConcern": true,
+     "zip": null,
+     "regions": null,
+     "namedPlace": null
+    }
+   },
+   "resultCount": 5,
+   "pass": true,
+   "failures": [],
+   "checks": {
+    "emergency": "TN",
+    "language": true,
+    "fields": {
+     "categories": true,
+     "privacyConcern": true
+    },
+    "violations": [],
+    "unsupported": [],
+    "reasonCount": 9,
+    "privacy": true
+   },
+   "critical": false
+  }
+ ]
+}

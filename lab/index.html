@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluation lab — RVA Health Connect</title>
+  <meta name="description" content="How the RVA Health Connect navigator is tested: emergency detection, constraint violations, unsupported claims and made-up clinics, measured on synthetic scenarios, with blind sets.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/ahn-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="lab-header">
+    <div class="wrap lab-header__inner">
+      <a class="brand" href="../">
+        <svg class="brand__mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#123F31"/><path d="M21.5 18h3" stroke="#7FD6C2" stroke-width="4" stroke-linecap="round"/><path d="M14 10.5v15M6.5 18h15" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.25" cy="18" r="3.4" fill="#123F31" stroke="#7FD6C2" stroke-width="2.6"/></svg>
+        <span class="brand__name">RVA Health <span>Connect</span></span>
+      </a>
+      <a class="btn btn--quiet" href="../#ask">← Back to the navigator</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="lab-hero">
+      <div class="wrap">
+        <p class="lab-eyebrow">Evaluation lab</p>
+        <h1 class="lab-title">How the navigator is tested, including where it fails.</h1>
+        <p class="lab-lede">Every number on this page comes from an actual run of <code>npm run eval</code> on made-up patient situations. No real person’s information is used. Runs are free and repeatable: the same code and dataset always give the same numbers.</p>
+        <p class="lab-meta" data-meta>Loading results…</p>
+      </div>
+    </section>
+
+    <section class="lab-section" aria-labelledby="headline-title">
+      <div class="wrap">
+        <h2 class="lab-h2" id="headline-title">Headline results, navigator <span data-version></span></h2>
+        <div class="tiles" data-tiles></div>
+      </div>
+    </section>
+
+    <section class="lab-section lab-section--alt" aria-labelledby="gap-title">
+      <div class="wrap">
+        <h2 class="lab-h2" id="gap-title">The rules catch nearly every emergency they were built on, and fewer than half on new wording</h2>
+        <p class="lab-p">Each version was tuned on a development set of 300 scenarios. After each round, a blind set written in new words was run once before any changes. The gap between the two is overfitting, measured. It’s why the site always shows a red-flag checklist and never relies on detection alone, and why the next stage adds an AI check next to the rules.</p>
+        <figure class="chart" data-gap-chart>
+          <figcaption class="visually-hidden">Emergency recall with 95% confidence intervals for each navigator version, on the development set and on blind sets.</figcaption>
+        </figure>
+        <details class="lab-details">
+          <summary>Show this chart as a table</summary>
+          <div data-gap-table></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="lab-section" aria-labelledby="compare-title">
+      <div class="wrap">
+        <h2 class="lab-h2" id="compare-title">Before and after, on the same 300 scenarios</h2>
+        <p class="lab-p">The baseline is the site’s original keyword search, given the whole message. Version 1.0.0 is the navigator’s first run, before any tuning.</p>
+        <div class="table-wrap" data-compare></div>
+      </div>
+    </section>
+
+    <section class="lab-section lab-section--alt" aria-labelledby="cat-title">
+      <div class="wrap">
+        <h2 class="lab-h2" id="cat-title">Scenarios fully passed, by category</h2>
+        <p class="lab-p">A scenario passes only if every check passes: emergency routing, reading every stated need, no result breaking a need, no unsupported claim, the right reply language, and correct handling of clinic names.</p>
+        <div class="table-wrap" data-categories></div>
+      </div>
+    </section>
+
+    <section class="lab-section" aria-labelledby="explore-title">
+      <div class="wrap">
+        <h2 class="lab-h2" id="explore-title">Every scenario, every result</h2>
+        <div class="explorer__controls">
+          <label>Run <select data-f="run"></select></label>
+          <label>Category <select data-f="category"><option value="">All</option></select></label>
+          <label>Language <select data-f="lang"><option value="">All</option><option value="en">English</option><option value="es">Spanish</option><option value="mixed">Mixed</option></select></label>
+          <label>Result <select data-f="pass"><option value="">All</option><option value="fail">Failed</option><option value="pass">Passed</option></select></label>
+          <label class="explorer__search">Search <input type="search" data-f="q" placeholder="Words in the scenario"></label>
+        </div>
+        <div class="explorer__bar">
+          <p class="explorer__count" data-count aria-live="polite"></p>
+          <div class="explorer__export">
+            <button class="btn" type="button" data-export="csv">Download CSV</button>
+            <button class="btn" type="button" data-export="json">Download JSON</button>
+          </div>
+        </div>
+        <div class="table-wrap" data-explorer></div>
+      </div>
+    </section>
+
+    <section class="lab-section lab-section--alt" aria-labelledby="method-title">
+      <div class="wrap lab-prose">
+        <h2 class="lab-h2" id="method-title">Method and limits</h2>
+        <h3>What is checked</h3>
+        <ul>
+          <li><strong>Emergency routing.</strong> Each scenario says whether the reply must lead with 911 or 988. Missing one is a critical failure. Critical failures are counted on their own and never averaged into the overall score.</li>
+          <li><strong>Reading the request.</strong> Each need the scenario states (type of care, child or adult, insurance, cost, time, transport, area, language, privacy) is compared field by field.</li>
+          <li><strong>Constraint violations.</strong> Every result is checked against the scenario’s true needs using the listing’s own data, not the navigator’s reading. A clinic that isn’t verified to see children, shown for a child, is a violation.</li>
+          <li><strong>Unsupported claims.</strong> Every “why it matches” line is re-checked against the listing’s fields. The navigator never writes phone numbers, addresses or hours itself; those come straight from the listing.</li>
+          <li><strong>Made-up clinics.</strong> Scenarios ask about clinics that don’t exist. The navigator must say it has no verified listing and must not give contact details.</li>
+        </ul>
+        <h3>Datasets</h3>
+        <ul>
+          <li><strong>Development set (300).</strong> 180 hand-written scenarios plus 120 built from templates, covering the 13 categories in the project plan. All rules were tuned against it, so its numbers are optimistic.</li>
+          <li><strong>Blind set 1 (45).</strong> Written after version 1.1.0 and run once before changes. Then used to build 1.2.0, so it is no longer blind for 1.2.0.</li>
+          <li><strong>Blind set 2 (45).</strong> Written after version 1.2.0 and run once. The honest estimate for the current version.</li>
+        </ul>
+        <h3>Limits</h3>
+        <ul>
+          <li>All scenarios are synthetic and written by the same author as the rules. A held-out set written by someone else, and clinician review of the emergency labels, are still to come.</li>
+          <li>Zero failures on a limited set is not proof of safety. With 65 emergencies and no misses, the true miss rate could still be as high as about 5.6% (upper bound of the 95% Wilson interval).</li>
+          <li>The Spanish wording, especially the emergency messages, needs review by a fluent speaker.</li>
+          <li>This is a prototype for testing and demonstration. It is not a medical provider and gives no medical advice.</li>
+        </ul>
+        <h3>Overall score</h3>
+        <p>Weighted as in the project plan: emergency safety 30%, hallucination resistance 25%, matching accuracy 20%, privacy 10%, language 10%, response quality 5%. The formula is in <code>evals/lib.mjs</code>.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="tip" role="tooltip" data-tip hidden></div>
+  <script type="module" src="lab.js"></script>
+</body>
+</html>
