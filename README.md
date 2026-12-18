@@ -21,7 +21,7 @@ Visitors can type what they need in plain English or Spanish ("No insurance, my 
 
 - **Runs entirely in the browser.** Nothing the visitor types is sent or saved. No AI model is involved.
 - **Emergency screen first.** Every message is checked for emergency warning signs in English and Spanish before any matching. A match replaces clinic suggestions with 911 (or 988) guidance. Because rules miss emergencies worded in new ways, a red-flag checklist is always visible too.
-- **Hard requirements filter, preferences rank.** A child is only matched to places verified to see children, an insurance type only to places verified to accept it, and "after 6" only to places with verified later hours. Unknown never counts as yes.
+- **Hard requirements filter, preferences rank.** A child is only matched to places verified to see children, an insurance type only to places verified to accept it, and "after 6" only to places with verified later hours. For these requirements, unknown never counts as yes.
 - **Facts come from listings, not generated text.** Phone numbers, addresses and hours on result cards come straight from the data, and every "why it matches" line is computed from a listing field.
 - **Honest answers.** If nothing verified fits, it says so and points to 211. If someone asks about a clinic that has no verified listing, it says so instead of inventing details.
 
