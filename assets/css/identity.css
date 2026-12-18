@@ -284,10 +284,10 @@ html { scroll-padding-top: calc(var(--header-h, 72px) + var(--toolbar-h) + var(-
 
 /* ---------- Dialogs: open with a little lift ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .guide[open], .navigator[open] { animation: dialog-in var(--dur) var(--ease-out); }
+    .guide[open] { animation: dialog-in var(--dur) var(--ease-out); }
 }
 @keyframes dialog-in { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: none; } }
-.guide, .navigator { border-radius: 20px; }
+.guide { border-radius: 20px; }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 999px) {

@@ -12,7 +12,8 @@ Ranked: the top item is next. The scheduled builder reads this file every run, p
 7. **Accessibility audit (WCAG 2.1 AA).** Screen-reader and keyboard pass over the map, filters and navigator.
 
 ## Needs Saketh
-- **Turn on AI mode for the care navigator.** Add an Anthropic API key as the `ANTHROPIC_API_KEY` secret on the `navigator` Edge Function (Supabase dashboard → Edge Functions → Secrets). Until then the navigator runs its built-in rule-based matcher, which works but doesn't understand free-form questions as well. Set a monthly spend limit on the Anthropic account.
+- **AI check for the navigator (later).** The homepage navigator runs in the browser on hand-written rules (blind test: caught 11 of 25 emergencies). The Supabase `navigator` function can add a model as a second check once an `ANTHROPIC_API_KEY` secret is set. Score it in /lab against the same blind scenarios before showing it to anyone.
+- **Clinician and Spanish-speaker review** of the emergency rules and Spanish replies before calling the lab results final.
 - **Keep Supabase in sync after listing edits.** Run `node scripts/sync-supabase.mjs` and paste the SQL into the Supabase SQL editor, or ask Claude to run it through the Supabase connector. (The scheduled builder can't reach Supabase.)
 
 ## Done

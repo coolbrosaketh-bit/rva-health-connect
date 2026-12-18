@@ -47,7 +47,6 @@ const dom = {
   mapPanel: $('[data-map-panel]'),
   detail: $('[data-detail]'),
   guide: $('[data-guide]'),
-  navigator: $('[data-navigator]'),
   toast: $('[data-toast]'),
   savedBtn: $('[data-action="show-saved"]'),
   savedCount: $('[data-saved-count]'),
@@ -242,6 +241,10 @@ dom.detail.addEventListener('click', (e) => {
   if (e.target.closest('[data-print]')) printDetail();
 });
 
+/* ---------- Navigator ---------- */
+const askRoot = $('#ask');
+if (askRoot) createNavigator(askRoot, { resources: RESOURCES, onOpen: (id, trigger) => openDetail(id, trigger) });
+
 /* ---------- Saved ---------- */
 function toggleSaved(id) {
   const saved = new Set(store.get().saved);
@@ -392,10 +395,6 @@ const guide = createGuide(dom.guide, {
   },
 });
 
-const careNavigator = createNavigator(dom.navigator, {
-  onOpenListing: (id) => { if (byId.has(id)) openDetail(id); },
-});
-
 // One delegated handler for every action button on the page.
 document.addEventListener('click', (e) => {
   const t = e.target.closest('button, a');
@@ -441,7 +440,6 @@ document.addEventListener('click', (e) => {
   } else if (t.dataset.action) {
     const a = t.dataset.action;
     if (a === 'open-guide') guide.open();
-    else if (a === 'open-navigator') careNavigator.open();
     else if (a === 'clear-query') { store.set({ query: '' }); $('#q').focus(); }
     else if (a === 'reset-filters' || a === 'show-all') {
       store.set({ query: '', categories: new Set(), cost: 'any', insurance: 'any', savedOnly: false, sort: state.userLocation ? state.sort : 'recommended' });

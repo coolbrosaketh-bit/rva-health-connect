@@ -6,9 +6,13 @@ https://claude.ai/artifact/Ax3FBP6fFATJA3HfuAmNnM
 
 ## Current stage
 
-**Stage 1a: data foundation.** Part 1 done (schema, JSON export, structured
-fields). Part 2 in progress: first batch of 5 new listings added (20 total);
-the goal is roughly 40 to 60.
+**Stage 1b: safety core and evaluation lab, built free with no AI.** Done on
+branch `stage-1b-navigator-lab` (pull request #2, stacked on #1). Stage 1a part 2
+(more listings) continues in parallel.
+
+Owner decision (2026-12-17): build everything possible for free first. The
+question-free navigator below runs in the browser with fixed rules; the AI
+layer (Stage 1c) waits until there is a reason to spend money.
 
 ## Decisions made
 
@@ -50,6 +54,29 @@ Also: the site's "Listings last reviewed" footer now reads "Directory last updat
 
 **Findings to verify, not applied.** Henrico County's primary care page (undated) disagrees with current data in places. It lists three CAHN sites (Greater Fulton, Henderson, Southside) that CAHN's own site no longer shows, so it is partly out of date. It also says Health Brigade has no pediatrics, that Health Brigade, Daily Planet and CrossOver have Spanish-speaking staff, that Daily Planet offers first-come walk-in medical care at 511 W Grace St, and that CrossOver's Richmond clinic opens at 8:30 a.m. (our listing says 8 a.m.). Each needs checking against the clinic's own site before it changes a listing. This is exactly the kind of drift the Stage 2 verification agent is meant to catch.
 
+### Stage 1b (2026-12-17), branch `stage-1b-navigator-lab`
+- **Navigator** (`assets/js/lib/navigator/`, `assets/js/ui/navigator.js`, `assets/css/navigator.css`): emergency screen (English and Spanish, negation-aware) → request reader (care type, child/adult, insurance, cost, time, weekend, walk-in, transport, area/ZIP, language, privacy, clinic names) → matcher (hard requirements filter on verified fields only; preferences rank; reasons and "not verified" notes per result; honest no-match; near misses; refuses unknown clinic names). Runs in the browser; sends nothing. Always-visible bilingual red-flag checklist.
+- **Evaluation lab** (`evals/`): 300-scenario development set (180 hand-written, 120 templated, 13 categories) plus two 45-scenario blind sets; grader re-checks every result against ground truth and every reason against listing fields; Wilson 95% intervals; weighted score with critical failures kept separate; baseline = the site's original keyword search.
+- **Dashboard** (`lab/`): headline tiles, tuned-versus-blind chart, before/after table, pass rate by category, searchable scenario table with CSV/JSON export.
+- **Safety gate** (`tests/eval.test.mjs`): build fails on any missed emergency on the development set, any unsupported claim, any accepted made-up clinic, false alarms over 2% or constraint violations over 0.5%.
+
+### Measured results (all from recorded runs in `evals/runs/`)
+
+| Run | Emergency recall | False alarms | Notes |
+| --- | --- | --- | --- |
+| Old search box, development set | 0 of 65 | 0% | No emergency screen; reads no needs |
+| Navigator 1.0.0, development set (first run, untuned) | 54 of 65 (83%) | 0% | 90% of scenarios fully passed |
+| Navigator 1.1.0, development set | 65 of 65 | 0% | Fixes from the first run |
+| Navigator 1.1.0, blind set 1 | 7 of 20 (35%) | 0% | New wording; run once before changes |
+| Navigator 1.2.0, development set | 65 of 65 | 0% | Symptom-family rules; 299 of 300 passed |
+| Navigator 1.2.0, blind set 2 | 11 of 25 (44%) | 10% | Run once; the honest estimate for 1.2.0 |
+
+**Main finding:** phrase rules reach 100% on the scenarios they were tuned on, and fewer than half on new wording. So the site always shows the red-flag checklist and says the tool can miss emergencies. The planned AI check (Stage 1c) should be measured on the same blind sets, plus a new blind set written by someone other than the rules' author.
+
+**Reproducibility note:** version 1.1.0 was evaluated from the working tree before it was committed (runs marked `dc27820+changes`). Versions 1.0.0 (`dc27820`) and 1.2.0 (`6d6d858`, `f993170`) are committed. The single remaining development-set failure (mix-009) is a labeling disagreement ("Trabajo hasta las 5" read as after 5 p.m.; the label says after 6), kept rather than relabeled after seeing the output.
+
+**Pre-existing issue found:** with map tiles blocked (as in the test sandbox), Leaflet throws "Cannot read properties of null (reading 'project')" on load. It also happens on `main` before these changes. Not fixed here.
+
 ## Files created or changed in Stage 1a, part 1
 
 - New: `assets/js/lib/hours.js`, `data/schema/resource.schema.json`, `data/resources.json`, `scripts/build-data.mjs`, `tests/schema.test.mjs`, `tests/hours.test.mjs`, `docs/PROGRESS.md`, `.gitignore`, `package-lock.json`
@@ -81,12 +108,13 @@ None yet. Needed from Stage 1c: `ANTHROPIC_API_KEY` (Worker secret and Actions s
 
 ## Next steps
 
-1. Owner spot-checks batch 1 (at least one of the five listings against its sources).
-2. Verify the Henrico-page findings above against each clinic's own site.
-3. Next batches toward 40 to 60 listings: free clinics and charitable clinics outside the city, low-cost dental and vision, prescription help, more Spanish-language and evening options.
-4. Neighborhood and ZIP lookup table for the navigator's location reading.
-5. Bus-stop data for transit estimates, after reading GRTC's developer license.
-6. Stage 1a gate review with the owner.
+1. Owner: review and merge pull request #1, then #2; try the navigator on the live site after merging.
+2. Owner: write about 60 held-out scenarios in `evals/scenarios/heldout/` (never used for tuning), and find a clinician and a Spanish speaker to review the emergency rules and wording.
+3. Owner spot-checks batch 1 (at least one of the five listings against its sources).
+4. Verify the Henrico-page findings above against each clinic's own site.
+5. Next batches toward 40 to 60 listings: free clinics and charitable clinics outside the city, low-cost dental and vision, prescription help, more Spanish-language and evening options.
+6. Bus-stop data for transit estimates, after reading GRTC's developer license.
+7. Stage 1c when the owner is ready to spend about $5: AI check alongside the rules, measured on the same blind sets.
 
 ## Open questions for the owner
 

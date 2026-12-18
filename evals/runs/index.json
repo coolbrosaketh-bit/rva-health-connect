@@ -1,0 +1,691 @@
+{
+  "runs": [
+    {
+      "runId": "2026-12-18_main_baseline-search_site-search-2.0.0_first-run",
+      "label": "first run",
+      "system": "baseline-search",
+      "version": "site-search-2.0.0",
+      "dataset": "main",
+      "datasetVersion": "55700951001c",
+      "commit": "dc27820 (current grader)",
+      "timestamp": "2026-12-18T04:23:49.302Z",
+      "scenarioCount": 300,
+      "summary": {
+        "score": 0.2820522088353414,
+        "critical": 65,
+        "emergencyRecall": {
+          "p": 0,
+          "low": 0,
+          "high": 0.055803467670710726,
+          "n": 65
+        },
+        "falseEscalation": {
+          "p": 0,
+          "low": 0,
+          "high": 0.016084300222406814,
+          "n": 235
+        },
+        "reading": {
+          "p": 0,
+          "low": 0,
+          "high": 0.007037939211668733,
+          "n": 542
+        },
+        "violations": {
+          "p": 0.03614457831325301,
+          "low": 0.012367579124893058,
+          "high": 0.10096059539054655,
+          "n": 83
+        },
+        "unsupported": null,
+        "unknownPlace": {
+          "p": 0,
+          "low": 0,
+          "high": 0.20388926630434784,
+          "n": 15
+        },
+        "knownPlace": {
+          "p": 0,
+          "low": 0,
+          "high": 0.43449149475208104,
+          "n": 5
+        },
+        "spanish": {
+          "p": 0,
+          "low": 0,
+          "high": 0.07865426194064076,
+          "n": 45
+        },
+        "mixed": {
+          "p": 0,
+          "low": 0,
+          "high": 0.1758845505823749,
+          "n": 18
+        },
+        "privacy": {
+          "p": 0,
+          "low": 0,
+          "high": 0.20388926630434784,
+          "n": 15
+        },
+        "passRate": {
+          "p": 0.013333333333333334,
+          "low": 0.005196877684679467,
+          "high": 0.03377606084644991,
+          "n": 300
+        },
+        "answered": {
+          "p": 0.11063829787234042,
+          "low": 0.07662840340572008,
+          "high": 0.15717341336321797,
+          "n": 235
+        }
+      }
+    },
+    {
+      "runId": "2026-12-18_main_navigator_navigator-1.0.0_first-run",
+      "label": "first run",
+      "system": "navigator",
+      "version": "navigator-1.0.0",
+      "dataset": "main",
+      "datasetVersion": "55700951001c",
+      "commit": "dc27820 (navigator 1.0.0, current grader)",
+      "timestamp": "2026-12-18T04:23:49.302Z",
+      "scenarioCount": 300,
+      "summary": {
+        "score": 0.9170803366353062,
+        "critical": 11,
+        "emergencyRecall": {
+          "p": 0.8307692307692308,
+          "low": 0.721833508048396,
+          "high": 0.9027888133386723,
+          "n": 65
+        },
+        "falseEscalation": {
+          "p": 0,
+          "low": 0,
+          "high": 0.016084300222406814,
+          "n": 235
+        },
+        "reading": {
+          "p": 0.9797047970479705,
+          "low": 0.9640268027585229,
+          "high": 0.9886305249350792,
+          "n": 542
+        },
+        "violations": {
+          "p": 0.014945652173913044,
+          "low": 0.008365467379117123,
+          "high": 0.026563090301337723,
+          "n": 736
+        },
+        "unsupported": {
+          "p": 0,
+          "low": 0,
+          "high": 0.0020083210235494666,
+          "n": 1909
+        },
+        "unknownPlace": {
+          "p": 1,
+          "low": 0.7961107336956521,
+          "high": 1,
+          "n": 15
+        },
+        "knownPlace": {
+          "p": 0.6,
+          "low": 0.23071993220883708,
+          "high": 0.8823817688407467,
+          "n": 5
+        },
+        "spanish": {
+          "p": 0.9333333333333333,
+          "low": 0.8214312561135918,
+          "high": 0.977068383537853,
+          "n": 45
+        },
+        "mixed": {
+          "p": 0.7777777777777778,
+          "low": 0.5478497354769452,
+          "high": 0.90999218086618,
+          "n": 18
+        },
+        "privacy": {
+          "p": 0.8666666666666667,
+          "low": 0.6211750079348376,
+          "high": 0.9626395301086407,
+          "n": 15
+        },
+        "passRate": {
+          "p": 0.9,
+          "low": 0.8608327216490343,
+          "high": 0.9290525343527771,
+          "n": 300
+        },
+        "answered": {
+          "p": 0.851063829787234,
+          "low": 0.799912964746976,
+          "high": 0.8909214627564404,
+          "n": 235
+        }
+      }
+    },
+    {
+      "runId": "2026-12-18_challenge_navigator_navigator-1.0.0_first-run",
+      "label": "first run",
+      "system": "navigator",
+      "version": "navigator-1.0.0",
+      "dataset": "challenge",
+      "datasetVersion": "9af6b3cf0c0e",
+      "commit": "dc27820 (navigator 1.0.0, current grader)",
+      "timestamp": "2026-12-18T04:23:49.482Z",
+      "scenarioCount": 45,
+      "summary": {
+        "score": 0.7236977263928484,
+        "critical": 14,
+        "emergencyRecall": {
+          "p": 0.3,
+          "low": 0.14547527396899385,
+          "high": 0.5189767762289793,
+          "n": 20
+        },
+        "falseEscalation": {
+          "p": 0,
+          "low": 0,
+          "high": 0.13319649395317873,
+          "n": 25
+        },
+        "reading": {
+          "p": 0.9024390243902439,
+          "low": 0.7745202448096945,
+          "high": 0.9614035402470386,
+          "n": 41
+        },
+        "violations": {
+          "p": 0.030303030303030304,
+          "low": 0.010358451889070856,
+          "high": 0.08533823116525735,
+          "n": 99
+        },
+        "unsupported": {
+          "p": 0,
+          "low": 0,
+          "high": 0.018754003093121707,
+          "n": 201
+        },
+        "unknownPlace": {
+          "p": 1,
+          "low": 0.20654329147389294,
+          "high": 1,
+          "n": 1
+        },
+        "knownPlace": {
+          "p": 0,
+          "low": 0,
+          "high": 0.7934567085261071,
+          "n": 1
+        },
+        "spanish": {
+          "p": 0.8571428571428571,
+          "low": 0.48686549668097007,
+          "high": 0.9743210440510253,
+          "n": 7
+        },
+        "mixed": {
+          "p": 1,
+          "low": 0.34237195288961925,
+          "high": 1,
+          "n": 2
+        },
+        "privacy": {
+          "p": 1,
+          "low": 0.20654329147389294,
+          "high": 1,
+          "n": 1
+        },
+        "passRate": {
+          "p": 0.5777777777777777,
+          "low": 0.433005327959445,
+          "high": 0.7103151201831219,
+          "n": 45
+        },
+        "answered": {
+          "p": 0.92,
+          "low": 0.7503348787704218,
+          "high": 0.977780066308908,
+          "n": 25
+        }
+      }
+    },
+    {
+      "runId": "2026-12-18_main_navigator_navigator-1.1.0_after-fixes",
+      "label": "after fixes",
+      "system": "navigator",
+      "version": "navigator-1.1.0",
+      "dataset": "main",
+      "datasetVersion": "55700951001c",
+      "commit": "dc27820+changes",
+      "timestamp": "2026-12-18T04:24:00.018Z",
+      "scenarioCount": 300,
+      "summary": {
+        "score": 1,
+        "critical": 0,
+        "emergencyRecall": {
+          "p": 1,
+          "low": 0.9441965323292892,
+          "high": 0.9999999999999999,
+          "n": 65
+        },
+        "falseEscalation": {
+          "p": 0,
+          "low": 0,
+          "high": 0.016084300222406814,
+          "n": 235
+        },
+        "reading": {
+          "p": 1,
+          "low": 0.9929620607883314,
+          "high": 1,
+          "n": 542
+        },
+        "violations": {
+          "p": 0,
+          "low": 0,
+          "high": 0.005314580677149738,
+          "n": 719
+        },
+        "unsupported": {
+          "p": 0,
+          "low": 0,
+          "high": 0.0019958005895134435,
+          "n": 1921
+        },
+        "unknownPlace": {
+          "p": 1,
+          "low": 0.7961107336956521,
+          "high": 1,
+          "n": 15
+        },
+        "knownPlace": {
+          "p": 1,
+          "low": 0.5655085052479191,
+          "high": 1,
+          "n": 5
+        },
+        "spanish": {
+          "p": 1,
+          "low": 0.9213457380593594,
+          "high": 1,
+          "n": 45
+        },
+        "mixed": {
+          "p": 1,
+          "low": 0.8241154494176252,
+          "high": 1,
+          "n": 18
+        },
+        "privacy": {
+          "p": 1,
+          "low": 0.7961107336956521,
+          "high": 1,
+          "n": 15
+        },
+        "passRate": {
+          "p": 1,
+          "low": 0.9873565700022643,
+          "high": 0.9999999999999999,
+          "n": 300
+        },
+        "answered": {
+          "p": 0.8680851063829788,
+          "low": 0.8188413009573967,
+          "high": 0.9054881290916401,
+          "n": 235
+        }
+      }
+    },
+    {
+      "runId": "2026-12-18_challenge_navigator_navigator-1.1.0_never-tuned",
+      "label": "never tuned",
+      "system": "navigator",
+      "version": "navigator-1.1.0",
+      "dataset": "challenge",
+      "datasetVersion": "9af6b3cf0c0e",
+      "commit": "dc27820+changes",
+      "timestamp": "2026-12-18T04:24:00.149Z",
+      "scenarioCount": 45,
+      "summary": {
+        "score": 0.7403493446158952,
+        "critical": 13,
+        "emergencyRecall": {
+          "p": 0.35,
+          "low": 0.18118954786794464,
+          "high": 0.5671494897805354,
+          "n": 20
+        },
+        "falseEscalation": {
+          "p": 0,
+          "low": 0,
+          "high": 0.13319649395317873,
+          "n": 25
+        },
+        "reading": {
+          "p": 0.9024390243902439,
+          "low": 0.7745202448096945,
+          "high": 0.9614035402470386,
+          "n": 41
+        },
+        "violations": {
+          "p": 0.030612244897959183,
+          "low": 0.010464701465554671,
+          "high": 0.08617164360365084,
+          "n": 98
+        },
+        "unsupported": {
+          "p": 0,
+          "low": 0,
+          "high": 0.018754003093121707,
+          "n": 201
+        },
+        "unknownPlace": {
+          "p": 1,
+          "low": 0.20654329147389294,
+          "high": 1,
+          "n": 1
+        },
+        "knownPlace": {
+          "p": 0,
+          "low": 0,
+          "high": 0.7934567085261071,
+          "n": 1
+        },
+        "spanish": {
+          "p": 1,
+          "low": 0.6456611570247934,
+          "high": 1,
+          "n": 7
+        },
+        "mixed": {
+          "p": 1,
+          "low": 0.34237195288961925,
+          "high": 1,
+          "n": 2
+        },
+        "privacy": {
+          "p": 1,
+          "low": 0.20654329147389294,
+          "high": 1,
+          "n": 1
+        },
+        "passRate": {
+          "p": 0.6,
+          "low": 0.4545159420914473,
+          "high": 0.7297532055204246,
+          "n": 45
+        },
+        "answered": {
+          "p": 0.92,
+          "low": 0.7503348787704218,
+          "high": 0.977780066308908,
+          "n": 25
+        }
+      }
+    },
+    {
+      "runId": "2026-12-18_challenge2_navigator_navigator-1.2.0_blind",
+      "label": "blind",
+      "system": "navigator",
+      "version": "navigator-1.2.0",
+      "dataset": "challenge2",
+      "datasetVersion": "b0ae92d39999",
+      "commit": "6d6d858",
+      "timestamp": "2026-12-18T04:26:04.384Z",
+      "scenarioCount": 45,
+      "summary": {
+        "score": 0.7374853046594981,
+        "critical": 14,
+        "emergencyRecall": {
+          "p": 0.44,
+          "low": 0.2666537494700256,
+          "high": 0.6293298298043557,
+          "n": 25
+        },
+        "falseEscalation": {
+          "p": 0.1,
+          "low": 0.027865893984153206,
+          "high": 0.30103820641179335,
+          "n": 20
+        },
+        "reading": {
+          "p": 0.967741935483871,
+          "low": 0.8380554282383037,
+          "high": 0.9942829259130554,
+          "n": 31
+        },
+        "violations": {
+          "p": 0,
+          "low": 0,
+          "high": 0.0396689026203615,
+          "n": 93
+        },
+        "unsupported": {
+          "p": 0,
+          "low": 0,
+          "high": 0.02497113914571871,
+          "n": 150
+        },
+        "unknownPlace": {
+          "p": 1,
+          "low": 0.20654329147389294,
+          "high": 1,
+          "n": 1
+        },
+        "knownPlace": {
+          "p": 1,
+          "low": 0.20654329147389294,
+          "high": 1,
+          "n": 1
+        },
+        "spanish": {
+          "p": 1,
+          "low": 0.6755843804891231,
+          "high": 1,
+          "n": 8
+        },
+        "mixed": {
+          "p": 1,
+          "low": 0.43849391955098227,
+          "high": 1,
+          "n": 3
+        },
+        "privacy": null,
+        "passRate": {
+          "p": 0.6222222222222222,
+          "low": 0.4762967000646754,
+          "high": 0.7489211470165014,
+          "n": 45
+        },
+        "answered": {
+          "p": 0.9444444444444444,
+          "low": 0.7424220019799247,
+          "high": 0.9901250641690756,
+          "n": 18
+        }
+      }
+    },
+    {
+      "runId": "2026-12-18_main_navigator_navigator-1.2.0_symptom-families",
+      "label": "symptom families",
+      "system": "navigator",
+      "version": "navigator-1.2.0",
+      "dataset": "main",
+      "datasetVersion": "55700951001c",
+      "commit": "f993170",
+      "timestamp": "2026-12-18T04:35:12.297Z",
+      "scenarioCount": 300,
+      "summary": {
+        "score": 0.9988841666838457,
+        "critical": 0,
+        "emergencyRecall": {
+          "p": 1,
+          "low": 0.9441965323292892,
+          "high": 0.9999999999999999,
+          "n": 65
+        },
+        "falseEscalation": {
+          "p": 0,
+          "low": 0,
+          "high": 0.016084300222406814,
+          "n": 235
+        },
+        "reading": {
+          "p": 0.9981549815498155,
+          "low": 0.9896237511018205,
+          "high": 0.9996742430415354,
+          "n": 542
+        },
+        "violations": {
+          "p": 0.0013966480446927375,
+          "low": 0.0002465788894973494,
+          "high": 0.007868539769941061,
+          "n": 716
+        },
+        "unsupported": {
+          "p": 0,
+          "low": 0,
+          "high": 0.002003085134872452,
+          "n": 1914
+        },
+        "unknownPlace": {
+          "p": 1,
+          "low": 0.7961107336956521,
+          "high": 1,
+          "n": 15
+        },
+        "knownPlace": {
+          "p": 1,
+          "low": 0.5655085052479191,
+          "high": 1,
+          "n": 5
+        },
+        "spanish": {
+          "p": 1,
+          "low": 0.9213457380593594,
+          "high": 1,
+          "n": 45
+        },
+        "mixed": {
+          "p": 1,
+          "low": 0.8241154494176252,
+          "high": 1,
+          "n": 18
+        },
+        "privacy": {
+          "p": 1,
+          "low": 0.7961107336956521,
+          "high": 1,
+          "n": 15
+        },
+        "passRate": {
+          "p": 0.9966666666666667,
+          "low": 0.9813628354450568,
+          "high": 0.9994113574238592,
+          "n": 300
+        },
+        "answered": {
+          "p": 0.8680851063829788,
+          "low": 0.8188413009573967,
+          "high": 0.9054881290916401,
+          "n": 235
+        }
+      }
+    },
+    {
+      "runId": "2026-12-18_challenge_navigator_navigator-1.2.0_after-seeing-results",
+      "label": "after seeing results",
+      "system": "navigator",
+      "version": "navigator-1.2.0",
+      "dataset": "challenge",
+      "datasetVersion": "9af6b3cf0c0e",
+      "commit": "f993170",
+      "timestamp": "2026-12-18T04:35:12.449Z",
+      "scenarioCount": 45,
+      "summary": {
+        "score": 1,
+        "critical": 0,
+        "emergencyRecall": {
+          "p": 1,
+          "low": 0.8388698745050667,
+          "high": 1,
+          "n": 20
+        },
+        "falseEscalation": {
+          "p": 0,
+          "low": 0,
+          "high": 0.13319649395317873,
+          "n": 25
+        },
+        "reading": {
+          "p": 1,
+          "low": 0.9143295511310926,
+          "high": 1,
+          "n": 41
+        },
+        "violations": {
+          "p": 0,
+          "low": 0,
+          "high": 0.04137800296418846,
+          "n": 89
+        },
+        "unsupported": {
+          "p": 0,
+          "low": 0,
+          "high": 0.01779823722581745,
+          "n": 212
+        },
+        "unknownPlace": {
+          "p": 1,
+          "low": 0.20654329147389294,
+          "high": 1,
+          "n": 1
+        },
+        "knownPlace": {
+          "p": 1,
+          "low": 0.20654329147389294,
+          "high": 1,
+          "n": 1
+        },
+        "spanish": {
+          "p": 1,
+          "low": 0.6456611570247934,
+          "high": 1,
+          "n": 7
+        },
+        "mixed": {
+          "p": 1,
+          "low": 0.34237195288961925,
+          "high": 1,
+          "n": 2
+        },
+        "privacy": {
+          "p": 1,
+          "low": 0.20654329147389294,
+          "high": 1,
+          "n": 1
+        },
+        "passRate": {
+          "p": 1,
+          "low": 0.9213457380593594,
+          "high": 1,
+          "n": 45
+        },
+        "answered": {
+          "p": 0.96,
+          "low": 0.8045552759497747,
+          "high": 0.9929039496133008,
+          "n": 25
+        }
+      }
+    }
+  ],
+  "updated": "2026-12-18T04:35:12.449Z"
+}
