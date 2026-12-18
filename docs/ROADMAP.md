@@ -3,7 +3,7 @@
 Ranked: the top item is next. The scheduled builder reads this file every run, picks the top item it can finish and test in one run, and updates the list.
 
 ## Next up
-0. **Review and merge `benefits-and-bills`** (Saketh). Then: refresh the Medicaid table from the July 1, 2026 DMAS income chart.
+0. **Refresh the Medicaid table** from the July 1, 2026 DMAS income chart (the benefits check and coverage section use the January 2026 table).
 1. **Fix: phone header overflows (bug).** At 390 px wide the header's Search button ends at 426 px, so the whole page scrolls sideways on phones. Fit Saved, Search and Menu within 360 px (for example icon-only Menu below 420 px), then re-check 360, 390 and 820 px with no horizontal scroll.
 2. **Spanish version of the site.** Richmond has a large Spanish-speaking population. The navigator already reads and answers in Spanish; the rest of the interface (filters, cards, drawer, guide) doesn't. Start with an interface string table plus a language switch, leaving listing text in English until a Spanish speaker can review it (see Needs Saketh).
 3. **GRTC transit directions.** Add a "By bus" link next to Directions on every mappable location (the listings already carry a `transit` field).
@@ -24,6 +24,7 @@ Ranked: the top item is next. The scheduled builder reads this file every run, p
 - **Keep Supabase in sync after listing edits.** Run `node scripts/sync-supabase.mjs` and paste the SQL into the Supabase SQL editor, or ask Claude to run it through the Supabase connector. (The scheduled builder can't reach Supabase.)
 
 ## Done
+- 2026-12-18: Benefits check and hospital bill helper (`benefits/`), merged live at Saketh's request.
 - 2026-12-18: Offline copy (service worker with a hash-checked, all-or-nothing saved copy; offline banner; footer note). See BUILD_LOG.md.
 - 2026-12-18: "Open now" and hours logic (structured hours, live open/closed status on cards, the hero map and the palette).
 - 2026-12-18: Supabase backend (directory database, read-only to the public) and the care navigator chat. See BUILD_LOG.md.
