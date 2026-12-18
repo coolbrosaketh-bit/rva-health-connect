@@ -17,6 +17,7 @@ import { renderDetail, shareResource, copyText, printDetail } from './ui/detail.
 import { createGuide } from './ui/guide.js';
 import { createNavigator } from './ui/navigator.js';
 import { renderHeroMap, renderHeroFacts } from './ui/hero-map.js';
+import { createPalette } from './ui/palette.js';
 import { createMap } from './map/map.js';
 
 prepareResources(RESOURCES);
@@ -440,6 +441,7 @@ document.addEventListener('click', (e) => {
   } else if (t.dataset.action) {
     const a = t.dataset.action;
     if (a === 'open-guide') guide.open();
+    else if (a === 'open-palette') palette?.open();
     else if (a === 'clear-query') { store.set({ query: '' }); $('#q').focus(); }
     else if (a === 'reset-filters' || a === 'show-all') {
       store.set({ query: '', categories: new Set(), cost: 'any', insurance: 'any', savedOnly: false, sort: state.userLocation ? state.sort : 'recommended' });
@@ -509,4 +511,6 @@ try {
   console.error(err);
 }
 initHeaderScroll();
+let palette = null;
+try { palette = createPalette({ resources: RESOURCES, onOpen: (id) => openDetail(id) }); } catch (err) { console.error(err); }
 render(store.get(), null, null);

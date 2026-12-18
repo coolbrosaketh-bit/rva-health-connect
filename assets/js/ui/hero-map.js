@@ -7,6 +7,7 @@
 import { CATEGORY_BY_ID, CATEGORIES } from '../data/taxonomy.js';
 import { esc, formatDate, pluralize } from '../lib/format.js';
 import { mappableLocations } from '../lib/geo.js';
+import { formatClock } from '../lib/navigator/explain.js';
 
 const MILES_PER_DEG_LAT = 69.0;
 
@@ -37,7 +38,7 @@ export function heroPoints(resources) {
   const out = [];
   for (const r of resources) {
     mappableLocations(r).forEach((l, locIndex) => {
-      out.push({ id: r.id, name: r.name, cat: r.categories[0], label: l.label, street: l.street, area: l.area, lat: l.lat, lng: l.lng, locIndex });
+      out.push({ id: r.id, name: r.name, cat: r.categories[0], label: l.label, street: l.street, area: l.area, lat: l.lat, lng: l.lng, locIndex, openHours: l.openHours || null });
     });
   }
   return out;
@@ -79,15 +80,25 @@ export function renderHeroMap(plot, legend, caption, resources, { reducedMotion 
     const c = CATEGORY_BY_ID[p.cat];
     const where = [p.label !== p.name ? p.label : '', p.street].filter(Boolean).join(', ');
     return `
-      <button class="hero-pin" type="button" data-open="${esc(p.id)}" data-edge="${p.x > 72 ? 'right' : 'left'}"
+      <button class="hero-pin" type="button" data-open="${esc(p.id)}" data-loc="${p.locIndex}" data-edge="${p.x > 72 ? 'right' : 'left'}" data-label="${esc(p.name)}${where ? `, ${esc(where)}` : ''}. ${esc(c.label)}."
         style="left:${p.x.toFixed(2)}%; top:${p.y.toFixed(2)}%; --c:${c.color}; --i:${i}"
         aria-label="${esc(p.name)}${where ? `, ${esc(where)}` : ''}. ${esc(c.label)}. Open details.">
         <span class="hero-pin__dot" aria-hidden="true"></span>
-        <span class="hero-pin__tip" aria-hidden="true"><strong>${esc(p.name)}</strong>${where ? `<span>${esc(where)}</span>` : ''}</span>
+        <span class="hero-pin__tip" aria-hidden="true"><strong>${esc(p.name)}</strong>${where ? `<span>${esc(where)}</span>` : ''}<em class="hero-pin__status"></em></span>
       </button>`;
   }).join('');
 
-  plot.insertAdjacentHTML('beforeend', `<div class="hero-map__areas">${areaHtml}</div>${pinHtml}`);
+  plot.insertAdjacentHTML('beforeend', `<div class="hero-map__areas">${areaHtml}</div>${pinHtml}<p class="hero-live" data-hero-live></p>`);
+  updateLiveStatus(plot, resources);
+  setInterval(() => updateLiveStatus(plot, resources), 60000);
+  // A soft light that follows the pointer across the plate (desktop only).
+  if (window.matchMedia?.('(hover: hover) and (pointer: fine)').matches) {
+    plot.addEventListener('pointermove', (e) => {
+      const r = plot.getBoundingClientRect();
+      plot.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
+      plot.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+    });
+  }
   const scale = plot.querySelector('[data-hero-scale] span');
   if (scale) scale.style.width = `${mileWidthPct.toFixed(2)}%`;
   plot.style.setProperty('--mile', `${mileWidthPct.toFixed(2)}%`);
@@ -118,4 +129,54 @@ export function renderHeroFacts(el, resources, reviewed) {
     [formatDate(reviewed, { short: true }), 'last full review'],
   ];
   el.innerHTML = facts.map(([n, label]) => `<div class="hero-facts__item"><dt>${esc(label)}</dt><dd>${esc(n)}</dd></div>`).join('');
+}
+
+/* ---------- Live status: open right now, in Richmond time ---------- */
+
+const DAY_KEYS = { Mon: 'mon', Tue: 'tue', Wed: 'wed', Thu: 'thu', Fri: 'fri', Sat: 'sat', Sun: 'sun' };
+
+/** The current day and time in Richmond, whatever the visitor's time zone. */
+export function richmondNow(date = new Date()) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .formatToParts(date).map((p) => [p.type, p.value]));
+  const time = `${parts.hour === '24' ? '00' : parts.hour}:${parts.minute}`;
+  return { day: DAY_KEYS[parts.weekday], weekday: parts.weekday, time };
+}
+
+/**
+ * Walk-in status for one location. Crisis-line hours don't count: a 24/7 phone
+ * line doesn't mean the door is open. Returns { status: 'open'|'closed'|'unknown', until }.
+ */
+export function walkInStatus(openHours, now) {
+  const segs = (openHours || []).filter((s) => s.service !== 'crisis-line');
+  if (!segs.length) return { status: 'unknown', until: null };
+  const open = segs.filter((s) => s.days.includes(now.day) && s.open <= now.time && now.time < s.close);
+  if (!open.length) return { status: 'closed', until: null };
+  return { status: 'open', until: open.map((s) => s.close).sort().at(-1) };
+}
+
+/** Updates pins, tips and the readout; called on load and every minute. */
+export function updateLiveStatus(plot, resources, date = new Date()) {
+  if (!plot) return;
+  const now = richmondNow(date);
+  const points = heroPoints(resources);
+  const pins = plot.querySelectorAll('.hero-pin');
+  let openCount = 0;
+  pins.forEach((pin) => {
+    const p = points.find((x) => x.id === pin.dataset.open && String(x.locIndex) === pin.dataset.loc);
+    if (!p) return;
+    const st = walkInStatus(p.openHours, now);
+    if (st.status === 'open') openCount += 1;
+    pin.dataset.status = st.status;
+    const line = st.status === 'open' ? `Open now, until ${formatClock(st.until)}` : st.status === 'closed' ? 'Closed right now' : 'Hours not listed';
+    const tipStatus = pin.querySelector('.hero-pin__status');
+    if (tipStatus) tipStatus.textContent = line;
+    const base = pin.getAttribute('data-label') || '';
+    pin.setAttribute('aria-label', `${base} ${line}. Open details.`);
+  });
+  const readout = plot.querySelector('[data-hero-live]');
+  if (readout) {
+    readout.innerHTML = `<span class="hero-live__dot" aria-hidden="true"></span><span>Richmond · ${esc(now.weekday)} ${esc(formatClock(now.time))}</span><strong>${openCount} open now</strong>`;
+  }
+  plot.dataset.anyOpen = openCount > 0 ? 'true' : 'false';
 }

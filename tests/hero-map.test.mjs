@@ -24,3 +24,23 @@ test('every projected pin lands inside the plot with padding', () => {
   }
   assert.ok(mileWidthPct > 1 && mileWidthPct < 50);
 });
+
+import { richmondNow, walkInStatus } from '../assets/js/ui/hero-map.js';
+
+test('Richmond time is used whatever the visitor’s time zone', () => {
+  // 2026-12-18 16:05 UTC is 11:05 a.m. Friday in Richmond (EST).
+  assert.deepEqual(richmondNow(new Date('2026-12-18T16:05:00Z')), { day: 'fri', weekday: 'Fri', time: '11:05' });
+  // Summer: 2026-07-06 03:30 UTC is 11:30 p.m. Sunday in Richmond (EDT).
+  assert.equal(richmondNow(new Date('2026-07-06T03:30:00Z')).day, 'sun');
+});
+
+test('walk-in status ignores 24/7 crisis lines and respects closing time', () => {
+  const hours = [
+    { service: 'office', days: ['mon', 'tue', 'wed', 'thu', 'fri'], open: '08:00', close: '17:00' },
+    { service: 'crisis-line', days: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'], open: '00:00', close: '24:00' },
+  ];
+  assert.deepEqual(walkInStatus(hours, { day: 'fri', time: '11:05' }), { status: 'open', until: '17:00' });
+  assert.equal(walkInStatus(hours, { day: 'sat', time: '11:05' }).status, 'closed', 'crisis line must not make the office look open');
+  assert.equal(walkInStatus(hours, { day: 'fri', time: '17:00' }).status, 'closed');
+  assert.equal(walkInStatus(null, { day: 'fri', time: '11:05' }).status, 'unknown');
+});
