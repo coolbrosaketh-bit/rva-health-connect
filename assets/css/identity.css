@@ -512,3 +512,12 @@ html { scroll-padding-top: calc(var(--header-h, 72px) + var(--toolbar-h) + var(-
 /* Review round 4 */
 @media (min-width: 1000px) { .hero-map.is-bleed { bottom: 9.5rem; } }
 .ask .ask__form, .ask .ask-flags { color: var(--ink); }
+/* Review round 4, continued */
+.card__cats { align-items: center; }
+.card__cats .card__status { margin-left: auto; }
+@media (max-width: 959px) {
+  .urgent-bar__inner { flex-wrap: nowrap; justify-content: space-between; gap: var(--s-3); }
+  .urgent-bar .long { display: none; }
+  .urgent-bar .short { display: inline; }
+  .urgent-bar__item { white-space: nowrap; }
+}

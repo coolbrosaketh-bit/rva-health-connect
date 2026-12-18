@@ -25,7 +25,7 @@ function cardHTML(item, state) {
   <li class="card${unconfirmed ? ' is-unconfirmed' : ''}${state.selectedId === r.id ? ' is-selected' : ''}" data-id="${esc(r.id)}" style="--spine:${spineFor(r)}">
     <div class="card__top">
       <div class="card__heading">
-        <div class="card__cats">${categoryTags(r)}</div>
+        <div class="card__cats">${categoryTags(r)}${statusBadge(r)}</div>
         <h3 class="card__title" id="t-${esc(r.id)}"><a href="?r=${encodeURIComponent(r.id)}" data-open="${esc(r.id)}">${esc(r.name)}</a></h3>
         <p class="card__kind">${esc(r.kind)}${r.org ? `, ${esc(r.org)}` : ''}</p>
       </div>
@@ -34,7 +34,7 @@ function cardHTML(item, state) {
       </button>
     </div>
     ${r.alert ? `<p class="card__alert">${icon('triangle-alert', { size: 18 })}<span>${esc(r.alert)}</span></p>` : ''}
-    <div class="badges">${statusBadge(r)}${costBadge(r)}${acceptsBadges(r)}</div>
+    <div class="badges">${costBadge(r)}${acceptsBadges(r)}</div>
     <ul class="facts">${facts}</ul>
     ${featureLine(r)}
     <div class="card__actions">

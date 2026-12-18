@@ -2,6 +2,14 @@
 
 What shipped, newest first, with a plain-language explanation of how each piece works.
 
+## 2026-12-18 (evening): Creative-direction round
+
+**What shipped:** the hero is now one composition instead of text-beside-picture: the city's checked locations spread full-bleed behind the headline on a one-mile grid, and dashed lines join locations run by the same organization (CAHN's four centers, the health department's four clinics, Daily Planet's and CrossOver's two each) — a real network, from the data. Cards show live open/closed status and only the practical details a listing confirms (walk-ins, appointment needed, rides for patients, interpreters, Spanish). A new section, "Five things that keep people from care", pairs each barrier (cost, insurance, getting there, language, knowing where to start) with what the site does about it and links to a working filtered view. Night sections carry a faint film grain; the logo draws itself once on load; /lab uses the same identity.
+
+**Kept on purpose:** the forest-night palette (the brand mark and six category colors are built on it; charcoal plus electric lime is one of the most common generated looks), and the plain-language headline, so a stressed visitor knows what the site is in one glance.
+
+**Review fixes after screenshots at 1440, 820 and 390 px:** logo stroke length; map labels regrouped clear of pins; scale bar moved; map no longer spills into the facts strip; navigator form text was white on white; urgent bar wrapped on tablets; live status moved beside category tags; Spanish link tagged lang="es"; lab numbers in the display face; header overflow re-checked. Deep link `?cat=rx&ins=medicaid#urgent` re-tested.
+
 ## 2026-12-18 (afternoon): AI check pipeline, freshness checker, live layer
 
 **AI emergency check (measured, not live).** Blind set 3 (32 emergencies, 22 calm requests that mention alarming words) was written without looking at the rules and committed on its own before any AI code existed. The live rules caught 26 of 32 emergencies (81%, 95% CI 65–91%) with 3 false alarms in 22; the misses were a pill overdose, a seizure, three heavy-bleeding cases and a broken leg. `evals/ai-run.mjs` scores rules alone, a model alone and rules + model on the same scenarios; the model's unreadable replies count as alarms (fail safe). It runs on GitHub Actions with the API key as a repository secret, and results appear in `/lab`. Nothing typed on the site is sent anywhere.
