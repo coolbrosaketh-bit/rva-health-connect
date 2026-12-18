@@ -509,3 +509,6 @@ html { scroll-padding-top: calc(var(--header-h, 72px) + var(--toolbar-h) + var(-
 .barrier__fix p { color: var(--ink-2); }
 .barrier__link { display: inline-flex; margin-top: var(--s-2); font-weight: 700; color: var(--teal); text-underline-offset: 3px; }
 .barrier__link::after { content: ''; width: 0.5em; height: 0.5em; margin: 0.45em 0 0 0.5em; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
+/* Review round 4 */
+@media (min-width: 1000px) { .hero-map.is-bleed { bottom: 9.5rem; } }
+.ask .ask__form, .ask .ask-flags { color: var(--ink); }
