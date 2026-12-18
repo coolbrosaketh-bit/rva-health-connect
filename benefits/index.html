@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Check what you may qualify for — RVA Health Connect</title>
+  <meta name="description" content="A private, three-minute check for Medicaid, SNAP, WIC and hospital financial assistance in Richmond, Virginia. Nothing you type leaves your device.">
+  <meta name="theme-color" content="#0c2920">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="benefits.css">
+</head>
+<body>
+  <header class="bn-top">
+    <div class="bn-wrap"><a class="bn-back" href="../">← RVA Health Connect</a></div>
+  </header>
+  <main class="bn-wrap bn-main">
+    <section class="bn-intro" aria-labelledby="bn-title">
+      <p class="bn-kicker">Check what you may qualify for</p>
+      <h1 class="bn-title" id="bn-title">Help you might be missing.</h1>
+      <p class="bn-lede">Answer a few questions to see whether you may qualify for free health coverage, food benefits, and help paying a hospital bill. It takes about three minutes.</p>
+      <p class="bn-private"><strong>Private:</strong> nothing you type leaves this page or is saved. Close the page and it’s gone.</p>
+      <p class="bn-honest">This is an estimate, not a decision. Only the program can tell you for sure, and applying is free.</p>
+    </section>
+
+    <form class="bn-form" data-bn-form novalidate>
+      <fieldset class="bn-set">
+        <legend>Your household</legend>
+        <label class="bn-field">
+          <span>How many people live with you and share income, counting you?</span>
+          <select data-bn-size>
+            <option value="1">1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7">7 people</option><option value="8">8 people</option><option value="9">9 people</option><option value="10">10 people</option>
+          </select>
+        </label>
+        <div class="bn-income">
+          <label class="bn-field">
+            <span>Household income before taxes</span>
+            <span class="bn-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="0" data-bn-amount aria-describedby="bn-income-help"></span>
+          </label>
+          <label class="bn-field">
+            <span>How often</span>
+            <select data-bn-period>
+              <option value="month">a month</option><option value="week">a week</option><option value="biweek">every 2 weeks</option><option value="semimonth">twice a month</option><option value="year">a year</option>
+            </select>
+          </label>
+        </div>
+        <p class="bn-help" id="bn-income-help">Add up pay, Social Security, unemployment and child support for everyone you counted. If there’s no income, enter 0.</p>
+      </fieldset>
+
+      <fieldset class="bn-set">
+        <legend>Who is in your household? <span>Check all that apply.</span></legend>
+        <label class="bn-check"><input type="checkbox" data-bn-person="adult"><span>An adult age 19 to 64</span></label>
+        <label class="bn-check"><input type="checkbox" data-bn-person="child"><span>A child under 19</span></label>
+        <label class="bn-check"><input type="checkbox" data-bn-person="under5"><span>A child under 5</span></label>
+        <label class="bn-check"><input type="checkbox" data-bn-person="pregnant"><span>Someone pregnant, breastfeeding, or who just had a baby</span></label>
+        <label class="bn-check"><input type="checkbox" data-bn-person="senior"><span>Someone 60 or older, or with a disability</span></label>
+      </fieldset>
+
+      <fieldset class="bn-set">
+        <legend>Does anyone already get or have… <span>Check all that apply.</span></legend>
+        <label class="bn-check"><input type="checkbox" data-bn-gets="snap"><span>SNAP (food stamps, EBT)</span></label>
+        <label class="bn-check"><input type="checkbox" data-bn-gets="wic"><span>WIC</span></label>
+        <label class="bn-check"><input type="checkbox" data-bn-gets="lunch"><span>Free or reduced school lunch</span></label>
+        <label class="bn-check"><input type="checkbox" data-bn-gets="housing"><span>Subsidized or public housing</span></label>
+        <label class="bn-check"><input type="checkbox" data-bn-gets="homeless"><span>No stable place to live right now</span></label>
+      </fieldset>
+    </form>
+
+    <section class="bn-results" aria-labelledby="bn-results-title">
+      <h2 class="bn-h2" id="bn-results-title">What you may qualify for</h2>
+      <div aria-live="polite" data-bn-results><p class="bn-empty">Enter your household size and income to see results.</p></div>
+    </section>
+
+    <section class="bn-bill" id="bill" aria-labelledby="bn-bill-title">
+      <p class="bn-kicker">Hospital bill helper</p>
+      <h2 class="bn-h2" id="bn-bill-title">Got a hospital bill you can’t pay?</h2>
+      <p class="bn-lede">Nonprofit hospitals must have a financial assistance policy, and many people who qualify never apply. VCU Health and Bon Secours both give free care to households at or under 200% of the poverty guideline, and discounts above that. Other hospitals have their own policies that this page doesn’t cover yet; ask their billing office for their financial assistance policy.</p>
+      <form class="bn-form bn-form--bill" data-bn-bill novalidate>
+        <label class="bn-field">
+          <span>Which hospital sent the bill?</span>
+          <select data-bn-hospital>
+            <option value="">Choose a hospital</option>
+            <optgroup label="VCU Health">
+              <option value="vcu:VCU Medical Center">VCU Medical Center or another VCU Health hospital</option>
+            </optgroup>
+            <optgroup label="Bon Secours">
+              <option value="bon-secours:St. Mary’s Hospital">St. Mary’s Hospital</option>
+              <option value="bon-secours:Memorial Regional Medical Center">Memorial Regional Medical Center</option>
+              <option value="bon-secours:Richmond Community Hospital">Richmond Community Hospital</option>
+              <option value="bon-secours:St. Francis Medical Center">St. Francis Medical Center</option>
+            </optgroup>
+          </select>
+        </label>
+        <fieldset class="bn-set bn-set--inline">
+          <legend>Do you have health insurance?</legend>
+          <label class="bn-check"><input type="radio" name="bn-ins" value="no" data-bn-ins><span>No</span></label>
+          <label class="bn-check"><input type="radio" name="bn-ins" value="yes" data-bn-ins><span>Yes</span></label>
+        </fieldset>
+        <div class="bn-income">
+          <label class="bn-field"><span>Date of service (the visit)</span><input type="date" data-bn-service></label>
+          <label class="bn-field"><span>Date of the first bill</span><input type="date" data-bn-billdate></label>
+        </div>
+        <p class="bn-help">Dates are optional. They let us count the days left to apply.</p>
+      </form>
+      <div aria-live="polite" data-bn-bill-out></div>
+    </section>
+
+    <section class="bn-sources" aria-labelledby="bn-sources-title">
+      <h2 class="bn-h3" id="bn-sources-title">Where these numbers come from</h2>
+      <div data-bn-sources></div>
+      <p class="bn-help">RVA Health Connect is an independent community project. This page gives estimates from published rules; it isn’t legal or financial advice, and only each program can decide. <a href="https://github.com/coolbrosaketh-bit/rva-health-connect/issues/new?title=Benefits%20check%20correction">Report a mistake</a>.</p>
+    </section>
+  </main>
+  <noscript><p class="bn-wrap">This check needs JavaScript. Call <a href="tel:211">211</a> (weekdays 9 a.m.–5 p.m.) for help with benefits.</p></noscript>
+  <script type="module" src="benefits.js"></script>
+</body>
+</html>

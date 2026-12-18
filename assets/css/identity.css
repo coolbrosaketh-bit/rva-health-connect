@@ -671,3 +671,7 @@ html { scroll-padding-top: calc(var(--header-h, 72px) + var(--toolbar-h) + var(-
 .ask-speak:has(.speak-btn[hidden]) { display: none; }
 .ask-alert + .ask-speak { justify-content: flex-start; margin: var(--s-4) 0 0; }
 @media print { .speak-btn { display: none !important; } }
+
+/* ---------- Coverage: link to the benefits check ---------- */
+.coverage__check { margin-top: var(--s-5); max-width: 52ch; color: var(--ink-2); }
+.coverage__check a { font-weight: 750; }
