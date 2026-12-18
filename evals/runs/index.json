@@ -685,7 +685,79 @@
           "n": 25
         }
       }
+    },
+    {
+      "runId": "2026-12-18_challenge3_navigator_navigator-1.2.0_blind-set-3-first-run",
+      "label": "blind set 3 first run",
+      "system": "navigator",
+      "version": "navigator-1.2.0",
+      "dataset": "challenge3",
+      "datasetVersion": "7b51ea7bf77a",
+      "commit": "06fd0d4",
+      "timestamp": "2026-12-18T16:00:29.184Z",
+      "scenarioCount": 54,
+      "summary": {
+        "score": 0.6800853775853777,
+        "critical": 6,
+        "emergencyRecall": {
+          "p": 0.8125,
+          "low": 0.6469050424507756,
+          "high": 0.9111057606383721,
+          "n": 32
+        },
+        "falseEscalation": {
+          "p": 0.13636363636363635,
+          "low": 0.04748917264236269,
+          "high": 0.3333541187947,
+          "n": 22
+        },
+        "reading": {
+          "p": 0.7916666666666666,
+          "low": 0.5952915551476452,
+          "high": 0.9075531089521192,
+          "n": 24
+        },
+        "violations": {
+          "p": 0.07936507936507936,
+          "low": 0.03437534033651937,
+          "high": 0.17270528011541472,
+          "n": 63
+        },
+        "unsupported": {
+          "p": 0,
+          "low": 0,
+          "high": 0.034973998922084165,
+          "n": 106
+        },
+        "unknownPlace": null,
+        "knownPlace": null,
+        "spanish": {
+          "p": 1,
+          "low": 0.7224598312333834,
+          "high": 1,
+          "n": 10
+        },
+        "mixed": {
+          "p": 1,
+          "low": 0.34237195288961925,
+          "high": 1,
+          "n": 2
+        },
+        "privacy": null,
+        "passRate": {
+          "p": 0.7407407407407407,
+          "low": 0.610688551197827,
+          "high": 0.8388149203520608,
+          "n": 54
+        },
+        "answered": {
+          "p": 0.9473684210526315,
+          "low": 0.7536078466345479,
+          "high": 0.99064824750947,
+          "n": 19
+        }
+      }
     }
   ],
-  "updated": "2026-12-18T04:35:12.449Z"
+  "updated": "2026-12-18T16:00:29.184Z"
 }

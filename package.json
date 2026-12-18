@@ -8,8 +8,9 @@
     "test": "node --test",
     "build:data": "node scripts/build-data.mjs",
     "check:data": "node scripts/build-data.mjs --check",
-    "eval": "node evals/run.mjs && node evals/run.mjs --dataset challenge --system navigator && node evals/run.mjs --dataset challenge2 --system navigator",
-    "start": "python3 -m http.server 8000"
+    "eval": "node evals/run.mjs && node evals/run.mjs --dataset challenge --system navigator && node evals/run.mjs --dataset challenge2 --system navigator && node evals/run.mjs --dataset challenge3 --system navigator",
+    "start": "python3 -m http.server 8000",
+    "eval:ai": "node evals/ai-run.mjs"
   },
   "license": "MIT",
   "devDependencies": {
