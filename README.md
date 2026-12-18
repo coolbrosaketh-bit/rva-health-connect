@@ -16,6 +16,7 @@ A directory of free and low-cost health care in Richmond, Virginia — clinics, 
 - **Honest about uncertainty.** Each listing shows the date it was last checked and links to its sources. Unconfirmed listings are labeled and kept off the map.
 - **The week, hour by hour.** A heat grid counts how many checked locations are open at each hour of the week, from their listed hours (crisis lines don't count as an open door). Select an hour to see which places are open then.
 - **Read aloud.** Listing details and navigator answers can be read out, with phone numbers spoken digit by digit and hours in full words. It uses only voices that run on the device, so nothing is sent anywhere; with no on-device voice, the button doesn't appear.
+- **Printable flyers.** [`flyers/`](flyers/) makes a one-page flyer for each kind of help (doctor visits, dental, mental health and more) for libraries, laundromats and shelters: big phone numbers, who can go, addresses and hours copied word for word from confirmed listings, an emergency box, optional tear-off phone tabs, and a QR code that opens the live list. The QR codes are pre-built SVGs (`npm run build:flyers`), and the tests decode each one to confirm it opens the right page.
 - **Works with no signal.** After one visit, a checked copy of the directory is saved on the device, so it still opens offline and every phone number can still be called (calls don't need data). See [Offline copy](#offline-copy).
 
 ## Navigator (beta): describe your situation
@@ -150,6 +151,8 @@ data/
   schema/                  JSON Schema every listing must pass
 scripts/build-data.mjs     Writes data/resources.json from resources.js
 scripts/build-sw.mjs       Writes the offline file list and hashes into sw.js
+scripts/build-flyers.mjs   Writes the flyer QR codes (flyers/qr/*.svg)
+flyers/                    Printable flyer maker
 tests/                     Node test runner: data, schema, hours, search, navigator, eval gate
 evals/                     Evaluation lab: scenarios, grader, runner, recorded runs
 lab/                       Evaluation dashboard (reads evals/runs/)

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Print a flyer — RVA Health Connect</title>
+  <meta name="description" content="Print a one-page flyer of free and low-cost health care in Richmond, Virginia, for a library, laundromat, shelter or waiting room.">
+  <meta name="theme-color" content="#0c2920">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="flyers.css">
+</head>
+<body>
+  <header class="fly-top">
+    <div class="fly-wrap fly-top__inner">
+      <a class="fly-back" href="../">← RVA Health Connect</a>
+    </div>
+  </header>
+  <main class="fly-wrap fly-main">
+    <section class="fly-controls" aria-labelledby="fly-title">
+      <h1 class="fly-title" id="fly-title">Print a flyer</h1>
+      <p class="fly-lede">For a library, laundromat, shelter, church or waiting room. Phone numbers stay useful on paper, even for people with no phone data. The QR code opens the current list, so the flyer never goes stale.</p>
+      <form class="fly-form" data-fly-form>
+        <label class="fly-field">
+          <span>What kind of help?</span>
+          <select data-fly-kind></select>
+        </label>
+        <label class="fly-check">
+          <input type="checkbox" data-fly-tabs checked>
+          <span>Tear-off phone tabs along the bottom</span>
+        </label>
+        <button class="fly-print" type="button" data-fly-print>Print this flyer</button>
+      </form>
+      <p class="fly-note">Prints on US Letter paper; longer lists (doctor visits, mental health, everything) run to two pages, so print double-sided. Only listings checked against official sources are included, word for word from the directory. Spanish headings are awaiting review by a Spanish speaker.</p>
+    </section>
+    <article class="sheet" aria-label="Flyer preview" data-fly-sheet>
+      <p>Loading the directory…</p>
+    </article>
+  </main>
+  <noscript><p class="fly-wrap">The flyer maker needs JavaScript. Call <a href="tel:211">211</a> for help finding services.</p></noscript>
+  <script type="module" src="flyers.js"></script>
+</body>
+</html>

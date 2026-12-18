@@ -12,10 +12,13 @@
     "start": "python3 -m http.server 8000",
     "eval:ai": "node evals/ai-run.mjs",
     "build:sw": "node scripts/build-sw.mjs",
-    "check:sw": "node scripts/build-sw.mjs --check"
+    "check:sw": "node scripts/build-sw.mjs --check",
+    "build:flyers": "node scripts/build-flyers.mjs"
   },
   "license": "MIT",
   "devDependencies": {
-    "ajv": "^8.20.0"
+    "ajv": "^8.20.0",
+    "jsqr": "^1.4.0",
+    "qrcode": "^1.5.4"
   }
 }

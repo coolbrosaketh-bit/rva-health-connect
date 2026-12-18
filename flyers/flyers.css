@@ -1,0 +1,91 @@
+/* Flyer maker. Screen: controls plus a paper preview. Print: the sheet alone, on US Letter. */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/instrument-serif-latin.woff2') format('woff2');
+}
+:root { --font-display: 'Instrument Serif', Georgia, serif; --night: #0c2920; --night-ink-2: #b9d0c6; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: var(--text-md); line-height: var(--leading-body); }
+h1, h2, h3, p, ol, ul, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+a { color: var(--teal); }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+.fly-wrap { width: min(100% - 2rem, 1180px); margin-inline: auto; }
+.fly-top { background: var(--night); }
+.fly-top__inner { padding-block: var(--s-4); }
+.fly-back { color: #f2f8f4; font-weight: 700; text-decoration: none; }
+.fly-back:hover { text-decoration: underline; }
+.fly-top :focus-visible { outline-color: #fff; }
+
+.fly-main { display: grid; gap: var(--s-8); padding-block: var(--s-8) var(--s-12); }
+@media (min-width: 1100px) { .fly-main { grid-template-columns: 320px minmax(0, 1fr); align-items: start; } .fly-controls { position: sticky; top: var(--s-6); } }
+.fly-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.2rem, 1.6rem + 2vw, 3rem); line-height: 1; letter-spacing: -0.012em; }
+.fly-lede { margin-top: var(--s-4); color: var(--ink-2); }
+.fly-form { display: grid; gap: var(--s-4); margin-top: var(--s-6); }
+.fly-field { display: grid; gap: var(--s-2); font-weight: 700; }
+.fly-field select { min-height: 48px; padding: 0 var(--s-3); border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); font: inherit; font-weight: 400; color: var(--ink); }
+.fly-check { display: flex; gap: var(--s-3); align-items: flex-start; }
+.fly-check input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--teal); }
+.fly-print { min-height: 48px; border: 0; border-radius: 999px; background: var(--teal); color: #fff; font: 700 var(--text-md) var(--font); cursor: pointer; }
+.fly-print:hover { background: var(--teal-hover); }
+.fly-note { margin-top: var(--s-4); font-size: var(--text-sm); color: var(--ink-3); }
+
+/* ---------- The sheet ---------- */
+.sheet {
+  width: min(100%, 8.5in); margin-inline: auto; padding: clamp(16px, 4vw, 0.5in);
+  background: #fff; color: #111; border-radius: 4px; box-shadow: 0 30px 60px -30px rgb(23 34 29 / 0.35), 0 0 0 1px var(--line);
+  font-size: 10.5pt; line-height: 1.35;
+}
+.sheet a { color: inherit; text-decoration: none; }
+.sheet__head { display: flex; justify-content: space-between; gap: 0.3in; align-items: flex-start; padding-bottom: 0.15in; border-bottom: 3px solid #123f31; }
+.sheet__brand { font-size: 10pt; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; color: #123f31; }
+.sheet__title { margin-top: 4px; font-family: var(--font-display); font-weight: 400; font-size: clamp(22pt, 5vw, 30pt); line-height: 1.02; letter-spacing: -0.01em; }
+.sheet__es { margin-top: 4px; font-size: 12pt; color: #333; }
+.sheet__qr { flex: none; width: 1.25in; text-align: center; }
+.sheet__qr img { display: block; width: 100%; height: auto; }
+.sheet__qr figcaption { margin-top: 2px; font-size: 8.5pt; line-height: 1.2; color: #333; }
+
+.sheet__list { margin-top: 0.15in; columns: 2 3.2in; column-gap: 0.3in; }
+.entry { break-inside: avoid; padding: 0.08in 0 0.1in; border-bottom: 1px solid #d9d9d9; }
+.entry__name { font-size: 12pt; font-weight: 750; line-height: 1.2; }
+.entry__meta { font-size: 10pt; color: #444; }
+.entry__phone { margin-top: 2px; font-size: 15pt; font-weight: 750; letter-spacing: 0.01em; }
+.entry__sms { font-size: 10pt; font-weight: 400; }
+.entry__urgent { font-size: 10pt; }
+.entry__who { margin-top: 3px; }
+.entry__who span { font-weight: 700; }
+.entry__places { margin-top: 3px; display: grid; gap: 3px; }
+.entry__places li { padding-left: 10px; border-left: 2px solid #9ab8ab; }
+.entry__hours { display: block; color: #333; }
+.entry__web { margin-top: 3px; font-weight: 700; word-break: break-word; }
+
+.sheet__urgent { margin-top: 0.15in; padding: 0.1in 0.14in; border: 2px solid #111; border-radius: 6px; display: grid; gap: 3px; }
+.sheet__foot { margin-top: 0.1in; font-size: 10pt; color: #333; }
+
+.sheet__tabs { display: flex; margin-top: 0.15in; border-top: 2px dashed #555; break-inside: avoid; page-break-inside: avoid; }
+.tab { position: relative; flex: 1 1 0; min-width: 0; height: 1.9in; border-left: 1px dashed #777; overflow: hidden; }
+.tab:last-child { border-right: 1px dashed #777; }
+.tab__inner { position: absolute; left: 50%; top: 50%; width: 1.75in; display: grid; gap: 2px; text-align: center; transform: translate(-50%, -50%) rotate(-90deg); }
+.tab__name { font-size: 10pt; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tab__phone { font-size: 11pt; font-weight: 750; white-space: nowrap; }
+
+@media (max-width: 560px) {
+  .sheet__head { flex-direction: column; }
+  .sheet__qr { width: 1in; }
+}
+
+@media print {
+  @page { size: letter; margin: 0.45in; }
+  body { background: #fff; }
+  .fly-top, .fly-controls, noscript { display: none !important; }
+  .fly-wrap, .fly-main { width: auto; margin: 0; padding: 0; display: block; }
+  .sheet { width: auto; padding: 0; box-shadow: none; border-radius: 0; }
+  .sheet__head { flex-direction: row; }
+  .sheet__title { font-size: 28pt; }
+  .sheet__qr { width: 1.25in; }
+}
