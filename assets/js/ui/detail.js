@@ -3,6 +3,7 @@ import { esc, telHref, smsHref, fullAddress, formatDate } from '../lib/format.js
 import { isMappable } from '../lib/geo.js';
 import { resourceLink } from '../lib/url.js';
 import { icon } from './icons.js';
+import { speakButton } from './speak.js';
 import {
   spineFor, categoryTags, costBadge, acceptsBadges, callButton, directionsButton, websiteButton, primaryLocation, statusBadge,
 } from './render.js';
@@ -106,6 +107,7 @@ export function renderDetail(dialog, r, state) {
         <button class="btn btn--quiet" type="button" data-save="${esc(r.id)}" aria-pressed="${saved}">${icon(saved ? 'bookmark-check' : 'bookmark', { size: 18 })}<span>${saved ? 'Saved' : 'Save'}</span></button>
         <button class="btn btn--quiet" type="button" data-share="${esc(r.id)}">${icon('share-2', { size: 18 })}Share</button>
         <button class="btn btn--quiet" type="button" data-print>${icon('printer', { size: 18 })}Print</button>
+        ${speakButton('en')}
       </div>
 
       ${section('How to get started', list(r.howToStart, 'detail__steps', 'ol'))}

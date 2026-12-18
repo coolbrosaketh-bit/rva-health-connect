@@ -13,6 +13,8 @@ import { reasonText, unknownText, missingText, understoodChips, categoryLabel, M
 import { esc, telHref } from '../lib/format.js';
 import { directionsButton } from './render.js';
 import { icon } from './icons.js';
+import { speakButton } from './speak.js';
+import { navigatorScript } from '../lib/speech.js';
 
 const EXAMPLES = [
   { lang: 'en', text: 'No insurance, my son has a fever, we live in Southside and take the bus' },
@@ -128,13 +130,14 @@ function footerHtml(lang) {
     : `Matched with fixed rules (${NAVIGATOR_VERSION}), no AI. It only shows verified directory data. <a href="lab/">See how it’s tested</a>`}</p>`;
 }
 
-export function createNavigator(root, { resources, onOpen }) {
+export function createNavigator(root, { resources, onOpen, speaker = null }) {
   const form = root.querySelector('[data-ask-form]');
   const input = root.querySelector('#ask-text');
   const output = root.querySelector('[data-ask-output]');
   const examples = root.querySelector('[data-ask-examples]');
   let overrides = {};
   let lastText = '';
+  let lastResult = null;
   let liveTimer;
 
   examples.innerHTML = EXAMPLES.map((e) => `<li><button type="button" class="ask-example" lang="${e.lang}" data-ask-example="${esc(e.text)}">${esc(e.text)}</button></li>`).join('');
@@ -145,8 +148,14 @@ export function createNavigator(root, { resources, onOpen }) {
     if (result.type === 'emergency') html = emergencyHtml(result, lang);
     else if (result.type === 'need-more') html = `<h3 class="ask-summary" tabindex="-1" data-ask-focus>${esc(MESSAGES[lang].needMore)}</h3>`;
     else html = resultsHtml(result, lang);
-    output.innerHTML = `<div lang="${lang}">${html}${result.type === 'emergency' ? '' : footerHtml(lang)}</div>`;
+    const speak = `<div class="ask-speak">${speakButton(lang)}</div>`;
+    // Read aloud sits under an emergency alert (never above the 911 button) and above other answers.
+    output.innerHTML = result.type === 'emergency'
+      ? `<div lang="${lang}">${html}${speak}</div>`
+      : `<div lang="${lang}">${speak}${html}${footerHtml(lang)}</div>`;
     output.hidden = false;
+    lastResult = result;
+    try { speaker?.stop(); speaker?.sync(output); } catch (err) { console.error(err); }
     if (focus) output.querySelector('[data-ask-focus]')?.focus({ preventScroll: false });
   }
 
@@ -177,6 +186,11 @@ export function createNavigator(root, { resources, onOpen }) {
   });
 
   root.addEventListener('click', (e) => {
+    const sp = e.target.closest('[data-speak]');
+    if (sp && speaker && lastResult) {
+      speaker.toggle(sp, navigatorScript(lastResult, { max: MAX_RESULTS }), lastResult.lang);
+      return;
+    }
     const ex = e.target.closest('[data-ask-example]');
     if (ex) {
       input.value = ex.dataset.askExample;

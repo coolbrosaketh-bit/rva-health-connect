@@ -663,3 +663,11 @@ html { scroll-padding-top: calc(var(--header-h, 72px) + var(--toolbar-h) + var(-
 }
 @media (prefers-reduced-motion: reduce) { .week-cell { transition: none; } .week-cell:hover { transform: none; } }
 @media print { .week { display: none; } }
+
+/* ---------- Read aloud ---------- */
+.speak-btn[hidden] { display: none; }
+.speak-btn[aria-pressed='true'] { background: var(--teal-tint); color: var(--teal-hover); border-color: var(--teal); }
+.ask-speak { display: flex; justify-content: flex-end; margin-bottom: var(--s-3); }
+.ask-speak:has(.speak-btn[hidden]) { display: none; }
+.ask-alert + .ask-speak { justify-content: flex-start; margin: var(--s-4) 0 0; }
+@media print { .speak-btn { display: none !important; } }

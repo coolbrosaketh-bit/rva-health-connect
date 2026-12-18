@@ -20,6 +20,8 @@ import { renderHeroMap, renderHeroFacts, heroPoints, richmondNow } from './ui/he
 import { createPalette } from './ui/palette.js';
 import { initOffline } from './ui/offline.js';
 import { renderWeekChart } from './ui/week-chart.js';
+import { createSpeaker } from './ui/speak.js';
+import { listingScript } from './lib/speech.js';
 import { createMap } from './map/map.js';
 
 prepareResources(RESOURCES);
@@ -222,9 +224,14 @@ function openDetail(id, trigger = document.activeElement) {
   store.set({ openId: id, selectedId: id });
 }
 
+let speaker = null;
+try { speaker = createSpeaker(window); } catch (err) { console.error(err); }
+
 function renderDetailFor(state) {
   if (state.openId) {
+    speaker?.stop();
     renderDetail(dom.detail, byId.get(state.openId), state);
+    try { speaker?.sync(dom.detail); } catch (err) { console.error(err); }
     if (!dom.detail.open) dom.detail.showModal();
     dom.detail.querySelector('.drawer__body').scrollTop = 0;
     dom.detail.querySelector('#detail-title')?.setAttribute('tabindex', '-1');
@@ -235,6 +242,7 @@ function renderDetailFor(state) {
 }
 
 dom.detail.addEventListener('close', () => {
+  speaker?.stop();
   if (store.get().openId) store.set({ openId: null });
   if (detailTrigger?.isConnected) detailTrigger.focus();
   detailTrigger = null;
@@ -242,11 +250,14 @@ dom.detail.addEventListener('close', () => {
 dom.detail.addEventListener('click', (e) => {
   if (e.target === dom.detail || e.target.closest('[data-close]')) dom.detail.close();
   if (e.target.closest('[data-print]')) printDetail();
+  const speakBtn = e.target.closest('[data-speak]');
+  const open = byId.get(store.get().openId);
+  if (speakBtn && speaker && open) speaker.toggle(speakBtn, listingScript(open), 'en');
 });
 
 /* ---------- Navigator ---------- */
 const askRoot = $('#ask');
-if (askRoot) createNavigator(askRoot, { resources: RESOURCES, onOpen: (id, trigger) => openDetail(id, trigger) });
+if (askRoot) createNavigator(askRoot, { resources: RESOURCES, onOpen: (id, trigger) => openDetail(id, trigger), speaker });
 
 /* ---------- Saved ---------- */
 function toggleSaved(id) {

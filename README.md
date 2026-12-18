@@ -14,6 +14,8 @@ A directory of free and low-cost health care in Richmond, Virginia — clinics, 
 - **Details that answer the next question.** Services, who can go, how to get started, what to bring, hours, every location, every phone number, and where the information came from.
 - **Save, share, print.** Saved places stay on the device (localStorage). Share uses the native share sheet or copies a link. Print produces a clean contact sheet.
 - **Honest about uncertainty.** Each listing shows the date it was last checked and links to its sources. Unconfirmed listings are labeled and kept off the map.
+- **The week, hour by hour.** A heat grid counts how many checked locations are open at each hour of the week, from their listed hours (crisis lines don't count as an open door). Select an hour to see which places are open then.
+- **Read aloud.** Listing details and navigator answers can be read out, with phone numbers spoken digit by digit and hours in full words. It uses only voices that run on the device, so nothing is sent anywhere; with no on-device voice, the button doesn't appear.
 - **Works with no signal.** After one visit, a checked copy of the directory is saved on the device, so it still opens offline and every phone number can still be called (calls don't need data). See [Offline copy](#offline-copy).
 
 ## Navigator (beta): describe your situation
