@@ -1,0 +1,37 @@
+name: Listing freshness check
+# On the 1st of every month (and on demand), re-read every listing's source pages.
+# If anything needs a look, open an issue with a checklist. Never edits listings.
+on:
+  schedule:
+    - cron: '17 13 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency: freshness
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Re-read source pages
+        run: node scripts/check-sources.mjs --out freshness-report.md --update-snapshots
+      - name: Open an issue if anything needs a look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if grep -q "nothing needs a look" freshness-report.md; then
+            echo "All clear."
+          else
+            gh issue create --title "Listing freshness check: $(date +%Y-%m-%d)" --body-file freshness-report.md
+          fi
+      - name: Save page fingerprints for next month
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/source-snapshots.json
+          git commit -m "Freshness check: update source fingerprints" || echo "No changes"
+          git push
