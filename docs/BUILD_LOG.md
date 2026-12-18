@@ -2,6 +2,12 @@
 
 What shipped, newest first, with a plain-language explanation of how each piece works.
 
+## 2026-12-18 (late): Directory clarity, night map, 211, and a correction
+
+**Correction:** the site said 211 Virginia answers "at any hour". Since September 27, 2026, 211 Virginia's live help (phone, text, chat, email) runs Monday–Friday 9 a.m.–5 p.m. ET; its online search works 24/7. Every mention was corrected (urgent bar, urgent section, story section, navigator replies in English and Spanish, Help me choose tips, empty state, no-JavaScript message) and recorded in the README's corrections table. Source: 211virginia.org announcements.
+
+**What shipped:** cards show "Who can go" and "First step" word for word from the listing, so eligibility isn't hidden behind Details. The directory map is a night panel (OpenStreetMap tiles recolored with CSS) whose popups show live status, cost and who can go. A mint 211 band sits right after the directory as the next step for anyone who didn't find what they need. The detail drawer has an editorial title and live status. Filter changes ease new results in, in order (skipped with reduced motion). Numbers people dial stay in Atkinson Hyperlegible, because the display serif's "1" can be misread as "l".
+
 ## 2026-12-18 (evening): Creative-direction round
 
 **What shipped:** the hero is now one composition instead of text-beside-picture: the city's checked locations spread full-bleed behind the headline on a one-mile grid, and dashed lines join locations run by the same organization (CAHN's four centers, the health department's four clinics, Daily Planet's and CrossOver's two each) — a real network, from the data. Cards show live open/closed status and only the practical details a listing confirms (walk-ins, appointment needed, rides for patients, interpreters, Spanish). A new section, "Five things that keep people from care", pairs each barrier (cost, insurance, getting there, language, knowing where to start) with what the site does about it and links to a working filtered view. Night sections carry a faint film grain; the logo draws itself once on load; /lab uses the same identity.

@@ -579,3 +579,8 @@ html { scroll-padding-top: calc(var(--header-h, 72px) + var(--toolbar-h) + var(-
 .detail__section { padding-top: var(--s-6); border-top: 1px solid var(--line); }
 .detail__section h3 { font-size: var(--text-sm); font-weight: 800; color: var(--teal); margin-bottom: var(--s-3); }
 .drawer .badges { margin-top: var(--s-4); }
+/* Review: numbers people dial stay in Atkinson Hyperlegible, whose 1 can't be read as l */
+.call211__number { font-family: var(--font); font-weight: 800; letter-spacing: -0.05em; font-size: clamp(4.5rem, 2.8rem + 6vw, 8.5rem); }
+.call211__title .num { font-family: var(--font); font-weight: 750; letter-spacing: -0.02em; font-size: 0.9em; }
+.map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) grayscale(0.55) sepia(0.35) hue-rotate(95deg) saturate(1.1) brightness(1.05) contrast(0.88); }
+.popup .card__line { margin-top: var(--s-3); }

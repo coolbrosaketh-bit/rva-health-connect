@@ -4,7 +4,7 @@ import { isMappable } from '../lib/geo.js';
 import { resourceLink } from '../lib/url.js';
 import { icon } from './icons.js';
 import {
-  spineFor, categoryTags, costBadge, acceptsBadges, callButton, directionsButton, websiteButton, primaryLocation,
+  spineFor, categoryTags, costBadge, acceptsBadges, callButton, directionsButton, websiteButton, primaryLocation, statusBadge,
 } from './render.js';
 
 const REPORT_URL = 'https://github.com/coolbrosaketh-bit/rva-health-connect/issues/new';
@@ -93,7 +93,7 @@ export function renderDetail(dialog, r, state) {
       ${unconfirmed ? `<p class="notice">${icon('triangle-alert', { size: 18 })}<span>${esc(r.verification.note)}</span></p>` : ''}
       ${r.alert ? `<p class="notice">${icon('triangle-alert', { size: 18 })}<span>${esc(r.alert)}</span></p>` : ''}
       <p class="detail__summary">${esc(r.summary)}</p>
-      <div class="badges">${costBadge(r)}${acceptsBadges(r)}</div>
+      <div class="badges">${statusBadge(r)}${costBadge(r)}${acceptsBadges(r)}</div>
       ${r.costNote ? `<p class="detail__note">${esc(r.costNote)}</p>` : ''}
 
       <div class="detail__actions">
