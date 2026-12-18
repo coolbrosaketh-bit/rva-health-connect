@@ -433,7 +433,7 @@ html { scroll-padding-top: calc(var(--header-h, 72px) + var(--toolbar-h) + var(-
 
 /* Logo: the cross and the route draw themselves once. */
 @media (prefers-reduced-motion: no-preference) {
-  .site-header .brand__mark path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: mark-draw 900ms var(--ease-out) 150ms forwards; }
+  .site-header .brand__mark path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: mark-draw 900ms var(--ease-out) 150ms forwards; }
   .site-header .brand__mark path + path { animation-delay: 380ms; }
   .site-header .brand__mark circle { transform-origin: 28.25px 18px; animation: mark-pop 500ms var(--ease-out) 900ms both; }
 }
@@ -456,11 +456,12 @@ html { scroll-padding-top: calc(var(--header-h, 72px) + var(--toolbar-h) + var(-
   }
   /* The mask would also hide pins near the copy; pins sit right of 38% so it never does. */
   .hero-map.is-bleed .hero-map__plot::before { background: radial-gradient(70% 80% at 72% 50%, transparent 30%, rgb(12 41 32 / 0.9) 100%); }
-  .hero-map.is-bleed .hero-map__caption, .hero-map.is-bleed .hero-map__legend { position: absolute; right: var(--gutter); z-index: 3; pointer-events: auto; text-align: right; }
-  .hero-map.is-bleed .hero-map__caption { bottom: calc(clamp(1.5rem, 1rem + 1.5vw, 2.5rem) + 7.5rem); max-width: 34ch; }
-  .hero-map.is-bleed .hero-map__legend { bottom: calc(clamp(1.5rem, 1rem + 1.5vw, 2.5rem) + 5.6rem); justify-content: flex-end; }
-  .hero-map.is-bleed .hero-live { top: auto; bottom: calc(clamp(1.5rem, 1rem + 1.5vw, 2.5rem) + 10.5rem); right: var(--gutter); }
-  .hero-map.is-bleed .hero-map__scale { left: auto; right: calc(var(--gutter) + 0px); bottom: auto; top: 22px; justify-items: end; }
+  /* Map furniture lives in one quiet column, top right, clear of pins and copy. */
+  .hero-map.is-bleed .hero-live { top: 22px; bottom: auto; right: var(--gutter); }
+  .hero-map.is-bleed .hero-map__legend, .hero-map.is-bleed .hero-map__caption { position: absolute; right: var(--gutter); z-index: 3; pointer-events: auto; text-align: right; justify-content: flex-end; }
+  .hero-map.is-bleed .hero-map__legend { top: 68px; max-width: 300px; margin: 0; }
+  .hero-map.is-bleed .hero-map__caption { top: 118px; max-width: 30ch; margin: 0; font-size: var(--text-xs); }
+  .hero-map.is-bleed .hero-map__scale { top: auto; bottom: calc(clamp(1.5rem, 1rem + 1.5vw, 2.5rem) + 8.5rem); right: auto; left: 40%; justify-items: start; }
   .hero-facts { position: relative; z-index: 3; }
   .hero__glow { inset: -10% -5% -20% 30%; }
 }
