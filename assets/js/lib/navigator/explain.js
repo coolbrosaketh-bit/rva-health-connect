@@ -80,8 +80,8 @@ export function unknownText(unknown, lang = 'en') {
 }
 
 const MISSING = {
-  en: { children: 'not confirmed to see children — call to ask', insurance: 'insurance you named not confirmed', after: 'no verified hours at the time you asked', weekend: 'no verified weekend hours' },
-  es: { children: 'no confirmado que atiende a niños; llame para preguntar', insurance: 'no confirmado que acepta ese seguro', after: 'sin horario confirmado a la hora que pidió', weekend: 'sin horario confirmado en fin de semana' },
+  en: { children: 'Not confirmed to see children — call to ask', insurance: 'The insurance you named isn’t confirmed', after: 'No verified hours at the time you asked', weekend: 'No verified weekend hours' },
+  es: { children: 'No confirmado que atiende a niños; llame para preguntar', insurance: 'No confirmado que acepta ese seguro', after: 'Sin horario confirmado a la hora que pidió', weekend: 'Sin horario confirmado en fin de semana' },
 };
 
 export function missingText(code, lang = 'en') {
