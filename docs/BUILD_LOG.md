@@ -2,6 +2,19 @@
 
 What shipped, newest first, with a plain-language explanation of how each piece works.
 
+## 2026-12-18: Visual redesign
+
+**What shipped:** a new visual identity. Deep forest-night sections (arrival, verification, urgent help, footer) alternate with sage paper sections where people search and compare. Headlines use Instrument Serif; everything people read closely stays in Atkinson Hyperlegible Next, a typeface the Braille Institute designed for low-vision readers. Both fonts are self-hosted, so there's still no third-party tracking.
+
+**How it works:**
+- The hero map (`assets/js/ui/hero-map.js`) draws every confirmed, walk-in location as a pin, projected from its real latitude and longitude with equal scale on both axes. The 1-mile scale bar and grid are computed from the same projection. Neighborhood labels come from each location's `area` field. Nothing is invented, and unconfirmed listings stay off it (tested in `tests/hero-map.test.mjs`).
+- Each pin is a real button: it shows the name on hover or focus, and opens the listing's details when selected.
+- The facts under the hero are counted from the data at page load, not typed in.
+- One orchestrated motion: pins arrive west to east on load. It's skipped for people who set "reduce motion".
+- Bug fixed: the interactive map had no streets. CARTO's free tiles started returning an "API KEY REQUIRED" image instead of an error, so the fallback never ran. It now uses OpenStreetMap's tiles, recolored with a CSS filter to match the site.
+
+**Files:** `assets/css/identity.css` (new design layer, loaded last), `index.html`, `assets/js/ui/hero-map.js`, `assets/js/main.js`, `assets/js/map/map.js`, `assets/fonts/instrument-serif-latin.woff2`.
+
 ## 2026-12-18: Supabase backend and the care navigator
 
 **What shipped:** a "Describe what you need" button under the main search. It opens a chat where people type their situation in their own words ("my tooth hurts and I don't have insurance") and get 1–3 matching listings with a call button and a link to full details.

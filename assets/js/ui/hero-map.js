@@ -11,7 +11,7 @@ import { mappableLocations } from '../lib/geo.js';
 const MILES_PER_DEG_LAT = 69.0;
 
 /** Projects lat/lng into 0–100% boxes with equal scale on both axes. Exported for tests. */
-export function projectPoints(points, { pad = 0.14, aspect = 1.25 } = {}) {
+export function projectPoints(points, { pad = 0.1, aspect = 1.25 } = {}) {
   const lats = points.map((p) => p.lat);
   const lngs = points.map((p) => p.lng);
   const midLat = (Math.min(...lats) + Math.max(...lats)) / 2;
