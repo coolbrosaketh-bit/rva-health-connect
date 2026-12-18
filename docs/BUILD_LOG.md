@@ -2,6 +2,27 @@
 
 What shipped, newest first, with a plain-language explanation of how each piece works.
 
+## 2026-12-18 (night): Offline copy — the directory opens with no signal
+
+**What shipped:** after one visit, a checked copy of the site is saved on the phone. With no signal, the page still opens, with search, filters, details, the navigator and its emergency screen all working, and every phone number can still be tapped to call, because calls don't need data. A banner says you're offline, shows the directory's date, and says the street map and directions need a connection. The footer says when the copy has been saved.
+
+**How it works (interview version):**
+- A service worker (`sw.js`) sits between the page and the network. Online, it passes every request straight through, so people always get the latest listings; it only answers from the saved copy when the network fails.
+- A build script (`scripts/build-sw.mjs`) lists the 42 files the page needs with a SHA-256 hash of each and writes that list into `sw.js`. The version number is a hash of all of them, so any edit makes phones fetch a new copy.
+- When installing, the worker downloads each file, hashes it in the browser, and saves the copy only if every file matches. If any file doesn't match (for example, the CDN is halfway through a deploy), nothing is saved and the old copy stays, so nobody offline gets a mix of old and new code.
+- Tests run the real `sw.js` in a simulated worker: full install, a tampered file being refused, online pass-through, the offline fallback for the home page with filters in the URL, and requests it must leave alone (lab, Leaflet, map tiles, other sites).
+- Privacy is unchanged: only site files are stored. Nothing typed, searched, saved or located goes into the copy.
+
+**Files:** `sw.js` (new), `scripts/build-sw.mjs` (new), `assets/js/ui/offline.js` (new), `assets/js/main.js`, `index.html` (banner and footer slots), `assets/css/identity.css`, `package.json` (`build:sw`, `check:sw`), `README.md` (Offline copy section and kill switch), `tests/offline.test.mjs` (18 tests). `npm test`: 244 of 244.
+
+**Verified:** in Chromium at 1440 px and 390 px, served locally: the copy saves (42 files), then offline with the page reloaded at `?cat=dental`, the banner shows, 4 dental cards show, the "dentist" search works, the navigator answers a dental request and shows the 911 screen for "chest pain", there are no new console errors, and the banner hides with a "back online" toast when signal returns. CI and the Pages deploy both passed for commit `0b10f8f`.
+
+**Not verified on the live site:** this run's sandbox can't reach github.io (blocked by the network proxy, and the web fetcher needed an approval nobody was there to give). Git stores the files with LF endings and no conversion, and `.nojekyll` means Pages serves them byte for byte, so the hashes should match.
+
+**Saketh should check:** open the live site on your phone, scroll to the footer and wait for "Saved on this device…", then turn on airplane mode and reload. If the footer line never appears, the copy didn't save. The site still works normally either way, but tell the next run. The README has a kill switch if the worker ever needs removing.
+
+**Found, not fixed (both already on main before this run):** (1) at 390 px the header's Search button runs past the right edge (it ends at 426 px), so the page scrolls sideways on phones. (2) Leaflet sometimes throws "Cannot read properties of null (reading 'getCenter')" at the end of a zoom animation. It happens on unchanged main too, whether or not map tiles load. Both are now on the ROADMAP.
+
 ## 2026-12-18 (late): Directory clarity, night map, 211, and a correction
 
 **Correction:** the site said 211 Virginia answers "at any hour". Since September 27, 2026, 211 Virginia's live help (phone, text, chat, email) runs Monday–Friday 9 a.m.–5 p.m. ET; its online search works 24/7. Every mention was corrected (urgent bar, urgent section, story section, navigator replies in English and Spanish, Help me choose tips, empty state, no-JavaScript message) and recorded in the README's corrections table. Source: 211virginia.org announcements.
