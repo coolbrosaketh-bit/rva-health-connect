@@ -17,6 +17,7 @@ import { HANDWRITTEN } from './scenarios/handwritten.js';
 import { generateTemplated } from './scenarios/templated.js';
 import { CHALLENGE } from './scenarios/challenge.js';
 import { CHALLENGE2 } from './scenarios/challenge2.js';
+import { CHALLENGE3 } from './scenarios/challenge3.js';
 
 prepareResources(RESOURCES);
 export const BY_ID = new Map(RESOURCES.map((r) => [r.id, r]));
@@ -34,6 +35,7 @@ export function loadDataset(name = 'main') {
     main: () => [...HANDWRITTEN.map((s) => ({ ...s, source: 'handwritten' })), ...generateTemplated()],
     challenge: () => CHALLENGE.map((s) => ({ ...s, source: 'challenge' })),
     challenge2: () => CHALLENGE2.map((s) => ({ ...s, source: 'challenge2' })),
+    challenge3: () => CHALLENGE3.map((s) => ({ ...s, source: 'challenge3' })),
   };
   if (!sets[name]) throw new Error(`Unknown dataset ${name}`);
   const scenarios = sets[name]();
