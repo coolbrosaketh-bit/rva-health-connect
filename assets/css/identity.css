@@ -417,5 +417,5 @@ html { scroll-padding-top: calc(var(--header-h, 72px) + var(--toolbar-h) + var(-
 .ask .ask__beta { background: var(--mint); color: var(--night); }
 .ask .ask__form { box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6); }
 
-@media (max-width: 1360px) { .site-header .btn--guide { display: none; } }
+.site-header .btn--guide { display: none; } /* reachable from the category section and the ⌘K palette */
 @media (max-width: 480px) { .hero-live { right: 10px; bottom: 10px; gap: 8px; padding: 5px 10px; font-size: 0.75rem; } }
