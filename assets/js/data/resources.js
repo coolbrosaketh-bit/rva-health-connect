@@ -25,10 +25,29 @@
  *               Only in-person and mobile listings with coordinates go on the map.
  * locations     Physical sites. Omit lat/lng to keep a site off the map.
  * alert         Important, time-sensitive notice shown on the card.
- * verification  { status: 'confirmed' | 'unconfirmed', checked, sources[], note }
+ * verification  { status: 'confirmed' | 'unconfirmed', checked, sources[], note, structured }
+ *
+ * ── Structured fields (used by the navigator to filter; all optional) ──
+ * Rule for every one of them: true = verified yes, false = verified no,
+ * null or missing = not verified. Never fill one in from a guess.
+ * serves               Who each service sees, as new patients, keyed by category:
+ *                      { medical: { adults: true, children: false } }
+ * walkIn               Walk-ins accepted, keyed by category: { dental: true }
+ * appointmentRequired  true when the listing says an appointment or
+ *                      registration is needed before care
+ * languages            { offered: ['en', 'es'], interpreters: true }
+ *                      (ISO 639-1 codes; only languages a source names)
+ * transportAssistance  true when the organization offers rides
+ * alwaysOpen           true for lines answered 24 hours, every day
+ * locations[].openHours  Structured copy of `hours`, one segment per
+ *                      day range: { service, days: ['mon', …], open: '08:00',
+ *                      close: '17:00' }. `npm test` checks it matches `hours`.
+ * locations[].transit  { busNearby: true, routes: ['1', '6'] }
+ * verification.structured  { method: 'listing-text', date } records how and
+ *                      when the structured fields were filled in.
  */
 
-export const DATA_REVIEWED = '2026-11-19';
+export const DATA_REVIEWED = '2026-12-17';
 
 export const RESOURCES = [
   {
@@ -41,6 +60,8 @@ export const RESOURCES = [
     costNote: 'Health Brigade serves patients regardless of their ability to pay at the time of service.',
     accepts: { uninsured: true, medicaid: true, private: false },
     access: 'in-person',
+    serves: { medical: { adults: true, children: null } },
+    appointmentRequired: true,
     summary:
       'Virginia’s first free clinic, formerly Fan Free Clinic. Primary care and counseling for uninsured adults, plus free HIV and STI testing for anyone.',
     services: [
@@ -79,6 +100,13 @@ export const RESOURCES = [
         lat: 37.567321,
         lng: -77.479236,
         hours: ['Medical: Mon–Thu 9 a.m.–5 p.m., Fri 9 a.m.–noon', 'Mental health: Mon–Thu 9 a.m.–8 p.m., Fri 9 a.m.–5 p.m.'],
+        openHours: [
+          { service: 'medical', days: ['mon', 'tue', 'wed', 'thu'], open: '09:00', close: '17:00' },
+          { service: 'medical', days: ['fri'], open: '09:00', close: '12:00' },
+          { service: 'mental', days: ['mon', 'tue', 'wed', 'thu'], open: '09:00', close: '20:00' },
+          { service: 'mental', days: ['fri'], open: '09:00', close: '17:00' },
+        ],
+        transit: { busNearby: true, routes: ['1', '6'] },
         notes: 'Parking is behind the building. GRTC routes 1 and 6 stop within three blocks. Ramp access.',
       },
     ],
@@ -86,6 +114,7 @@ export const RESOURCES = [
     verification: {
       status: 'confirmed',
       checked: '2026-11-19',
+      structured: { method: 'listing-text', date: '2026-12-17' },
       sources: [
         { label: 'Health Brigade — Contact', url: 'https://www.healthbrigade.org/contact/' },
         { label: 'Health Brigade — Eligibility for services', url: 'https://www.healthbrigade.org/patients-and-clients/eligibilityforservice/' },
@@ -102,6 +131,9 @@ export const RESOURCES = [
     costNote: 'Free for uninsured patients.',
     accepts: { uninsured: true, medicaid: false, private: false },
     access: 'mobile',
+    serves: { medical: { adults: false, children: true } },
+    appointmentRequired: true,
+    languages: { interpreters: true },
     alert: 'Bon Secours says Care-A-Van clinics are no longer accepting new adult patients. New and returning children can still be seen.',
     summary:
       'Bon Secours’ free clinic for uninsured families: a clinic in Manchester plus a van that visits community sites on a monthly calendar.',
@@ -140,6 +172,7 @@ export const RESOURCES = [
     verification: {
       status: 'confirmed',
       checked: '2026-11-19',
+      structured: { method: 'listing-text', date: '2026-12-17' },
       sources: [
         { label: 'Bon Secours — Care-A-Van', url: 'https://www.bonsecours.com/locations/community-services/richmond/bon-secours-care-a-van' },
         { label: 'Bon Secours — Care-A-Van information sheet (PDF)', url: 'https://www.bonsecours.com/-/media/bon-secours/community-involvement/richmond/care-a-van/richmond-care-a-van-english-information.pdf' },
@@ -157,6 +190,9 @@ export const RESOURCES = [
     costNote: 'Fees on a sliding scale based on income. Also accepts Medicaid, Medicare and private insurance.',
     accepts: { uninsured: true, medicaid: true, private: true },
     access: 'in-person',
+    serves: { medical: { adults: true, children: true } },
+    appointmentRequired: true,
+    transportAssistance: true,
     summary:
       'A federally qualified community health center for the whole family, with fees on a sliding scale based on income.',
     services: [
@@ -186,12 +222,14 @@ export const RESOURCES = [
         lat: 37.568588,
         lng: -77.43288,
         hours: ['Mon–Fri 8 a.m.–5 p.m.'],
+        openHours: [{ service: null, days: ['mon', 'tue', 'wed', 'thu', 'fri'], open: '08:00', close: '17:00' }],
       },
     ],
     tags: ['cahn', 'fqhc', 'community health center', 'family medicine', 'pediatrics', 'kids', 'children', 'behavioral health', 'counseling', 'hiv', 'prep', 'northside', 'transportation'],
     verification: {
       status: 'confirmed',
       checked: '2026-11-19',
+      structured: { method: 'listing-text', date: '2026-12-17' },
       sources: [
         { label: 'Henrico County — Primary care for patients with Medicaid, Medicare or who are uninsured', url: 'https://henrico.us/health/primary-care/' },
         { label: 'CDC — Capital Area Health Network, Northside Medical Center', url: 'https://npin.cdc.gov/organization/capital-area-health-network-1' },
@@ -209,6 +247,8 @@ export const RESOURCES = [
     costNote: 'Fees on a sliding scale based on income. Also accepts Medicaid, Medicare and private insurance.',
     accepts: { uninsured: true, medicaid: true, private: true },
     access: 'in-person',
+    serves: { dental: { adults: true, children: true } },
+    appointmentRequired: true,
     summary:
       'CAHN’s flagship center in Church Hill and the network’s dental clinic, with primary care, behavioral health and HIV care under one roof.',
     services: [
@@ -237,15 +277,120 @@ export const RESOURCES = [
         lat: 37.535267,
         lng: -77.41524,
         hours: ['Mon–Fri 8 a.m.–5 p.m.'],
+        openHours: [{ service: null, days: ['mon', 'tue', 'wed', 'thu', 'fri'], open: '08:00', close: '17:00' }],
       },
     ],
     tags: ['cahn', 'fqhc', 'community health center', 'dentist', 'teeth', 'hiv', 'church hill', 'east end'],
     verification: {
       status: 'confirmed',
       checked: '2026-11-19',
+      structured: { method: 'listing-text', date: '2026-12-17' },
       sources: [
         { label: 'Henrico County — Primary care for patients with Medicaid, Medicare or who are uninsured', url: 'https://henrico.us/health/primary-care/' },
         { label: 'CDC — Vernon J. Harris Medical and Dental Center', url: 'https://npin.cdc.gov/organization/capital-area-health-network-5' },
+      ],
+    },
+  },
+
+  {
+    id: 'cahn-bermuda',
+    name: 'Bermuda Medical Center',
+    org: 'Capital Area Health Network (CAHN)',
+    kind: 'Community health center',
+    categories: ['medical'],
+    cost: 'sliding',
+    costNote: 'CAHN offers a sliding fee scale and care regardless of ability to pay. Accepts Medicare, Medicaid and most insurance.',
+    accepts: { uninsured: true, medicaid: true, private: true },
+    access: 'in-person',
+    transportAssistance: true,
+    summary:
+      'A Capital Area Health Network primary care clinic in Chesterfield County, with fees on a sliding scale. Open until 6 p.m. on weekdays.',
+    services: [
+      'Primary care',
+      'Rides to appointments for CAHN patients within 12 miles, whatever insurance they have — ask when you book',
+    ],
+    eligibility: [
+      'Open to everyone: CAHN accepts Medicare, Medicaid and most insurance',
+      'Sliding fee scale and care regardless of ability to pay',
+    ],
+    howToStart: ['Call (804) 780-0840 (one number for all CAHN locations) or book an appointment online.'],
+    phone: '(804) 780-0840',
+    website: 'https://cahealthnet.org/locations/bermuda-medical-center/',
+    locations: [
+      {
+        label: 'Bermuda Medical Center',
+        street: '2740 Bensley Commons Blvd',
+        city: 'Richmond',
+        zip: '23237',
+        area: 'Chesterfield County',
+        lat: 37.42427,
+        lng: -77.440109,
+        hours: ['Mon–Fri 9 a.m.–6 p.m.'],
+        openHours: [{ service: null, days: ['mon', 'tue', 'wed', 'thu', 'fri'], open: '09:00', close: '18:00' }],
+      },
+    ],
+    tags: ['cahn', 'fqhc', 'community health center', 'primary care', 'chesterfield', 'bensley', 'sliding scale', 'transportation'],
+    verification: {
+      status: 'confirmed',
+      checked: '2026-12-17',
+      structured: { method: 'source-check', date: '2026-12-17' },
+      sources: [
+        { label: 'CAHN — Bermuda Medical Center', url: 'https://cahealthnet.org/locations/bermuda-medical-center/' },
+        { label: 'CAHN — Home page (fees, insurance, transportation)', url: 'https://cahealthnet.org/' },
+        { label: 'Henrico County — Primary care for patients with Medicaid, Medicare or who are uninsured', url: 'https://henrico.us/health/primary-care/' },
+      ],
+    },
+  },
+
+  {
+    id: 'cahn-pediatrics',
+    name: 'Pediatrics Medical Center',
+    org: 'Capital Area Health Network (CAHN)',
+    kind: 'Community health center for children',
+    categories: ['medical'],
+    cost: 'sliding',
+    costNote: 'Uninsured families and families facing economic hardship can use CAHN’s sliding-fee scale. Accepts all insurance, including Medicaid.',
+    accepts: { uninsured: true, medicaid: true, private: true },
+    access: 'in-person',
+    serves: { medical: { adults: false, children: true } },
+    transportAssistance: true,
+    summary:
+      'CAHN’s children’s clinic on the St. Mary’s Hospital campus, caring for kids from infancy through adolescence, with a sliding-fee scale for uninsured families.',
+    services: [
+      'Primary care for children, from infancy through adolescence',
+      'Rides to appointments for CAHN patients within 12 miles, whatever insurance they have — ask when you book',
+    ],
+    eligibility: [
+      'Children from infancy through adolescence',
+      'Accepts all insurance, including Medicaid and Medicare',
+      'Sliding-fee scale for uninsured patients and families with economic hardship',
+    ],
+    howToStart: ['Call (804) 780-0840 (one number for all CAHN locations) or book an appointment online.'],
+    phone: '(804) 780-0840',
+    website: 'https://cahealthnet.org/locations/pediatrics/',
+    locations: [
+      {
+        label: 'Pediatrics Medical Center',
+        street: '5855 Bremo Rd, Suite 302',
+        city: 'Richmond',
+        zip: '23226',
+        area: 'St. Mary’s Hospital campus',
+        lat: 37.584003,
+        lng: -77.513624,
+        hours: ['Mon–Fri 8 a.m.–5 p.m.'],
+        openHours: [{ service: null, days: ['mon', 'tue', 'wed', 'thu', 'fri'], open: '08:00', close: '17:00' }],
+        notes: 'Henrico County’s directory lists shorter Friday hours (9 a.m.–2 p.m.). Call before a Friday visit.',
+      },
+    ],
+    tags: ['cahn', 'fqhc', 'community health center', 'pediatrics', 'pediatrician', 'children', 'kids', 'baby', 'teens', 'sliding scale', 'st marys', 'transportation'],
+    verification: {
+      status: 'confirmed',
+      checked: '2026-12-17',
+      structured: { method: 'source-check', date: '2026-12-17' },
+      sources: [
+        { label: 'CAHN — Pediatrics Medical Center', url: 'https://cahealthnet.org/locations/pediatrics/' },
+        { label: 'CAHN — Home page (fees, insurance, transportation)', url: 'https://cahealthnet.org/' },
+        { label: 'Henrico County — Primary care for patients with Medicaid, Medicare or who are uninsured', url: 'https://henrico.us/health/primary-care/' },
       ],
     },
   },
@@ -259,6 +404,9 @@ export const RESOURCES = [
     costNote: 'Sliding fee for eligible patients, based on income. Accepts Medicaid, Medicare, most private plans, Ryan White and self-pay.',
     accepts: { uninsured: true, medicaid: true, private: true },
     access: 'in-person',
+    serves: { medical: { adults: true, children: true } },
+    walkIn: { dental: true },
+    appointmentRequired: true,
     summary:
       'A community health center focused on people experiencing homelessness or housing instability, with primary care, dental, behavioral health and addiction treatment in one place.',
     services: [
@@ -289,6 +437,7 @@ export const RESOURCES = [
         lng: -77.447312,
         phone: '(804) 783-2505',
         hours: ['Mon–Fri 8 a.m.–4:30 p.m.'],
+        openHours: [{ service: null, days: ['mon', 'tue', 'wed', 'thu', 'fri'], open: '08:00', close: '16:30' }],
       },
       {
         label: 'Southside Health Center',
@@ -300,12 +449,14 @@ export const RESOURCES = [
         lng: -77.48194,
         phone: '(804) 292-3011',
         hours: ['Mon–Fri 8 a.m.–4:30 p.m.'],
+        openHours: [{ service: null, days: ['mon', 'tue', 'wed', 'thu', 'fri'], open: '08:00', close: '16:30' }],
       },
     ],
     tags: ['fqhc', 'homeless', 'homelessness', 'housing', 'dentist', 'teeth', 'emergency dental', 'substance use', 'addiction', 'opioid', 'mat', 'suboxone', 'hiv', 'ryan white', 'case management', 'southside', 'downtown'],
     verification: {
       status: 'confirmed',
       checked: '2026-11-19',
+      structured: { method: 'listing-text', date: '2026-12-17' },
       sources: [
         { label: 'Henrico County — Primary care for patients with Medicaid, Medicare or who are uninsured', url: 'https://henrico.us/health/primary-care/' },
         { label: 'National Health Care for the Homeless Council — Daily Planet Health Services', url: 'https://nhchc.org/the-daily-planet-2' },
@@ -323,6 +474,8 @@ export const RESOURCES = [
     costNote: 'Charitable clinic for uninsured, low-income patients and Medicaid members. Ask about any fees during your financial screening.',
     accepts: { uninsured: true, medicaid: true, private: false },
     access: 'in-person',
+    serves: { medical: { adults: true, children: null } },
+    appointmentRequired: true,
     summary:
       'A charitable clinic offering primary and specialty care to uninsured, low-income adults and Medicaid members, with clinics in Richmond and Henrico.',
     services: [
@@ -350,6 +503,10 @@ export const RESOURCES = [
         lat: 37.519437,
         lng: -77.449529,
         hours: ['Mon–Thu 8 a.m.–5 p.m., Fri 8 a.m.–12:30 p.m.'],
+        openHours: [
+          { service: null, days: ['mon', 'tue', 'wed', 'thu'], open: '08:00', close: '17:00' },
+          { service: null, days: ['fri'], open: '08:00', close: '12:30' },
+        ],
       },
       {
         label: 'Henrico Clinic',
@@ -360,16 +517,113 @@ export const RESOURCES = [
         lat: 37.601865,
         lng: -77.564173,
         hours: ['Mon 8:30 a.m.–7:30 p.m., Tue–Thu 8:30 a.m.–5 p.m., Fri 8:30 a.m.–noon'],
+        openHours: [
+          { service: null, days: ['mon'], open: '08:30', close: '19:30' },
+          { service: null, days: ['tue', 'wed', 'thu'], open: '08:30', close: '17:00' },
+          { service: null, days: ['fri'], open: '08:30', close: '12:00' },
+        ],
       },
     ],
     tags: ['charitable clinic', 'free clinic', 'specialist', 'specialty care', 'hiv', 'pharmacy', 'uninsured', 'henrico', 'west end', 'southside', 'spanish'],
     verification: {
       status: 'confirmed',
       checked: '2026-11-19',
+      structured: { method: 'listing-text', date: '2026-12-17' },
       sources: [
         { label: 'Henrico County — Primary care for patients with Medicaid, Medicare or who are uninsured', url: 'https://henrico.us/health/primary-care/' },
         { label: '211 Virginia — CrossOver Richmond Clinic', url: 'https://search.211virginia.org/search/4816a1f9-6be7-5002-aa96-982ee777dba1' },
         { label: 'Virginia Department of Health — CrossOver Health Care Ministry', url: 'https://therc.vdh.virginia.gov/search/db242e51-6661-5600-8fef-ae255ba538a8' },
+      ],
+    },
+  },
+
+  {
+    id: 'rchd-clinics',
+    name: 'Richmond and Henrico Health District Clinics',
+    aka: ['Richmond City Health District', 'RCHD', 'Richmond Health Department', 'Henrico Health Department'],
+    org: 'Virginia Department of Health',
+    kind: 'Public health clinics',
+    categories: ['medical'],
+    cost: 'sliding',
+    costNote: 'The health district says its STI and HIV services are offered to anyone, with cost on a sliding scale based on what you can pay. Ask about the cost of other services when you call.',
+    accepts: { uninsured: true, medicaid: true, private: true },
+    access: 'in-person',
+    appointmentRequired: true,
+    summary:
+      'Public health clinics run by the Richmond and Henrico health districts for STI testing, family planning, immunizations and tuberculosis care, open to insured and uninsured people and to teens.',
+    services: [
+      'STI testing',
+      'PrEP to prevent HIV (Downtown and Henrico East clinics)',
+      'Family planning',
+      'Immunizations',
+      'Pregnancy testing at some clinics — ask when you call',
+      'Tuberculosis testing and treatment (Downtown and Henrico West clinics)',
+    ],
+    eligibility: [
+      'Available to insured, uninsured and underinsured residents, the general public and teens',
+      'PrEP is offered to Virginia residents',
+    ],
+    howToStart: [
+      'Call the clinic to make an appointment: Downtown or Mosby (804) 205-3500, Henrico East (804) 652-3190, Henrico West (804) 501-4651.',
+    ],
+    phone: '(804) 205-3500',
+    website: 'https://www.vdh.virginia.gov/richmond-city/clinical-services/',
+    links: [{ label: 'STI and HIV services', url: 'https://vdh.virginia.gov/richmond-city/stihiv-prevention-program' }],
+    locations: [
+      {
+        label: 'Downtown Clinic',
+        street: '400 E Cary St',
+        city: 'Richmond',
+        zip: '23219',
+        area: 'Downtown',
+        lat: 37.54005,
+        lng: -77.441511,
+        phone: '(804) 205-3500',
+        notes: 'The front entrance is on Main Street.',
+      },
+      {
+        label: 'Mosby Resource Center',
+        street: '1536 Coalter St',
+        city: 'Richmond',
+        zip: '23223',
+        area: 'East End',
+        lat: 37.547347,
+        lng: -77.418996,
+        phone: '(804) 205-3500',
+        hours: ['Wed 9 a.m.–4:30 p.m.'],
+        openHours: [{ service: null, days: ['wed'], open: '09:00', close: '16:30' }],
+        notes: 'Clinical hours for STI testing and family planning.',
+      },
+      {
+        label: 'Henrico East Clinic',
+        street: '1400 N Laburnum Ave',
+        city: 'Richmond',
+        zip: '23223',
+        area: 'Eastern Henrico',
+        lat: 37.564533,
+        lng: -77.37755,
+        phone: '(804) 652-3190',
+      },
+      {
+        label: 'Henrico West Clinic',
+        street: '8600 Dixon Powers Dr',
+        city: 'Henrico',
+        zip: '23228',
+        area: 'Western Henrico',
+        lat: 37.628358,
+        lng: -77.509645,
+        phone: '(804) 501-4651',
+      },
+    ],
+    tags: ['health department', 'public health', 'sti', 'std', 'testing', 'hiv', 'prep', 'family planning', 'birth control', 'immunizations', 'vaccines', 'shots', 'tb', 'tuberculosis', 'pregnancy test', 'teens', 'henrico', 'downtown', 'east end'],
+    verification: {
+      status: 'confirmed',
+      checked: '2026-12-17',
+      structured: { method: 'source-check', date: '2026-12-17' },
+      sources: [
+        { label: 'Virginia Department of Health — Richmond City Health District clinical services', url: 'https://www.vdh.virginia.gov/richmond-city/clinical-services/' },
+        { label: 'Virginia Department of Health — STI and HIV services', url: 'https://vdh.virginia.gov/richmond-city/stihiv-prevention-program' },
+        { label: 'CDC GetTested — Richmond City Health District', url: 'https://gettested.cdc.gov/organizations/richmond-city-health-district' },
       ],
     },
   },
@@ -415,6 +669,11 @@ export const RESOURCES = [
         lat: 37.539375,
         lng: -77.440745,
         hours: ['Office: Mon–Fri 8 a.m.–5 p.m.', 'Crisis line: 24 hours, every day'],
+        openHours: [
+          { service: 'office', days: ['mon', 'tue', 'wed', 'thu', 'fri'], open: '08:00', close: '17:00' },
+          { service: 'crisis-line', days: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'], open: '00:00', close: '24:00' },
+        ],
+        transit: { busNearby: true },
         notes: 'On several GRTC bus routes. Two-hour street parking nearby.',
       },
     ],
@@ -422,9 +681,131 @@ export const RESOURCES = [
     verification: {
       status: 'confirmed',
       checked: '2026-11-19',
+      structured: { method: 'listing-text', date: '2026-12-17' },
       sources: [
         { label: 'RBHA — Your go-to guide for RBHA services (PDF)', url: 'https://www.rbha.org/resources/docs/Your%20go-to%20guide%20for%20RBHA%20Services.pdf' },
         { label: '211 Virginia — RBHA Rapid Access', url: 'https://search.211virginia.org/search/f168f3c0-bf79-57df-b872-6beb3bdb0631' },
+      ],
+    },
+  },
+
+  {
+    id: 'hamhds',
+    name: 'Henrico Area Mental Health & Developmental Services',
+    aka: ['HAMHDS', 'Henrico CSB', 'Henrico Mental Health'],
+    kind: 'Public mental health and substance use services',
+    categories: ['mental'],
+    cost: 'sliding',
+    costNote: 'Sliding-scale fees. Accepts Medicaid, Medicare, private insurance and self-pay. Call for fee information.',
+    accepts: { uninsured: true, medicaid: true, private: true },
+    access: 'in-person',
+    summary:
+      'The public provider of mental health, substance use and developmental disability services for Henrico, Charles City and New Kent counties, with 24/7 emergency services.',
+    services: [
+      '24/7 emergency services for a mental health or substance use crisis',
+      'Same Day Access for new mental health and substance use services',
+      'Mental health and substance use treatment',
+      'Developmental services and the Infant and Toddler Connection for young children',
+    ],
+    eligibility: ['Serves people in Henrico, Charles City and New Kent counties'],
+    howToStart: [
+      'For new mental health or substance use services, call Access Services at (804) 727-8515 and ask about Same Day Access.',
+      'In a crisis, call (804) 727-8484 at any time.',
+    ],
+    phone: '(804) 727-8515',
+    phones: [
+      { label: '24/7 emergency services', number: '(804) 727-8484', urgent: true },
+      { label: 'Main office', number: '(804) 727-8500' },
+      { label: 'Developmental services intake', number: '(804) 727-8546' },
+    ],
+    website: 'https://henrico.gov/mhds/',
+    locations: [
+      {
+        label: 'Woodman Road main office',
+        street: '10299 Woodman Rd',
+        city: 'Glen Allen',
+        zip: '23060',
+        area: 'Northern Henrico',
+        lat: 37.654639,
+        lng: -77.494289,
+        hours: ['Office: Mon–Fri 8:30 a.m.–5 p.m.', 'Crisis line: 24 hours, every day'],
+        openHours: [
+          { service: 'office', days: ['mon', 'tue', 'wed', 'thu', 'fri'], open: '08:30', close: '17:00' },
+          { service: 'crisis-line', days: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'], open: '00:00', close: '24:00' },
+        ],
+      },
+    ],
+    tags: ['crisis', 'mental health', 'counseling', 'therapy', 'psychiatry', 'substance use', 'addiction', 'recovery', 'same day', 'csb', 'developmental disability', 'henrico', 'glen allen'],
+    verification: {
+      status: 'confirmed',
+      checked: '2026-12-17',
+      structured: { method: 'source-check', date: '2026-12-17' },
+      sources: [
+        { label: 'Henrico County — Mental Health & Developmental Services', url: 'https://henrico.gov/mhds/' },
+        { label: 'Henrico County — FY26 Emergency Services program description', url: 'https://henrico.gov/assets/FY26-MH-Emergency-Services-Program-Description.docx' },
+        { label: 'Senior Navigator — Henrico Area Mental Health and Developmental Services', url: 'https://seniornavigator.org/node/28940' },
+      ],
+    },
+  },
+
+  {
+    id: 'chesterfield-mhss',
+    name: 'Chesterfield Mental Health Support Services',
+    aka: ['MHSS', 'Chesterfield Community Services Board', 'Chesterfield CSB'],
+    kind: 'Public mental health and substance use services',
+    categories: ['mental'],
+    cost: 'varies',
+    costNote: 'Crisis calls are free. Ask Access Services about fees for other services.',
+    accepts: { uninsured: null, medicaid: null, private: null },
+    access: 'in-person',
+    serves: { mental: { adults: true, children: true } },
+    walkIn: { mental: true },
+    appointmentRequired: false,
+    summary:
+      'Chesterfield County’s public provider of mental health, substance use and developmental disability services for children and adults, with walk-in same-day enrollment and a 24/7 crisis line.',
+    services: [
+      '24/7 crisis line',
+      'Walk-in, same-day enrollment in services through Access Services',
+      'Mental health, substance use and developmental disability services for children and adults',
+      'Psychiatric services for county residents enrolled in an MHSS service',
+    ],
+    eligibility: ['Serves children and adults in Chesterfield County'],
+    howToStart: [
+      'Walk in for same-day enrollment, or call Access Services at (804) 768-7318.',
+      'In a crisis, call (804) 748-6356 at any time.',
+    ],
+    phone: '(804) 748-1227',
+    phones: [
+      { label: '24/7 crisis line', number: '(804) 748-6356', urgent: true },
+      { label: 'Access Services', number: '(804) 768-7318' },
+    ],
+    website: 'https://www.chesterfield.gov/878/Mental-Health-Support-Services',
+    locations: [
+      {
+        label: 'Mental Health Support Services',
+        street: '6801 Lucy Corr Blvd',
+        city: 'Chesterfield',
+        zip: '23832',
+        area: 'Chesterfield County',
+        lat: 37.382926,
+        lng: -77.504948,
+        hours: ['Office: Mon 8 a.m.–5 p.m., Tue–Thu 8 a.m.–9 p.m., Fri 8 a.m.–5 p.m.', 'Crisis line: 24 hours, every day'],
+        openHours: [
+          { service: 'office', days: ['mon'], open: '08:00', close: '17:00' },
+          { service: 'office', days: ['tue', 'wed', 'thu'], open: '08:00', close: '21:00' },
+          { service: 'office', days: ['fri'], open: '08:00', close: '17:00' },
+          { service: 'crisis-line', days: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'], open: '00:00', close: '24:00' },
+        ],
+      },
+    ],
+    tags: ['crisis', 'mental health', 'counseling', 'therapy', 'psychiatry', 'substance use', 'addiction', 'recovery', 'same day', 'walk in', 'csb', 'developmental disability', 'chesterfield', 'evening'],
+    verification: {
+      status: 'confirmed',
+      checked: '2026-12-17',
+      structured: { method: 'source-check', date: '2026-12-17' },
+      sources: [
+        { label: 'Chesterfield County — Mental Health Support Services', url: 'https://www.chesterfield.gov/878/Mental-Health-Support-Services' },
+        { label: 'Virginia DBHDS — Chesterfield Community Services Board', url: 'https://dbhds.virginia.gov/resources/chesterfield-community-services-board/' },
       ],
     },
   },
@@ -438,6 +819,8 @@ export const RESOURCES = [
     costNote: 'Free and confidential.',
     accepts: { uninsured: true, medicaid: true, private: true },
     access: 'phone',
+    alwaysOpen: true,
+    languages: { offered: ['en', 'es'] },
     summary:
       'Free, confidential support 24/7 for anyone in emotional distress or a mental health crisis, or worried about someone else.',
     services: [
@@ -456,6 +839,7 @@ export const RESOURCES = [
     verification: {
       status: 'confirmed',
       checked: '2026-11-19',
+      structured: { method: 'listing-text', date: '2026-12-17' },
       sources: [
         { label: 'Virginia DBHDS — 988 FAQs', url: 'https://dbhdsdev.virginia.gov/crisis-services/988/faqs.php' },
         { label: '988 Suicide & Crisis Lifeline', url: 'https://988lifeline.org/' },
@@ -473,6 +857,9 @@ export const RESOURCES = [
     costNote: 'Supervised student clinics offer care at reduced prices. Ask for a cost estimate before treatment.',
     accepts: { uninsured: true, medicaid: null, private: null },
     access: 'in-person',
+    serves: { dental: { adults: true, children: true } },
+    walkIn: { dental: true },
+    appointmentRequired: true,
     summary:
       'Virginia’s only dental school. Supervised students provide full dental care at reduced cost, and new patients in pain can be seen for a walk-in evaluation.',
     services: [
@@ -502,6 +889,7 @@ export const RESOURCES = [
         lat: 37.541282,
         lng: -77.42945,
         hours: ['Mon–Fri 8 a.m.–4:30 p.m.'],
+        openHours: [{ service: null, days: ['mon', 'tue', 'wed', 'thu', 'fri'], open: '08:00', close: '16:30' }],
         notes: 'Patient drop-off is at the Perkinson Building, at Leigh and 11th streets.',
       },
     ],
@@ -509,6 +897,7 @@ export const RESOURCES = [
     verification: {
       status: 'confirmed',
       checked: '2026-11-19',
+      structured: { method: 'listing-text', date: '2026-12-17' },
       sources: [
         { label: 'VCU School of Dentistry — Become a patient', url: 'https://dentistry.vcu.edu/patients/' },
         { label: 'VCU School of Dentistry — Urgent care', url: 'https://dentistry.vcu.edu/patients/services/urgent-care' },
@@ -537,6 +926,7 @@ export const RESOURCES = [
     verification: {
       status: 'confirmed',
       checked: '2026-11-19',
+      structured: { method: 'listing-text', date: '2026-12-17' },
       sources: [{ label: 'Virginia Health Care Foundation — Dental care', url: 'https://www.vhcf.org/looking-for-help/dental-care/' }],
     },
   },
@@ -567,6 +957,7 @@ export const RESOURCES = [
     verification: {
       status: 'confirmed',
       checked: '2026-11-19',
+      structured: { method: 'listing-text', date: '2026-12-17' },
       sources: [
         { label: 'FeedMore — Contact us', url: 'https://feedmore.org/contact-us/' },
         { label: 'Virginia Navigator — FeedMore Hunger Hotline and agency locator', url: 'https://virginianavigator.org/print/pdf/node/26390' },
@@ -613,6 +1004,7 @@ export const RESOURCES = [
     verification: {
       status: 'confirmed',
       checked: '2026-11-19',
+      structured: { method: 'listing-text', date: '2026-12-17' },
       sources: [
         { label: 'Cover Virginia — Adults 19–64', url: 'https://coverva.dmas.virginia.gov/learn/coverage-for-adults/adults-19-64-years-old/' },
         { label: 'Cover Virginia — How to apply', url: 'https://coverva.dmas.virginia.gov/apply/how-to-apply' },
@@ -648,6 +1040,7 @@ export const RESOURCES = [
     verification: {
       status: 'confirmed',
       checked: '2026-11-19',
+      structured: { method: 'listing-text', date: '2026-12-17' },
       sources: [
         { label: 'NeedyMeds', url: 'https://www.needymeds.org/' },
         { label: 'GoodRx', url: 'https://www.goodrx.com/' },
@@ -665,6 +1058,7 @@ export const RESOURCES = [
     costNote: 'Ask the referring hospital or Daily Planet about cost.',
     accepts: { uninsured: true, medicaid: true, private: true },
     access: 'referral',
+    serves: { medical: { adults: true, children: false } },
     summary:
       'A place to recover after leaving the hospital for adults experiencing homelessness, with 24-hour staff. A referral from the hospital is required.',
     services: [
@@ -684,6 +1078,7 @@ export const RESOURCES = [
     verification: {
       status: 'confirmed',
       checked: '2026-11-19',
+      structured: { method: 'listing-text', date: '2026-12-17' },
       sources: [
         { label: '211 Virginia — Daily Planet Medical Respite', url: 'https://search.211virginia.org/search/d6d5f6fb-3487-5e4a-a4d6-554a518833b1' },
         { label: 'Senior Navigator — Daily Planet Medical Respite', url: 'https://seniornavigator.org/node/50652' },
@@ -720,6 +1115,7 @@ export const RESOURCES = [
     verification: {
       status: 'unconfirmed',
       checked: '2026-11-19',
+      structured: { method: 'listing-text', date: '2026-12-17' },
       note: 'We couldn’t find a current listing for this clinic on Bon Secours’ website. The newest sources we found are older directory entries, so it is kept off the map until it’s confirmed.',
       sources: [{ label: 'AHRQ — St. Joseph’s Outreach Clinic profile', url: 'https://www.ahrq.gov/evidencenow/model/profiles/st-josephs.html' }],
     },

@@ -6,7 +6,12 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
+    "build:data": "node scripts/build-data.mjs",
+    "check:data": "node scripts/build-data.mjs --check",
     "start": "python3 -m http.server 8000"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "ajv": "^8.20.0"
+  }
 }
