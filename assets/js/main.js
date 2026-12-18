@@ -16,9 +16,10 @@ import { renderResults, markSelected } from './ui/results.js';
 import { renderDetail, shareResource, copyText, printDetail } from './ui/detail.js';
 import { createGuide } from './ui/guide.js';
 import { createNavigator } from './ui/navigator.js';
-import { renderHeroMap, renderHeroFacts } from './ui/hero-map.js';
+import { renderHeroMap, renderHeroFacts, heroPoints, richmondNow } from './ui/hero-map.js';
 import { createPalette } from './ui/palette.js';
 import { initOffline } from './ui/offline.js';
+import { renderWeekChart } from './ui/week-chart.js';
 import { createMap } from './map/map.js';
 
 prepareResources(RESOURCES);
@@ -509,6 +510,18 @@ try {
   renderHeroFacts($('[data-hero-facts]'), RESOURCES, DATA_REVIEWED);
 } catch (err) {
   // The hero map is decoration on top of a working directory; never let it stop the page.
+  console.error(err);
+}
+try {
+  renderWeekChart($('[data-week]'), {
+    points: heroPoints(RESOURCES),
+    now: richmondNow(),
+    onOpen: (id, trigger) => openDetail(id, trigger),
+    ledeEl: $('[data-week-lede]'),
+    unlistedEl: $('[data-week-unlisted]'),
+  });
+} catch (err) {
+  // The week chart is an extra view of the same data; never let it stop the page.
   console.error(err);
 }
 initHeaderScroll();
