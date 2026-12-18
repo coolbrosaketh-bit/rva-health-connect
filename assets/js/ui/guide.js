@@ -22,7 +22,7 @@ export function createGuide(dialog, { countFor, onApply }) {
     if (answers.need === 'mental') out.push('In a crisis right now? Call or text 988, any time.');
     if (answers.need === 'dental') out.push('In tooth pain? VCU School of Dentistry offers a walk-in evaluation for new patients with pain or infection.');
     if (answers.insurance === 'uninsured') out.push('You may qualify for Medicaid at no cost. The income limits are in the “Get coverage” section.');
-    if (answers.need === 'none' || answers.insurance === 'any') out.push('211 can talk through your situation and suggest places, 24 hours a day.');
+    if (answers.need === 'none' || answers.insurance === 'any') out.push('211 can talk through your situation and suggest places. A person answers weekdays, 9 a.m. to 5 p.m.');
     out.push('Call before you go. Most clinics ask new patients to register first.');
     return out;
   }

@@ -118,3 +118,13 @@ export function featureLine(resource) {
   if (!out.length) return '';
   return `<p class="card__features">${out.map(([t, i]) => `<span class="card__feature">${icon(i, { size: 14 })}${esc(t)}</span>`).join('')}</p>`;
 }
+
+/** "Who can go" and "First step", taken word for word from the listing. */
+export function eligibilityLine(resource) {
+  const who = (resource.eligibility || [])[0];
+  return who ? `<p class="card__line"><span class="card__line-label">Who can go</span><span class="card__line-text">${esc(who)}</span></p>` : '';
+}
+export function firstStepLine(resource) {
+  const step = (resource.howToStart || [])[0];
+  return step ? `<p class="card__line"><span class="card__line-label">First step</span><span class="card__line-text">${esc(step)}</span></p>` : '';
+}

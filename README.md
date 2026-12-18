@@ -83,6 +83,12 @@ Listings also carry structured fields that software can filter on: who each serv
 
 `supabase/functions/navigator` is a Supabase Edge Function with a read-only Postgres copy of the directory. It isn't wired to the page: the homepage navigator runs entirely in the browser. The function is kept as the planned "AI check": with an `ANTHROPIC_API_KEY` secret it lets a model pick listing ids (contact details always come from the database), so it can be scored in the lab against the in-browser rules before anything changes for users. After editing listings, `node scripts/sync-supabase.mjs` prints the SQL that refreshes the database copy.
 
+### Correction made December 18, 2026
+
+| What | Before | Now |
+| --- | --- | --- |
+| 211 Virginia hours | “Free at any hour”, “24/7” | Live help (phone, text, chat, email) Mon–Fri 9 a.m.–5 p.m. ET since September 27, 2026; the online resource search works 24/7. Source: [211 Virginia announcements](https://211virginia.org/community-resources/announcements/) |
+
 ## Project structure
 
 ```

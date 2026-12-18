@@ -10,7 +10,7 @@ import { CATEGORY_BY_ID, CATEGORIES } from '../data/taxonomy.js';
 import { esc, fullAddress } from '../lib/format.js';
 import { mappableLocations } from '../lib/geo.js';
 import { icon } from '../ui/icons.js';
-import { categoryTags, costBadge, callButton, directionsButton } from '../ui/render.js';
+import { categoryTags, costBadge, callButton, directionsButton, statusBadge, eligibilityLine } from '../ui/render.js';
 
 const RICHMOND = [37.5407, -77.436];
 const OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
@@ -174,7 +174,8 @@ export function createMap({ el, statusEl, legendEl, noteEl, onSelect, onOpen, on
       <div class="popup__cats">${categoryTags(resource)}</div>
       <p class="popup__title">${esc(resource.name)}</p>
       <p class="popup__site">${site}${esc(fullAddress(location))}</p>
-      <div class="badges">${costBadge(resource)}</div>
+      <div class="badges">${statusBadge({ ...resource, locations: [location] })}${costBadge(resource)}</div>
+      ${eligibilityLine(resource)}
       <div class="popup__actions">
         ${callButton(location.phone || resource.phone)}
         ${directionsButton(location)}

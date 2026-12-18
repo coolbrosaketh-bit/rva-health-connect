@@ -5,7 +5,7 @@ import { CATEGORY_BY_ID } from '../data/taxonomy.js';
 import { icon } from './icons.js';
 import {
   spineFor, categoryTags, costBadge, acceptsBadges, callButton, directionsButton,
-  websiteButton, whereLine, distanceLine, hoursLine, verifiedLine, primaryLocation, statusBadge, featureLine,
+  websiteButton, whereLine, distanceLine, hoursLine, verifiedLine, primaryLocation, statusBadge, featureLine, eligibilityLine, firstStepLine,
 } from './render.js';
 
 function cardHTML(item, state) {
@@ -37,6 +37,7 @@ function cardHTML(item, state) {
     <div class="badges">${costBadge(r)}${acceptsBadges(r)}</div>
     <ul class="facts">${facts}</ul>
     ${featureLine(r)}
+    <div class="card__lines">${eligibilityLine(r)}${firstStepLine(r)}</div>
     <div class="card__actions">
       ${callButton(r.phone)}
       ${textBtn}
@@ -62,7 +63,7 @@ function emptyHTML(state) {
   }
   return `<div class="empty">
     <h3>No places match${what}</h3>
-    <p>Try a shorter search like “dentist” or “therapy”, or remove a filter. 211 can also search hundreds more services for you, any time.</p>
+    <p>Try a shorter search like “dentist” or “therapy”, or remove a filter. 211 Virginia can search hundreds more services for you: call on weekdays from 9 a.m. to 5 p.m., or use its online search any time.</p>
     <div class="empty__actions">
       <button class="btn btn--primary" type="button" data-action="reset-filters">Clear search and filters</button>
       <a class="btn" href="tel:211">${icon('phone', { size: 18 })}Dial 211</a>
@@ -82,6 +83,9 @@ export function renderResults({ list, empty, count }, items, state, total) {
   if (key !== lastKey) {
     lastKey = key;
     list.innerHTML = items.map((i) => cardHTML(i, state)).join('');
+    list.classList.remove('is-entering');
+    void list.offsetWidth; // restart the entrance
+    list.classList.add('is-entering');
     if (items.length) {
       empty.hidden = true;
       empty.innerHTML = '';
