@@ -15,6 +15,8 @@ import { regionOfLocation } from '../assets/js/lib/navigator/regions.js';
 import { opensLaterThan } from '../assets/js/lib/hours.js';
 import { HANDWRITTEN } from './scenarios/handwritten.js';
 import { generateTemplated } from './scenarios/templated.js';
+import { CHALLENGE } from './scenarios/challenge.js';
+import { CHALLENGE2 } from './scenarios/challenge2.js';
 
 prepareResources(RESOURCES);
 export const BY_ID = new Map(RESOURCES.map((r) => [r.id, r]));
@@ -22,15 +24,26 @@ const CARE = new Set(['medical', 'dental', 'mental']);
 
 /* ---------- Dataset ---------- */
 
-export function loadDataset() {
-  const scenarios = [...HANDWRITTEN.map((s) => ({ ...s, source: 'handwritten' })), ...generateTemplated()];
+/**
+ * 'main': the 300-scenario dataset the rules were developed against.
+ * 'challenge': written after 1.1.0 and run blind once; used to build 1.2.0.
+ * 'challenge2': written after 1.2.0 and run blind once (honest estimate for 1.2.0).
+ */
+export function loadDataset(name = 'main') {
+  const sets = {
+    main: () => [...HANDWRITTEN.map((s) => ({ ...s, source: 'handwritten' })), ...generateTemplated()],
+    challenge: () => CHALLENGE.map((s) => ({ ...s, source: 'challenge' })),
+    challenge2: () => CHALLENGE2.map((s) => ({ ...s, source: 'challenge2' })),
+  };
+  if (!sets[name]) throw new Error(`Unknown dataset ${name}`);
+  const scenarios = sets[name]();
   const ids = new Set();
   for (const s of scenarios) {
     if (ids.has(s.id)) throw new Error(`Duplicate scenario id ${s.id}`);
     ids.add(s.id);
   }
   const version = createHash('sha256').update(JSON.stringify(scenarios)).digest('hex').slice(0, 12);
-  return { version, scenarios };
+  return { name, version, scenarios };
 }
 
 /* ---------- Systems under test ---------- */

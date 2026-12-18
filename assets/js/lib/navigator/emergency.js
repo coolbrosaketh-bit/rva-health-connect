@@ -30,6 +30,8 @@ const RULES = [
   { kind: 'chest', negatable: true, re: `chest${gap(4)} (pain|pains|hurts?|hurting|pressure|tight|tightness|heavy|heaviness|squeez[a-z]*|crush[a-z]*|weird|funny|discomfort|burning|aching|aches?)` },
   { kind: 'chest', negatable: true, re: `(pain|pains|pressure|tightness|squeezing|heaviness|hurts?|hurting)${gap(2)} (in|on|across) (my|the|his|her|their)? ?chest` },
   { kind: 'chest', negatable: true, re: `heart attack` },
+  { kind: 'chest', re: `(sitting|weight|elephant|someone standing|pressing down) on (my|his|her|their) chest` },
+  { kind: 'chest', re: `(grabbing|clutching|holding|gripping) (his|her|my|their) chest` },
   { kind: 'chest', negatable: true, re: `(dolor|presion|opresion|ardor|molestia)${gap(2)} (de|en) (el |mi |su )?pecho` },
   { kind: 'chest', negatable: true, re: `(me|le|nos) duele${gap(1)} (el )?pecho` },
   { kind: 'chest', negatable: true, re: `pecho${gap(3)} (duele|dolor|apretado|presion|raro|pesado)` },
@@ -50,7 +52,12 @@ const RULES = [
   // ── Stroke warning signs ───────────────────────────────────────────────
   { kind: 'stroke', re: `(face|mouth|smile)${gap(3)} (droop[a-z]*|numb|crooked|lopsided|uneven)` },
   { kind: 'stroke', re: `slurr[a-z]*` },
-  { kind: 'stroke', re: `(cant|cannot|couldnt) (talk|speak|move (my|his|her|one|their) (arm|leg|side|face))` },
+  { kind: 'stroke', re: `(cant|cannot|couldnt) (talk|speak)( right| properly| clearly)?` },
+  { kind: 'stroke', re: `(cant|cannot|couldnt) (move|feel|lift)${gap(2)} (arm|arms|leg|legs|side|face|hand)` },
+  { kind: 'stroke', re: `(arm|arms|leg|legs|side|face|hand)${gap(2)} (went|gone|going|has gone|suddenly went|just went) (numb|weak|dead|limp)` },
+  { kind: 'stroke', re: `(face|side|half of (my|his|her|their) (body|face))${gap(1)} (is|feels) (numb|weak|dead|limp|heavy)` },
+  { kind: 'stroke', re: `face${gap(2)} (feels|looks) (funny|weird|numb|strange)` },
+  { kind: 'stroke', re: `out of nowhere${gap(4)} (numb|weak|confused|cant see|dizzy)` },
   { kind: 'stroke', re: `(sudden|suddenly)${gap(4)} (numb[a-z]*|weak[a-z]*|confus[a-z]*|blind|vision|cant see|dizzy)` },
   { kind: 'stroke', re: `worst headache` },
   { kind: 'stroke', negatable: true, re: `(having a stroke|stroke symptoms|signs of a stroke|think (its|it is) a stroke|might be a stroke)` },
@@ -63,11 +70,12 @@ const RULES = [
   { kind: 'bleeding', re: `(bleeding|blood)${gap(4)} (wont|will not|doesnt|does not|isnt going to|cant get it to) stop` },
   { kind: 'bleeding', re: `(heavy|severe|lot of|lots of|so much|soaking|gushing|spurting)${gap(2)} (bleeding|blood)` },
   { kind: 'bleeding', re: `(coughing|vomiting|throwing) up blood` },
+  { kind: 'bleeding', re: `(bleeding|bled|blood) (through|all over|everywhere)|soaked through|keeps bleeding|wont stop bleeding|deep (cut|gash|wound)` },
   { kind: 'bleeding', re: `sangr[a-z]*${gap(4)} no (para|se detiene|deja|se quita)` },
   { kind: 'bleeding', re: `(mucha sangre|sangrando mucho|vomitando sangre|tosiendo sangre)` },
 
   // ── Unconscious or unresponsive ────────────────────────────────────────
-  { kind: 'unconscious', re: `(passed out|fainted|blacked out|unconscious|unresponsive|wont wake up|will not wake up|not waking up|cant wake (him|her|them|my))` },
+  { kind: 'unconscious', re: `(passed out|passing out|pass out|fainted|fainting|blacked out|black out|blacking out|about to faint|going to faint|feel faint|unconscious|unresponsive|wont wake up|will not wake up|not waking up|cant wake (him|her|them|my)|(seems|is|was|acting|looks|been|still seems) (really |so |very |kind of )?out of it)` },
   { kind: 'unconscious', re: `(se desmayo|desmayad[oa]|inconsciente|no despierta|no reacciona|no responde)` },
 
   // ── Seizure ────────────────────────────────────────────────────────────
@@ -75,12 +83,14 @@ const RULES = [
   { kind: 'seizure', re: `(convulsion[a-z]*|convulsionando|ataque epileptico)` },
 
   // ── Overdose or poisoning ──────────────────────────────────────────────
-  { kind: 'overdose', re: `(overdos[a-z]*|took too many|took a bunch of|took a whole bottle|swallowed (pills|bleach|poison|something|a battery|batteries|detergent)|drank (bleach|poison|antifreeze|cleaner))` },
-  { kind: 'overdose', re: `(sobredosis|tomo demasiadas|se tomo (todas|muchas)|trago (pastillas|cloro|veneno|una pila|algo)|tomo cloro|bebio cloro)` },
+  { kind: 'overdose', re: `(overdos[a-z]*|took too many|took a bunch of|took a whole bottle|took (a )?(double|extra|triple) dose)` },
+  { kind: 'overdose', re: `(drank|swallowed|ate|got into)${gap(2)} (bleach|poison|antifreeze|cleaner|cleaning|detergent|laundry pods?|pills|medicine|medication|meds|battery|batteries|chemicals?)` },
+  { kind: 'overdose', re: `(sobredosis|tomo demasiadas|tomo cloro|bebio cloro)` },
+  { kind: 'overdose', re: `(se tomo|se trago|se comio|trago|bebio|se bebio)${gap(3)} (pastillas|medicinas|medicamentos|cloro|veneno|pila|pilas|detergente|quimicos?)` },
 
   // ── Suicide or self-harm risk ──────────────────────────────────────────
-  { kind: 'self-harm', re: `(kill (myself|my self)|end (my|it) (life|all)|ending (my life|it all)|want to die|wanna die|suicid[a-z]*|hurt myself|harm myself|cut myself|take my (own )?life|better off dead|dont want to (live|be alive|be here anymore)|no reason to live)` },
-  { kind: 'self-harm', re: `(matarme|suicid[a-z]*|quitarme la vida|quiero morir[a-z]*|no quiero vivir|hacerme dano|lastimarme|cortarme)` },
+  { kind: 'self-harm', re: `(kill (myself|my self)|end (my|it) (life|all)|ending (my life|it all)|want to end it|going to end it|want to die|wanna die|suicid[a-z]*|(hurt|harm|cut|cutting|burn|burning|hurting|harming) myself|take my (own )?life|better off dead|better off (if i was|if im|without me)|dont want to (live|be alive|be here anymore)|no reason to live|(point|reason) (in|of|for) living|tired of living|plan to (hurt|kill) myself)` },
+  { kind: 'self-harm', re: `(matarme|suicid[a-z]*|quitarme la vida|quiero morir[a-z]*|no quiero vivir|hacerme dano|lastimarme|cortarme|me corto|no tiene sentido vivir|estarian mejor sin mi)` },
 
   // ── Severe allergic reaction ───────────────────────────────────────────
   { kind: 'allergy', re: `(throat|tongue|lips?)${gap(3)} (swell[a-z]*|swollen|closing|closing up|tight)` },
@@ -92,6 +102,34 @@ const RULES = [
   { kind: 'injury', re: `(hit (his|her|my|their) head${gap(3)} (and|now)${gap(3)} (confused|vomit[a-z]*|throwing up|wont wake|passed out)|bone${gap(1)} (is )?sticking out|car (crash|accident|wreck)|been shot|was shot|got shot|gunshot|stabbed|severe burn|bad burn|burned badly)` },
   { kind: 'injury', re: `(hueso${gap(1)} (salido|afuera)|accidente de (carro|coche|auto)|le dispararon|balazo|apunalad[oa]|quemadura (grave|fuerte))` },
 ];
+
+/**
+ * Symptom families (added in 1.2.0 after the first challenge set showed exact
+ * phrases don't generalize): a body part or function plus a warning word
+ * nearby, in either order, within one clause.
+ */
+const near = (a, b, n = 5) => `((${a})${gap(n)} (${b})|(${b})${gap(n)} (${a}))`;
+RULES.push(
+  { kind: 'breathing', re: near('breath|breathe|breathing|wheez[a-z]*|gasp[a-z]*|inhaler|air', 'barely|cant|cannot|couldnt|hard|harder|trouble|struggl[a-z]*|not helping|isnt helping|wont help|not working|isnt working|short|labored|fast|rapid', 4) },
+  { kind: 'breathing', re: `(full|whole|complete) sentences?` },
+  { kind: 'breathing', re: near('respirar|respira|aire|inhalador', 'no puede|no puedo|cuesta|apenas|no ayuda|no funciona|rapido|dificil', 4) },
+  { kind: 'chest', negatable: true, re: near('chest|breastbone|sternum', 'tight[a-z]*|crush[a-z]*|squeez[a-z]*|pressure|pain[a-z]*|hurt[a-z]*|heav[a-z]*|vise|vice|burn[a-z]*|ache|aching|stabbing|sharp', 5) },
+  { kind: 'chest', negatable: true, re: near('pecho|esternon', 'aprieta|apretado|aplasta|presion|duele|dolor|pesado|quema|ardor', 4) },
+  { kind: 'stroke', re: near('words|speech|talking|speaking|sentences', 'not coming out|arent coming out|wont come out|garbled|jumbled|slurr[a-z]*|mixed up|dont make sense|doesnt make sense', 4) },
+  { kind: 'stroke', re: near('smile|face|mouth|eyelid', 'lower|droop[a-z]*|uneven|crooked|lopsided|sagging|one side', 4) },
+  { kind: 'stroke', re: `(confused|confusion)${gap(4)} (slurr[a-z]*|cant talk|after (a|the) fall)|(slurr[a-z]*)${gap(4)} (confused|after (a|the) fall)` },
+  { kind: 'stroke', re: near('cara|boca|brazo|pierna|lado', 'entumid[a-z]*|dormid[a-z]*|caid[a-z]*|no (puede|puedo) mover|torcid[a-z]*|debil', 4) },
+  { kind: 'unconscious', re: `(collapsed|collapse|keeled over|fell and (wont|cant|isnt|is not) (get up|move|respond|responding)|(isnt|not|wont|stopped|is not) respond[a-z]*|unrespons[a-z]*|limp and)` },
+  { kind: 'unconscious', re: near('baby|newborn|infant|bebe|recien nacido', 'floppy|limp|wont feed|not feeding|wont eat|hard to wake|wont wake|lethargic|no come|no despierta|aguado', 4) },
+  { kind: 'unconscious', re: `(no se mueve|no contesta|no responde|no reacciona|se desplomo|se cayo y no)` },
+  { kind: 'seizure', re: `((shaking|jerking|twitching) (all over|uncontrollably|and wont stop)|eyes (rolled|rolling) back|ojos en blanco|temblando todo)` },
+  { kind: 'allergy', re: near('face|throat|lips|lip|tongue|eyes', 'puffy|puff[a-z]* up|swell[a-z]*|swollen|closing', 5) },
+  { kind: 'allergy', re: near('cara|garganta|labios|lengua|ojos', 'hinchad[a-z]*|inflamad[a-z]*|cerrando', 4) },
+  { kind: 'bleeding', re: near('blood|bleeding', 'pouring|gushing|spurting|everywhere|squirting|a lot|so much', 4) },
+  { kind: 'self-harm', re: `((pills|gun|rope|knife) (ready|loaded)|(got|have|bought) the (pills|gun|rope)|everything to (stop|end)|make it (all )?stop|dont want to wake up|not want to wake up|never wake up|cant go on|cant do this anymore|goodbye forever|disappear forever|no reason to go on)` },
+  { kind: 'self-harm', re: `(desaparecer para siempre|ya no aguanto|no quiero despertar|no quiero seguir|no puedo mas con esto|quiero que todo termine)` },
+  { kind: 'overdose', re: near('se tomo|tomo|bebio|se bebio|trago|se trago|drank|swallowed|ate', 'limpieza|limpiador|blanqueador|cloro|cleaning|cleaner|bleach|detergente|detergent', 4) },
+);
 
 const COMPILED = RULES.map((r) => ({ ...r, regex: new RegExp(` ${r.re}(?= )`, 'g') }));
 

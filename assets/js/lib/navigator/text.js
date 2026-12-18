@@ -21,32 +21,37 @@ export function normalizeText(text) {
     .trim()} `;
 }
 
-const ES_WORDS = new Set(
-  'tengo tiene tenemos necesito necesita mi mis hijo hija hijos hijas nino nina ninos bebe seguro dolor clinica medico medica dentista muela muelas ayuda donde hay esta estoy estamos puedo puede quiero queremos barato barata gratis cerca para con una uno por los las del que habla espanol el la sin dinero fiebre tos desde dias semana noche trabajo autobus carro cita hoy pecho respirar cabeza aqui vivo vivimos tambien pero muy mucho mucha como cuando'.split(
-    ' ',
-  ),
+/** Words that only make sense in Spanish (strong signal). */
+const ES_STRONG = new Set(
+  'tengo tiene tenemos tienen necesito necesita necesitamos hijo hija hijos hijas nino nina ninos ninas bebe seguro aseguranza dolor clinica medico medica dentista muela muelas ayuda donde hay estoy estamos puedo puede quiero queremos barato barata baratos gratis cerca habla hablan espanol dinero fiebre tos semana noche trabajo autobus carro coche cita hoy pecho respirar cabeza aqui vivo vivimos tambien pero mucho mucha cuando hermano hermana mama papa esposo esposa abuela abuelo abuelita tio tia despierta busco buscamos prueba embarazo papeles algo queda pastillas medicinas comida terapia ansiedad nada gracias porque ella ellos nosotros usted soy somos estaba tuve tiene desde hace vez muy pediatra triste'.split(' '),
 );
+/** Short Spanish words that also appear in English text (weak signal). */
+const ES_WEAK = new Set('mi mis el la los las del que para con una uno por sin se su sus es son lo le me nos ya y o de en al si'.split(' '));
 const EN_WORDS = new Set(
-  'i my me need needs have has had the a an insurance clinic doctor kid kids son daughter child baby with for and near cheap free where is are can cant want help get go take only dont do does been since days week night work bus car appointment today chest breathe head live also but very much how when what somewhere anyone place who know'.split(
-    ' ',
-  ),
+  'i my me need needs have has had the a an insurance clinic doctor kid kids son daughter child baby with for and near cheap free where is are can cant want help get go take only dont do does been since days week night work bus car appointment today chest breathe head live also but very much how when what somewhere anyone place who know please until after open his her he she they our we it its this that there any you your'.split(' '),
 );
 
 /**
  * Guess the language of a message: 'es', 'en' or 'mixed'.
- * Counts common function words in each language. Short or unclear text
- * defaults to English.
+ * Spanish-only words and Spanish punctuation or accents count double; short
+ * function words count once. Unclear text defaults to English.
  */
 export function detectLanguage(text) {
-  const words = normalizeText(text).trim().split(' ').filter((w) => /^[a-z]+$/.test(w));
-  let es = 0;
+  const raw = String(text ?? '');
+  const words = normalizeText(raw).trim().split(' ').filter((w) => /^[a-z]+$/.test(w));
+  let esStrong = 0;
+  let esWeak = 0;
   let en = 0;
   for (const w of words) {
-    if (ES_WORDS.has(w)) es++;
+    if (ES_STRONG.has(w)) esStrong++;
+    else if (ES_WEAK.has(w)) esWeak++;
     if (EN_WORDS.has(w)) en++;
   }
-  if (es >= 2 && en >= 2 && es < en * 2.5 && en < es * 2.5) return 'mixed';
-  if (es >= 2 && es > en) return 'es';
+  if (/[¿¡ñ]|[áéíóú]/i.test(raw)) esStrong++;
+  const es = esStrong * 2 + esWeak;
+  if (esStrong >= 1 && en >= 2 && en * 2 > es) return 'mixed';
+  if (es >= 2 && es >= en) return 'es';
+  if (esStrong >= 1 && en >= 1) return 'mixed';
   return 'en';
 }
 

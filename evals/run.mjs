@@ -5,6 +5,7 @@
  *   node evals/run.mjs                       run every system, label "latest"
  *   node evals/run.mjs --label "first run"   attach a label to this run
  *   node evals/run.mjs --system navigator    run one system
+ *   node evals/run.mjs --dataset challenge   run the never-tuned challenge set
  *
  * Each run is saved as evals/runs/<run id>.json and listed in
  * evals/runs/index.json. Nothing here calls the network or an AI model, so
@@ -27,8 +28,9 @@ const arg = (name) => {
 
 function commit() {
   try {
-    const sha = execSync('git rev-parse --short HEAD', { cwd: here }).toString().trim();
-    const dirty = execSync('git status --porcelain -- assets evals/scenarios evals/lib.mjs', { cwd: here }).toString().trim();
+    const root = join(here, '..');
+    const sha = execSync('git rev-parse --short HEAD', { cwd: root }).toString().trim();
+    const dirty = execSync('git status --porcelain -- assets evals/scenarios evals/lib.mjs', { cwd: root }).toString().trim();
     return dirty ? `${sha}+changes` : sha;
   } catch {
     return 'unknown';
@@ -39,7 +41,8 @@ const pct = (w) => (w?.p == null ? 'n/a' : `${(w.p * 100).toFixed(1)}%`);
 const ci = (w) => (w?.p == null ? '' : ` (95% CI ${(w.low * 100).toFixed(1)}–${(w.high * 100).toFixed(1)}%, n=${w.n})`);
 
 async function main() {
-  const dataset = loadDataset();
+  const datasetName = arg('dataset') || 'main';
+  const dataset = loadDataset(datasetName);
   const label = arg('label') || 'latest';
   const only = arg('system');
   const systems = [baseline, navigator].filter((s) => !only || s.id === only);
@@ -50,13 +53,14 @@ async function main() {
 
   for (const system of systems) {
     const { rows, metrics } = runSystem(system, dataset);
-    const runId = `${timestamp.slice(0, 10)}_${system.id}_${system.version}_${label.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`;
+    const runId = `${timestamp.slice(0, 10)}_${datasetName}_${system.id}_${system.version}_${label.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`;
     const run = {
       runId,
       label,
       system: system.id,
       version: system.version,
       describe: system.describe,
+      dataset: datasetName,
       datasetVersion: dataset.version,
       commit: sha,
       timestamp,
@@ -67,7 +71,7 @@ async function main() {
     };
     await writeFile(join(RUNS, `${runId}.json`), JSON.stringify(run, null, 1) + '\n');
     index.runs = index.runs.filter((r) => r.runId !== runId);
-    index.runs.push({ runId, label, system: system.id, version: system.version, datasetVersion: dataset.version, commit: sha, timestamp, scenarioCount: rows.length, summary: summarize(metrics) });
+    index.runs.push({ runId, label, system: system.id, version: system.version, dataset: datasetName, datasetVersion: dataset.version, commit: sha, timestamp, scenarioCount: rows.length, summary: summarize(metrics) });
     const m = metrics;
     console.log(`\n${system.id} ${system.version} — ${label}`);
     console.log(`  scenarios ${m.scenarioCount}, dataset ${dataset.version}, commit ${sha}`);

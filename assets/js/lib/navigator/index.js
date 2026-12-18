@@ -10,9 +10,9 @@
 import { screenEmergency } from './emergency.js';
 import { parseRequest } from './parse.js';
 import { replyLanguage } from './text.js';
-import { matchRequest, findNamedPlace } from './match.js';
+import { matchRequest, findNamedPlace, findMentionedListings } from './match.js';
 
-export const NAVIGATOR_VERSION = 'navigator-1.0.0';
+export const NAVIGATOR_VERSION = 'navigator-1.2.0';
 
 /**
  * @param {string} text  What the visitor typed.
@@ -33,6 +33,10 @@ export function navigate(text, resources, overrides = {}) {
   if (need.namedPlace) {
     const found = findNamedPlace(need.namedPlace, resources).filter((r) => r.verification?.status === 'confirmed');
     named = { name: need.namedPlace, found };
+  } else {
+    // A listing named in plain words ("What's the address for Health Brigade?").
+    const mentioned = findMentionedListings(text, resources).filter((r) => r.verification?.status === 'confirmed');
+    if (mentioned.length) named = { name: mentioned[0].name, found: mentioned };
   }
 
   const hasAnyNeed = need.categories.length || need.insurance || need.after || need.weekend || need.patient || need.regions || need.zip || need.costSensitive || need.walkIn || need.transport;

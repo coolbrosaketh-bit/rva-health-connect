@@ -217,4 +217,21 @@ export function findNamedPlace(name, resources) {
   });
 }
 
+/**
+ * Listings whose own name (or a proper-noun alias) appears in the message.
+ * Lowercase aliases such as "health insurance" are descriptions, not names, so
+ * they never count.
+ */
+export function findMentionedListings(text, resources) {
+  const norm = (x) => ` ${String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim()} `;
+  const hay = norm(text);
+  const GENERIC = / (medical|dental|health|healthcare|center|centre|clinic|clinics|services|and|the|of|ministry|network) /g;
+  const core = (n) => ` ${n.replace(GENERIC, ' ').replace(GENERIC, ' ').replace(/\s+/g, ' ').trim()} `;
+  return resources.filter((r) => {
+    const names = [r.name, ...(r.aka || []).filter((a) => /[A-Z]/.test(a))].map(norm).filter((n) => n.trim().length >= 4);
+    // The full name, or its distinctive core ("vernon j harris" from "Vernon J. Harris Medical & Dental Center").
+    return names.some((n) => hay.includes(n) || (core(n).trim().length >= 8 && core(n).trim().includes(' ') && hay.includes(core(n))));
+  });
+}
+
 export { DAYS };

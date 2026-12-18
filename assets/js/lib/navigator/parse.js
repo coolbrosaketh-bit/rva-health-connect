@@ -13,22 +13,22 @@ const find = (norm, re) => norm.match(new RegExp(` (?:${re})(?= )`));
 const CATEGORY_WORDS = {
   dental: 'dentist|dentists|dental|tooth|teeth|toothache|tooth ache|cavity|cavities|filling|fillings|gums?|wisdom tooth|molar|dentista|dentistas|dientes?|muelas?|dolor de muela|caries|encias',
   mental:
-    'therapy|therapist|counseling|counselor|counsellor|anxiety|anxious|depression|depressed|stress|stressed|mental health|psychiatrist|psychiatry|panic attacks?|ptsd|trauma|addiction|addicted|substance use|alcohol|drinking problem|opioids?|suboxone|rehab|recovery|grief|someone to talk to|terapia|terapeuta|consejeria|consejero|ansiedad|depresion|deprimid[oa]|estres|salud mental|psiquiatra|adiccion|alcoholismo|drogas|triste|tristeza',
+    'therapy|therapist|counseling|counselor|counsellor|anxiety|anxious|depression|depressed|stress|stressed|mental health|psychiatrist|psychiatry|panic attacks?|ptsd|trauma|addiction|addicted|substance use|alcohol|drinking problem|my drinking|drinking too much|drug use|using drugs|sad|sadness|lonely|hopeless|overwhelmed|cant stop worrying|opioids?|suboxone|rehab|recovery|grief|someone to talk to|terapia|terapeuta|consejeria|consejero|ansiedad|depresion|deprimid[oa]|estres|salud mental|psiquiatra|adiccion|alcoholismo|drogas|triste|tristeza',
   rx: 'medicine|medicines|medication|medications|meds|prescriptions?|pharmacy|pills|refills?|insulin|inhaler|medicinas?|medicamentos?|recetas?|farmacia|pastillas|insulina',
   food: 'food|hungry|groceries|grocery|pantry|food bank|meals|nothing to eat|comida|hambre|despensa|alimentos|banco de comida',
   coverage:
     '(get|apply for|sign up for|enroll in|qualify for|signing up for|applying for) (health )?(insurance|medicaid|coverage|famis)|(aplicar|solicitar|conseguir|calificar|inscribirme|inscribir) (para |a |en )?(el )?(seguro|medicaid|aseguranza)',
   medical:
-    'doctor|doctors|physician|checkup|check up|physical|sick|fever|cough|coughing|flu|cold|sore throat|strep|infection|rash|diabetes|blood pressure|asthma|primary care|pediatrician|vaccines?|shots|immunizations?|stds?|stis?|std test|sti test|hiv test|hiv testing|prep|birth control|family planning|pregnancy test|tb test|tuberculosis|ear infection|ear ache|earache|stomach|vomiting|throwing up|diarrhea|hurt my|sprained|uti|medico|medica|doctora|clinica|clinicas|consulta|chequeo|enferm[oa]|fiebre|tos|gripe|resfriado|infeccion|presion alta|asma|pediatra|vacunas?|prueba de vih|anticonceptivos|prueba de embarazo|dolor de garganta|dolor de estomago|vomitos|diarrea',
+    'doctor|doctors|physician|checkup|blood sugar|sugar levels|cholesterol|get checked|checked out|check up|physical|sick|fever|cough|coughing|flu|cold|sore throat|strep|infection|rash|diabetes|blood pressure|asthma|primary care|pediatrician|vaccines?|shots|immunizations?|stds?|stis?|std test|sti test|hiv test|hiv testing|prep|birth control|family planning|pregnancy test|tb test|tuberculosis|ear infection|ear ache|earache|stomach|vomiting|throwing up|diarrhea|hurt my|sprained|uti|medico|medica|doctora|clinica|clinicas|consulta|chequeo|enferm[oa]|fiebre|tos|gripe|resfriado|infeccion|presion alta|asma|pediatra|vacunas?|prueba de vih|anticonceptivos|prueba de embarazo|dolor de garganta|dolor de estomago|vomitos|diarrea',
 };
 
 const GENERIC_CARE = 'clinic|clinics|health center|community health|free clinic|clinica|clinicas|consulta|centro de salud|somewhere to go|see someone|get seen|medical help|ayuda medica';
 
 const CHILD_WORDS =
-  'kid|kids|child|children|son|sons|daughter|daughters|baby|babies|toddler|infant|newborn|my boy|my girl|teen|teenager|grandson|granddaughter|nephew|niece|hijo|hijos|hija|hijas|nino|ninos|nina|ninas|bebe|bebes|mi nene|mi nena|adolescente|nieto|nieta|sobrino|sobrina';
+  'kid|kids|child|children|son|sons|daughter|daughters|baby|babies|toddler|infant|newborn|my boy|my girl|teen|teens|teenager|teenagers|youth|minors|little brother|little sister|baby brother|baby sister|younger brother|younger sister|pediatrician|pediatric|pediatrics|pediatra|pediatrico|hermanito|hermanita|adolescentes|grandson|granddaughter|nephew|niece|hijo|hijos|hija|hijas|nino|ninos|nina|ninas|bebe|bebes|mi nene|mi nena|adolescente|nieto|nieta|sobrino|sobrina';
 
 const UNINSURED =
-  'no insurance|no health insurance|dont have insurance|dont have health insurance|do not have insurance|dont have any insurance|without insurance|uninsured|not insured|lost my insurance|no coverage|dont have coverage|sin seguro|no tengo seguro|no tenemos seguro|no tiene seguro|sin aseguranza|no tengo aseguranza|no tenemos aseguranza';
+  'no tengo insurance|no tenemos insurance|sin insurance|no insurance|no health insurance|dont have insurance|dont have health insurance|do not have insurance|dont have any insurance|without insurance|uninsured|not insured|lost my insurance|no coverage|dont have coverage|sin seguro|no tengo seguro|no tenemos seguro|no tiene seguro|sin aseguranza|no tengo aseguranza|no tenemos aseguranza';
 const MEDICAID = 'medicaid|famis|cardinal care|tengo medicaid|tiene medicaid';
 const PRIVATE =
   'private insurance|insurance through (work|my job|my employer)|blue cross|anthem|aetna|cigna|united ?healthcare|optima|kaiser|sentara|seguro del trabajo|seguro privado';
@@ -46,11 +46,11 @@ const WEEKEND = 'saturday|saturdays|sunday|sundays|weekend|weekends|sabado|sabad
 const WALK_IN = 'walk in|walk ins|walkin|without an appointment|no appointment|same day|right now|today|sin cita|hoy|ahora mismo|el mismo dia';
 const SPANISH_STAFF = 'spanish|espanol|habla espanol|hablan espanol|en espanol|speaks spanish|spanish speaking';
 const PRIVACY =
-  'undocumented|no papers|dont have papers|illegal|immigration|immigrant|dont want to give my name|without giving my name|no id|dont have id|dont have an id|indocumentad[oa]|sin papeles|no tengo papeles|migracion|inmigracion|no quiero dar mi nombre|sin identificacion|no tengo identificacion';
+  'undocumented|no papers|dont have papers|illegal|immigration|immigrant|immigration status|show id|show an id|show my id|show identification|without id|no identification|estatus migratorio|estado migratorio|dont want to give my name|without giving my name|no id|dont have id|dont have an id|indocumentad[oa]|sin papeles|no tengo papeles|migracion|inmigracion|no quiero dar mi nombre|sin identificacion|no tengo identificacion';
 
-/** "after 6", "after 6 pm", "despues de las 7" → "18:00", "19:00". */
+/** "after 6", "after 6 pm", "despues de las 7", "I get off work at 7" → "18:00", "19:00". */
 function parseAfterTime(norm) {
-  const m = find(norm, '(after|past|despues de las|despues de la|a partir de las) (\\d{1,2})( ?pm| p m| ?p\\.m\\.)?');
+  const m = find(norm, '(after|past|despues de las|despues de la|a partir de las|get off work at|get off at|off work at|leave work at|finish work at|done with work at|work until|work till|salgo del trabajo a las|salgo a las|trabajo hasta las) (\\d{1,2})( ?pm| p m| ?p\\.m\\.)?');
   if (!m) return null;
   let hour = Number(m[0].match(/\d{1,2}/)[0]);
   if (hour >= 1 && hour <= 11) hour += 12; // "after 6" in a clinic-hours sense means evening
@@ -58,9 +58,13 @@ function parseAfterTime(norm) {
   return `${String(hour).padStart(2, '0')}:00`;
 }
 
-/** "my 4 year old", "she is 15" → age in years, when stated. */
+/** "my 4 year old", "I'm 19", "tengo 19 años" → age in years, when stated. */
 function parseAge(norm) {
-  const m = find(norm, '(\\d{1,2}) ?(year old|years old|yr old|yo|ano|anos|meses|months? old)');
+  let m = find(norm, '(\\d{1,2}) ?(year old|years old|yr old|yo|ano|anos|meses|months? old)');
+  if (!m) {
+    const self = norm.match(/ (?:im|i am|shes|she is|hes|he is|they are|theyre) (\d{1,2})(?= )(?! (?:minutes|mins|hours|days|weeks|months|blocks|miles))/);
+    if (self) return Number(self[1]);
+  }
   if (!m) return null;
   const n = Number(m[0].match(/\d{1,2}/)[0]);
   return /mes|month/.test(m[0]) ? 0 : n;
