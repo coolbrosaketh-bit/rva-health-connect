@@ -347,7 +347,7 @@ html { scroll-padding-top: calc(var(--header-h, 72px) + var(--toolbar-h) + var(-
 .hero-pin[data-status='closed'] .hero-pin__status { color: var(--ink-3); }
 
 .hero-live {
-  position: absolute; top: 14px; left: 16px; z-index: 2;
+  position: absolute; bottom: 12px; right: 14px; z-index: 2; margin: 0;
   display: inline-flex; align-items: center; gap: 10px;
   padding: 6px 12px 6px 10px; border-radius: 999px;
   background: rgb(7 29 22 / 0.72); border: 1px solid var(--night-line);
@@ -416,3 +416,6 @@ html { scroll-padding-top: calc(var(--header-h, 72px) + var(--toolbar-h) + var(-
 .ask .ask__output :focus-visible { outline-color: var(--focus); }
 .ask .ask__beta { background: var(--mint); color: var(--night); }
 .ask .ask__form { box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6); }
+
+@media (max-width: 1360px) { .site-header .btn--guide { display: none; } }
+@media (max-width: 480px) { .hero-live { right: 10px; bottom: 10px; gap: 8px; padding: 5px 10px; font-size: 0.75rem; } }
