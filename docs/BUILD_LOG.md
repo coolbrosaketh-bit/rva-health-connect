@@ -2,6 +2,29 @@
 
 What shipped, newest first, with a plain-language explanation of how each piece works.
 
+## 2026-12-21: The site fits every phone, the map error is gone, and a layout guard
+
+**What shipped:** three things that make the site feel solid on cheap phones.
+1. **Header fits the screen.** At 390 px (the most common iPhone width) the header's Search button ended at 426 px, so every page on a phone scrolled sideways. It also overflowed at 320 px and between 961 and 1180 px on desktops. Now Menu, Saved and Search are icon-only 44 px buttons below 640 px (Saved and Search also on narrow desktops), and under 375 px the logo text stacks "RVA Health / Connect". Phone menu rows now span the full width.
+2. **The Leaflet "getCenter" error is fixed at its cause.** It was our bug, not Leaflet's: when map tiles failed, our code cleared the tile layer's listeners and then removed it. Leaflet unhooks a layer from the map in a one-time listener on that layer, so clearing listeners first deleted that hook, and the removed layer kept reacting to every zoom and crashed. Before: 12 of 12 desktop loads with tiles blocked threw the error. After: 0 of 12, and 0 of 24 across phone and desktop widths with tiles working, failing, or slow.
+3. **A layout guard.** `npm run check:layout` opens the home page, benefits check, flyer maker and lab in a real browser at 14 widths (320 to 1440 px) and fails on sideways scrolling, header buttons that are off-screen, overlapping, unnamed or under 44 px on phones, a Menu that doesn't open, or any script error. All 56 checks pass. It found the map error on its own on its first run.
+
+**How it works (interview version):**
+- On small screens the button words are hidden visually, not deleted, so screen readers and voice control still hear "Menu", "Saved places, 3" and "Search". A test fails if anyone switches that to `display: none`, which would leave the buttons nameless.
+- The map bug came down to the order of two lines. I found it by wrapping Leaflet's own functions in a test browser to log when a removed layer was still being called, then read how Leaflet attaches and detaches layer events. A "generation" number also stops a slow failure from an old tile layer replacing a newer one after someone taps "Try again".
+- The guard is a Node script driving Chromium through Playwright, with its own tiny file server and every outside request blocked, so the result doesn't depend on the network. For each page and width it measures the page against the screen, finds the elements that stick out, and checks every header control's position, name and size.
+- `tests/layout.test.mjs` runs the guard inside `npm test` when Playwright and Chromium are installed and skips otherwise, so GitHub Actions stays fast (adding it to CI is on the ROADMAP).
+
+**Files:** `assets/css/base.css` (header fit), `assets/css/identity.css` (search button and ⌘K hint), `assets/js/map/map.js` (tile layer swap), `scripts/check-layout.mjs` (new), `tests/layout.test.mjs` (new, 4 tests), `package.json` (`check:layout`), `sw.js` (rebuilt file hashes), `README.md`. `npm test`: 284 of 284.
+
+**Verified:** locally in Chromium at 390 and 1440 px: search ("dentist" shows 4 of 20), the navigator answers a dental request, "chest pain" shows the 911 screen, /lab loads, no script errors, no sideways scroll; header screenshots at 320, 390, 1024 and 1440 px and with 3 saved places. On GitHub: the test workflow and the Pages build and deploy all passed for commit `f25070d`.
+
+**Not verified on the live site:** this run's sandbox can't open github.io (blocked by the network settings), the same as the last two runs. The deploy is the same files that passed locally.
+
+**Not done:** the Medicaid table refresh (top of the ROADMAP). Reading the Cover Virginia page needed an approval nobody was there to give, so no listing data changed. See Needs Saketh.
+
+**Saketh should check:** open the live site on your phone and drag sideways: the page shouldn't move. Tap the three-line Menu button: the section links should open as full-width rows.
+
 ## 2026-12-18 (late night, with Saketh): After-hours chart, read aloud, flyers; benefits check on a branch
 
 **Live on main:**
