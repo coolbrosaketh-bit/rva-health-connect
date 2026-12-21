@@ -152,6 +152,7 @@ data/
 scripts/build-data.mjs     Writes data/resources.json from resources.js
 scripts/build-sw.mjs       Writes the offline file list and hashes into sw.js
 scripts/build-flyers.mjs   Writes the flyer QR codes (flyers/qr/*.svg)
+scripts/check-layout.mjs   Opens every page at phone-to-desktop widths and reports sideways scrolling, header problems and script errors
 flyers/                    Printable flyer maker
 tests/                     Node test runner: data, schema, hours, search, navigator, eval gate
 evals/                     Evaluation lab: scenarios, grader, runner, recorded runs
@@ -170,7 +171,7 @@ docs/PROGRESS.md           Build log for the AI navigator project
 
 ### Accessibility
 
-Built to WCAG 2.2 AA: semantic landmarks and heading order, a skip link, visible focus styles, 44px touch targets, labeled controls, live-region result counts, native modal dialogs with focus return, keyboard-reachable map pins, `prefers-reduced-motion` support, and a full list alternative to the map. Automated checks (axe-core) run clean on the main page, mobile layout, detail drawer and guided flow.
+Built to WCAG 2.2 AA: semantic landmarks and heading order, a skip link, visible focus styles, 44px touch targets, labeled controls, live-region result counts, native modal dialogs with focus return, keyboard-reachable map pins, `prefers-reduced-motion` support, and a full list alternative to the map. Automated checks (axe-core) run clean on the main page, mobile layout, detail drawer and guided flow. `npm run check:layout` (also run by `npm test` wherever Playwright and Chromium are installed) opens the home page, benefits check, flyer maker and lab at 14 widths from 320 to 1440 px and fails on sideways scrolling, header buttons that are off-screen, overlapping, unnamed or smaller than 44 px on phones, a Menu that doesn't open, or any script error. On phones the header's Menu, Saved and Search buttons are icon-only; their words stay in the accessible name.
 
 ## Run it locally
 
@@ -183,6 +184,7 @@ npm test           # validates data, schema, hours and search logic (Node 20+)
 npm run build:data # regenerate data/resources.json after editing listings
 npm run build:sw   # refresh the offline file list after changing any page file
 npm run eval       # run the evaluation lab and update lab/ results
+npm run check:layout # every page at 14 widths, 320–1440 px, in Chromium (needs Playwright)
 ```
 
 ## Deploy (GitHub Pages)

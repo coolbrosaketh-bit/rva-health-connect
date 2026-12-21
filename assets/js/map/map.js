@@ -121,8 +121,24 @@ export function createMap({ el, statusEl, legendEl, noteEl, onSelect, onOpen, on
   }
 
   /* Tiles with fallback */
+  // Each call to useProvider starts a new "generation"; timers and events from
+  // an older tile layer check it and stand down, so a slow failure from the
+  // first provider can't replace a layer the visitor just retried.
+  let tileGeneration = 0;
+
   function useProvider(index) {
-    if (tileLayer) map.removeLayer(tileLayer);
+    const generation = ++tileGeneration;
+    if (tileLayer) {
+      // Order matters. Leaflet unbinds a layer from the map's zoom and move
+      // events in a one-time "remove" listener on the layer itself, so calling
+      // off() first deleted that listener: the removed layer kept answering
+      // zooms and threw "Cannot read properties of null (reading 'getCenter')"
+      // (or 'project'). Remove first, then drop our own listeners.
+      map.removeLayer(tileLayer);
+      tileLayer.off();
+      tileLayer = null;
+    }
+    providerIndex = index;
     const provider = TILE_PROVIDERS[index];
     if (!provider) {
       showStatus('tiles');
@@ -131,28 +147,29 @@ export function createMap({ el, statusEl, legendEl, noteEl, onSelect, onOpen, on
     showStatus('loading');
     let loaded = 0;
     let failed = 0;
-    tileLayer = L.tileLayer(provider.url, { ...provider.options, detectRetina: false, crossOrigin: true });
+    const layer = L.tileLayer(provider.url, { ...provider.options, detectRetina: false, crossOrigin: true });
+    tileLayer = layer;
     const giveUp = () => {
-      if (loaded) return;
-      tileLayer.off();
+      if (loaded || generation !== tileGeneration) return;
       useProvider(index + 1);
     };
     const timer = setTimeout(giveUp, TILE_TIMEOUT_MS);
-    tileLayer.on('tileload', () => {
+    layer.on('tileload', () => {
       loaded++;
-      if (loaded === 1) {
+      if (loaded === 1 && generation === tileGeneration) {
         clearTimeout(timer);
         showStatus('ready');
       }
     });
-    tileLayer.on('tileerror', () => {
+    layer.on('tileerror', () => {
       failed++;
       if (!loaded && failed >= 4) {
         clearTimeout(timer);
-        giveUp();
+        // Leave Leaflet's own error handling before swapping layers.
+        setTimeout(giveUp, 0);
       }
     });
-    tileLayer.addTo(map);
+    layer.addTo(map);
   }
 
   /* Markers */

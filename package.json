@@ -13,7 +13,8 @@
     "eval:ai": "node evals/ai-run.mjs",
     "build:sw": "node scripts/build-sw.mjs",
     "check:sw": "node scripts/build-sw.mjs --check",
-    "build:flyers": "node scripts/build-flyers.mjs"
+    "build:flyers": "node scripts/build-flyers.mjs",
+    "check:layout": "node scripts/check-layout.mjs"
   },
   "license": "MIT",
   "devDependencies": {

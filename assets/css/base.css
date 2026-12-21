@@ -163,22 +163,42 @@ button { cursor: pointer; }
     box-shadow: 0 12px 24px -16px rgb(23 34 29 / 0.3);
   }
   .site-nav.is-open { display: flex; }
-  .site-nav a { min-height: 52px; font-size: var(--text-lg); border-bottom: 1px solid var(--line); border-radius: 0; }
+  .site-nav a { display: flex; min-height: 52px; font-size: var(--text-lg); border-bottom: 1px solid var(--line); border-radius: 0; } /* full-width rows */
   .site-nav li:last-child a { border-bottom: 0; }
   .site-header { position: relative; }
   .header-actions .btn--guide { display: none; }
 }
-@media (max-width: 420px) {
+/* Header fit (Dec 21): the header must never be wider than the screen.
+   Below 640 px the Menu, Saved and Search buttons go icon-only. Their words are
+   hidden visually but stay in the accessible name ("Saved 2", "Search", "Menu"),
+   so screen readers and voice control still find them. */
+.brand { min-width: 0; }
+.site-header__inner > nav, .header-actions { flex: none; }
+@media (max-width: 640px), (min-width: 961px) and (max-width: 1180px) {
+  /* Narrow desktops show the five section links inline, so Saved and Search
+     go icon-only there too. */
+  .header-actions .btn__text {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .header-actions { gap: var(--s-1); }
+  .header-actions .btn { padding: 0; width: var(--tap); min-width: var(--tap); justify-content: center; }
+  .header-actions .btn:has(.saved-count:not(:empty)) { width: auto; padding: 0 var(--s-2); }
+}
+@media (max-width: 640px) {
   .site-header__inner { gap: var(--s-2); }
   .brand { gap: var(--s-2); }
   .brand__name { font-size: 1.0625rem; }
-  .header-actions .btn__text { display: none; }
-  .header-actions .btn, .nav-toggle { padding: 0 var(--s-3); }
+  .nav-toggle__text {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .nav-toggle { padding: 0; width: var(--tap); min-width: var(--tap); justify-content: center; }
 }
 @media (max-width: 374px) {
-  .nav-toggle__text { display: none; }
   .brand__mark { width: 32px; height: 32px; }
-  .brand__name { font-size: 1rem; }
+  .brand__name { font-size: 1rem; line-height: 1.05; }
+  .brand__name span { display: block; } /* "RVA Health" over "Connect" */
   .site-header__inner { gap: var(--s-1); }
 }
 

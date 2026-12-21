@@ -365,7 +365,8 @@ html { scroll-padding-top: calc(var(--header-h, 72px) + var(--toolbar-h) + var(-
 /* ---------- Header search button ---------- */
 .palette-btn { gap: var(--s-2); border: 1px solid var(--night-line) !important; padding-inline: var(--s-3); }
 .palette-btn__kbd { font: 600 0.75rem var(--font); padding: 2px 6px; border-radius: 6px; background: rgb(255 255 255 / 0.08); color: var(--night-ink-2); }
-@media (max-width: 960px) { .palette-btn__kbd { display: none; } }
+@media (max-width: 1180px) { .palette-btn__kbd { display: none; } }
+@media (max-width: 640px), (min-width: 961px) and (max-width: 1180px) { .header-actions .palette-btn { padding: 0; } }
 
 /* ---------- Command palette ---------- */
 .palette {
