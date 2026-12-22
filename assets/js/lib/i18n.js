@@ -23,7 +23,7 @@ export const ES = {
   'urgent.911.short': 'Emergencia',
   'urgent.988.long': 'Crisis de salud mental: llame o escriba',
   'urgent.988.short': 'Crisis',
-  'urgent.211.long': '¿No sabe adónde ir? Gratis, lunes a viernes de 9 a 5',
+  'urgent.211.long': '¿No sabe adónde ir? Gratis, lun–vie de 9 a 5',
   'urgent.211.short': 'Lun–vie 9–5',
   'nav.label': 'Principal',
   'nav.menu': 'Menú',

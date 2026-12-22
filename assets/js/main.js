@@ -112,7 +112,7 @@ function toast(message) {
 
 /* ---------- Static content ---------- */
 /** The flyer's tear-off tabs: one per kind of help, each opening that list. */
-function renderRoute({ animate = true } = {}) {
+function renderRoute() {
   const totals = Object.fromEntries(CATEGORIES.map((c) => [c.id, RESOURCES.filter((r) => r.categories.includes(c.id)).length]));
   dom.routeStops.innerHTML = CATEGORIES.map((c, i) => `
     <li class="tabs__item" style="--c:${c.color}; --i:${i}">
@@ -122,10 +122,6 @@ function renderRoute({ animate = true } = {}) {
         <span class="pull-tab__count">${esc(t('route.places', pluralize(totals[c.id], 'place'), { n: totals[c.id] }))}</span>
       </button>
     </li>`).join('');
-  if (animate && !reducedMotion.matches) {
-    dom.route.classList.add('is-animating');
-    setTimeout(() => dom.route.classList.remove('is-animating'), 1600);
-  }
 }
 
 function renderLimits() {
@@ -474,10 +470,21 @@ const guide = createGuide(dom.guide, {
   },
 });
 
+// A tear-off tab lifts as it's pulled. It never delays what the tab does: calls
+// and links go ahead at once, and the animation plays alongside.
+function tear(tab) {
+  if (reducedMotion.matches) return;
+  tab.classList.remove('is-torn');
+  void tab.offsetWidth;
+  tab.classList.add('is-torn');
+  tab.addEventListener('animationend', () => tab.classList.remove('is-torn'), { once: true });
+}
+
 // One delegated handler for every action button on the page.
 document.addEventListener('click', (e) => {
   const t = e.target.closest('button, a');
   if (!t) return;
+  if (t.matches('.pull-tab, .tab')) tear(t);
   const state = store.get();
 
   if (t.dataset.open) {
@@ -563,6 +570,24 @@ function initHeaderScroll() {
   new IntersectionObserver(([e]) => header.classList.toggle('is-scrolled', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' }).observe(mark);
 }
 
+/* ---------- Header: fold the section links into the menu when they don't fit ---------- */
+function initNavFit() {
+  const header = $('.site-header');
+  const brand = header?.querySelector('.brand');
+  const actions = header?.querySelector('.header-actions');
+  if (!header || !brand || !actions || !dom.nav) return;
+  const fit = () => {
+    header.classList.remove('is-compact');
+    if (getComputedStyle(dom.nav).position === 'absolute') return; // already a menu at this width
+    const n = dom.nav.getBoundingClientRect();
+    const crowded = brand.getBoundingClientRect().right > n.left - 8 || n.right > actions.getBoundingClientRect().left - 8;
+    header.classList.toggle('is-compact', crowded);
+  };
+  new ResizeObserver(fit).observe(header);
+  document.fonts?.ready?.then(fit);
+  return fit;
+}
+
 /* ---------- Layout observers ---------- */
 // Keep the sticky toolbar height available to CSS (map height, scroll padding).
 new ResizeObserver(([entry]) => {
@@ -629,12 +654,13 @@ function switchLang(lang) {
   setLang(lang, { storage, doc: document });
   syncLangChrome();
   initSelects();
-  renderRoute({ animate: false });
+  renderRoute();
   renderLimits();
   renderOpenNote();
   forceRerender();
   lastAlertQuery = null;
   store.set({ lang });
+  fitNav?.();
   toast(lang === 'es' ? t('toast.lang', 'Interfaz en español') : 'Showing the site in English');
 }
 
@@ -678,6 +704,8 @@ try {
   console.error(err);
 }
 initHeaderScroll();
+let fitNav = null;
+try { fitNav = initNavFit(); } catch (err) { console.error(err); }
 let palette = null;
 try { palette = createPalette({ resources: RESOURCES, onOpen: (id) => openDetail(id) }); } catch (err) { console.error(err); }
 render(store.get(), null, null);

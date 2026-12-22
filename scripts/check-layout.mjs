@@ -25,7 +25,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 
 export const WIDTHS = [320, 360, 375, 390, 414, 480, 600, 700, 820, 960, 1024, 1180, 1280, 1440];
-export const PAGES = ['', 'about/', 'benefits/', 'flyers/', 'lab/'];
+export const PAGES = ['', '?lang=es', 'about/', 'benefits/', 'flyers/', 'lab/'];
 const PHONE_MAX = 640;
 
 const TYPES = {
@@ -124,7 +124,13 @@ function inspect({ phoneMax }) {
     // The brand name must not be cut off or spill past its box.
     const name = header.querySelector('.brand__name');
     if (name && visible(name) && name.scrollWidth > name.clientWidth + 1) problems.push({ kind: 'header-brand-clipped', detail: `brand name needs ${name.scrollWidth}px, has ${name.clientWidth}px` });
-    // Inline section links (desktop) must not run into the actions.
+    // Inline section links (desktop) must not run into the brand or the actions.
+    const brandEl = header.querySelector('.brand');
+    const navEl = header.querySelector('.site-nav');
+    if (brandEl && navEl && visible(navEl) && getComputedStyle(navEl).position !== 'absolute') {
+      const br = brandEl.getBoundingClientRect(); const nl = navEl.getBoundingClientRect();
+      if (br.right > nl.left + 1) problems.push({ kind: 'header-overlap', detail: `brand ends at ${Math.round(br.right)}px, section links start at ${Math.round(nl.left)}px` });
+    }
     const nav = header.querySelector('.site-nav');
     const actions = header.querySelector('.header-actions');
     if (nav && actions && visible(nav) && getComputedStyle(nav).position !== 'absolute') {

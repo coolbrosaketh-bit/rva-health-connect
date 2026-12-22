@@ -135,6 +135,18 @@ a { text-underline-offset: 0.18em; }
 .site-header .brand__name span, .site-footer .brand__name span { color: var(--note-mint); }
 .site-header .site-nav a { color: var(--felt-ink-2); font-weight: 650; white-space: nowrap; padding-inline: 10px; }
 @media (min-width: 1181px) { .site-nav__extra { display: none; } }
+/* When the section links don't fit (long Spanish labels, zoomed text), the
+   header folds them into the menu, whatever the width. main.js sets the class. */
+.site-header.is-compact .nav-toggle { display: inline-flex; }
+.site-header.is-compact .site-nav {
+  display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 40;
+  flex-direction: column; gap: 0; padding: var(--s-2) var(--gutter) var(--s-4);
+  background: var(--felt-deep); border-bottom: 1px solid rgb(0 0 0 / 0.25); box-shadow: 0 24px 40px -24px rgb(0 0 0 / 0.6);
+}
+.site-header.is-compact .site-nav.is-open { display: flex; }
+.site-header.is-compact .site-nav a { display: flex; min-height: 52px; font-size: var(--text-lg); border-bottom: 1px solid rgb(255 255 255 / 0.12); border-radius: 0; color: var(--felt-ink); padding-inline: 0; }
+.site-header.is-compact .site-nav li:last-child a { border-bottom: 0; }
+.site-header.is-compact .site-nav__extra { display: list-item; }
 .lang-btn__short { display: none; font-weight: 800; letter-spacing: 0.02em; }
 .site-header .site-nav a:hover { color: #fff; background: rgb(255 255 255 / 0.08); }
 .site-header .btn--quiet { color: var(--felt-ink); }
@@ -461,10 +473,12 @@ a { text-underline-offset: 0.18em; }
 }
 .card__foot .link-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; color: var(--teal); font-size: var(--text-xs); }
 
+/* The list re-renders on every filter change and keystroke, so cards arrive
+   together in one short beat: no stagger on a surface used this often. */
 @media (prefers-reduced-motion: no-preference) {
-  .results__list.is-entering > li { animation: card-pin 360ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 40ms); }
+  .results__list.is-entering > li { animation: card-pin 200ms var(--ease-out) both; }
 }
-@keyframes card-pin { from { opacity: 0; transform: translateY(-10px) rotate(-0.8deg); } to { opacity: 1; transform: none; } }
+@keyframes card-pin { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
 .empty { border: 0; border-radius: var(--r-paper); background: var(--note-gold); box-shadow: var(--shadow-paper); color: var(--note-ink); }
 .empty p { color: #2a3d34; }
@@ -627,6 +641,8 @@ a { text-underline-offset: 0.18em; }
 }
 .help-fab[hidden] { display: none !important; }
 .help-fab.is-shown { transform: none; }
+/* An emergency message on screen already carries the 911 / 988 button. */
+body:has(.ask-alert) .help-fab, body:has(.query-alert:not([hidden])) .help-fab { transform: translateY(140%); }
 @media (max-width: 760px) { .help-fab { display: inline-flex; } }
 html:has(dialog[open]) .help-fab { transform: translateY(140%); }
 .help-fab :focus-visible, .help-fab:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
@@ -658,11 +674,7 @@ dialog::backdrop { background: rgb(8 30 22 / 0.55); }
 .source-box { background: #f1f5f1; border-color: #dde4df; border-radius: var(--r-paper); }
 .location { border-color: #dde4df; border-radius: var(--r-paper); background: #fff; }
 @media (prefers-reduced-motion: no-preference) {
-  .drawer[open] { animation: drawer-unfold var(--dur-3) var(--ease-out); }
-  .drawer[open] .drawer__body > * { animation: fade-rise 300ms var(--ease-out) both; }
-  .drawer[open] .drawer__body > *:nth-child(2) { animation-delay: 30ms; }
-  .drawer[open] .drawer__body > *:nth-child(3) { animation-delay: 60ms; }
-  .drawer[open] .drawer__body > *:nth-child(n + 4) { animation-delay: 90ms; }
+  .drawer[open] { animation: drawer-unfold var(--dur-3) var(--ease-out); } /* the drawer carries its content */
   .help-sheet[open] { animation: sheet-up var(--dur-3) var(--ease-out); }
   .palette[open], .guide[open] { animation: fade-rise var(--dur-2) var(--ease-out); }
 }
@@ -700,23 +712,24 @@ dialog::backdrop { background: rgb(8 30 22 / 0.55); }
 .toast .icon { color: var(--note-mint); }
 
 /* ---------- The one entrance: the flyer is pinned, then the notes ---------- */
+/* Timeline (once per visit, on load):
+     lead       flyer        0ms   600ms  drops 18px and settles (one gesture with its tabs: they ride along)
+     accent     its pin    380ms   260ms  presses in as the flyer lands, so both settle together
+     support    open note  300ms   480ms  12px, the live fact, first
+     support    map note   400ms   420ms   8px
+     support    ask note   460ms   380ms   6px  (gaps shrink 100 → 60ms: a wave, not a queue)
+   Nothing inside the flyer animates on its own. Search is usable from the first frame. */
 @media (prefers-reduced-motion: no-preference) {
   .hero .flyer--main { animation: flyer-drop var(--dur-4) var(--ease-settle) both; }
-  .hero .flyer--main > .pin { animation: pin-in 360ms var(--ease-settle) 420ms both; }
-  .hero .notes > * { animation: note-in 520ms var(--ease-out) both; }
-  .hero .notes > :nth-child(1) { animation-delay: 380ms; }
-  .hero .notes > :nth-child(2) { animation-delay: 480ms; }
-  .hero .notes > :nth-child(3) { animation-delay: 580ms; }
-  [data-route].is-animating .pull-tab { animation: tab-hang 520ms var(--ease-settle) both; animation-delay: calc(560ms + var(--i, 0) * 45ms); }
-  .site-header .brand__mark path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: mark-draw 800ms var(--ease-out) 120ms forwards; }
-  .site-header .brand__mark path + path { animation-delay: 320ms; }
+  .hero .flyer--main > .pin { animation: pin-in 260ms var(--ease-settle) 380ms both; }
+  .hero .notes > * { animation: note-in 480ms var(--ease-out) 300ms both; --rise: -12px; }
+  .hero .notes > :nth-child(2) { animation-duration: 420ms; animation-delay: 400ms; --rise: -8px; }
+  .hero .notes > :nth-child(3) { animation-duration: 380ms; animation-delay: 460ms; --rise: -6px; }
 }
 @keyframes flyer-drop { from { transform: translateY(-18px) rotate(-2.2deg); } }
 @media (min-width: 1000px) { @keyframes flyer-drop { from { transform: translateY(-18px) rotate(-2.2deg); } to { transform: rotate(-0.6deg); } } }
 @keyframes pin-in { from { transform: translateY(-14px) scale(1.5); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes note-in { from { opacity: 0; translate: 0 -12px; } to { opacity: 1; translate: 0 0; } }
-@keyframes tab-hang { from { transform: rotate(-5deg) translateY(-4px); } to { transform: none; } }
-@keyframes mark-draw { to { stroke-dashoffset: 0; } }
+@keyframes note-in { from { opacity: 0; translate: 0 var(--rise, -10px); } to { opacity: 1; translate: 0 0; } }
 
 /* ---------- Offline banner and note ---------- */
 .offline-banner { background: var(--warn-bg); color: var(--warn-ink); border-bottom: 1px solid var(--warn-line); }
