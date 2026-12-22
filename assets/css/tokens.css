@@ -127,7 +127,7 @@
   --note-mint: #c6eedf;      /* mint note */
   --note-teal: #acdcd5;      /* pale teal note */
   --note-ink: #13261e;       /* text on every note paper — 11:1 or better */
-  --perf: #8f9c95;           /* perforation dashes */
+  --perf: #7a8880;           /* perforation dashes — 3.6:1 on flyer paper */
   --pin-teal: #0f6f66;
   --pin-gold: #d9a400;
   --tape: rgb(255 255 255 / 0.58);

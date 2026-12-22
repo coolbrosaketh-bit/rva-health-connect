@@ -8,9 +8,9 @@ import {
   categoryTags, costText, takesText, whereParts, distanceLine, hoursText, verifiedLine, primaryLocation, statusBadge, featureLine, catLabel,
 } from './render.js';
 
-function field(label, valueHtml, wide = false) {
+function field(label, valueHtml) {
   if (!valueHtml) return '';
-  return `<div class="field${wide ? ' field--wide' : ''}"><dt>${esc(label)}</dt><dd>${valueHtml}</dd></div>`;
+  return `<div class="field"><dt>${esc(label)}</dt><dd>${valueHtml}</dd></div>`;
 }
 
 function tabsHTML(r, loc, mappable) {
@@ -62,11 +62,9 @@ function cardHTML(item, state, index) {
     ${statusBadge(r) ? `<p class="card__stickers">${statusBadge(r)}</p>` : ''}
     ${r.alert ? `<p class="card__alert">${icon('triangle-alert', { size: 18 })}<span>${esc(r.alert)}</span></p>` : ''}
     <dl class="card__fields">
-      ${field(t('card.cost', 'Cost'), `<strong>${esc(costText(r))}</strong>`)}
-      ${field(t('card.takes', 'Takes'), takes.length ? esc(takes.join(' · ')) : `<span class="muted">${esc(t('card.takesUnknown', 'Ask when you call'))}</span>`)}
-      ${field(t('card.who', 'Who can go'), who ? esc(who) : '', true)}
-      ${field(t('card.where', 'Where'), `${where.html}${dist ? `<span class="card__dist">${dist}</span>` : ''}`, true)}
-      ${field(t('card.hours', 'Hours'), hours ? esc(hours) : '', true)}
+      ${field(t('card.who', 'Who can go'), who ? esc(who) : '')}
+      ${field(t('card.cost', 'Cost'), `<strong>${esc(costText(r))}</strong>${takes.length ? ` · ${esc(t('card.takesPrefix', 'takes'))} ${esc(takes.map((x) => x.replace(/^(No|Private|Sin|Seguro)\b/, (m) => m.toLowerCase())).join(', '))}` : ` · <span class="muted">${esc(t('card.takesUnknown', 'ask about insurance when you call'))}</span>`}`)}
+      ${field(t('card.where', 'Where'), `${where.html}${hours ? `<span class="card__hours">${esc(hours)}</span>` : ''}${dist ? `<span class="card__dist">${dist}</span>` : ''}`)}
     </dl>
     ${featureLine(r)}
     ${tabsHTML(r, loc, mappable)}
@@ -100,6 +98,7 @@ function emptyHTML(state) {
 }
 
 let lastKey = '';
+let rendered = false; // the first render shows cards at once; later changes get the short entrance
 
 /** Render cards only when the visible set or its order/state actually changed. */
 export function renderResults({ list, empty, count }, items, state, total) {
@@ -113,8 +112,11 @@ export function renderResults({ list, empty, count }, items, state, total) {
     lastKey = key;
     list.innerHTML = items.map((i, n) => cardHTML(i, state, n)).join('');
     list.classList.remove('is-entering');
-    void list.offsetWidth; // restart the entrance
-    list.classList.add('is-entering');
+    if (rendered) {
+      void list.offsetWidth; // restart the entrance
+      list.classList.add('is-entering');
+    }
+    rendered = true;
     if (items.length) {
       empty.hidden = true;
       empty.innerHTML = '';

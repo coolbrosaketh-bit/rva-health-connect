@@ -137,7 +137,7 @@ export async function shareResource(r, toast) {
     if (err?.name === 'AbortError') return;
   }
   const ok = await copyText(url);
-  toast(ok ? 'Link copied' : 'Couldn’t copy. Long-press the address bar to share.');
+  toast(ok ? t('toast.link', 'Link copied') : t('toast.linkFail', 'Couldn’t copy. Long-press the address bar to share.'));
 }
 
 export async function copyText(text) {

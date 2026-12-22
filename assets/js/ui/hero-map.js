@@ -5,6 +5,7 @@
  * from the locations' `area` field. Pins are real buttons that open the listing.
  */
 import { CATEGORY_BY_ID, CATEGORIES } from '../data/taxonomy.js';
+import { t } from '../lib/i18n.js';
 import { esc, formatDate, pluralize } from '../lib/format.js';
 import { mappableLocations } from '../lib/geo.js';
 import { formatClock } from '../lib/navigator/explain.js';
@@ -134,8 +135,8 @@ export function renderHeroMap(plot, legend, caption, resources, { reducedMotion 
 
   const first = layout(true);
   setInterval(() => updateLiveStatus(plot, resources), 60000);
-  let t;
-  new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => layout(false), 120); }).observe(plot);
+  let resizeTimer;
+  new ResizeObserver(() => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => layout(false), 120); }).observe(plot);
 
   // A soft light that follows the pointer across the plate (desktop only).
   if (window.matchMedia?.('(hover: hover) and (pointer: fine)').matches) {
@@ -149,7 +150,7 @@ export function renderHeroMap(plot, legend, caption, resources, { reducedMotion 
   const used = new Set(first.points.map((p) => p.cat));
   if (legend) {
     legend.innerHTML = CATEGORIES.filter((c) => used.has(c.id))
-      .map((c) => `<li style="--c:${c.color}"><span class="hero-map__key" aria-hidden="true"></span>${esc(c.label)}</li>`).join('')
+      .map((c) => `<li style="--c:${c.color}"><span class="hero-map__key" aria-hidden="true"></span>${esc(t(`cat.${c.id}`, c.label))}</li>`).join('')
       + (first.links.length ? '<li class="hero-map__key-line"><span aria-hidden="true"></span>Same organization</li>' : '');
   }
   const places = new Set(first.points.map((p) => p.id)).size;
@@ -207,7 +208,8 @@ export function updateLiveStatus(plot, resources, date = new Date()) {
     const st = walkInStatus(p.openHours, now);
     if (st.status === 'open') openCount += 1;
     pin.dataset.status = st.status;
-    const line = st.status === 'open' ? `Open now, until ${formatClock(st.until)}` : st.status === 'closed' ? 'Closed right now' : 'Hours not listed';
+    const until = st.status === 'open' ? formatClock(st.until) : '';
+    const line = st.status === 'open' ? t('pin.open', `Open now, until ${until}`, { time: until }) : st.status === 'closed' ? t('pin.closed', 'Closed right now') : t('pin.unknown', 'Hours not listed');
     const tipStatus = pin.querySelector('.hero-pin__status');
     if (tipStatus) tipStatus.textContent = line;
     const base = pin.getAttribute('data-label') || '';

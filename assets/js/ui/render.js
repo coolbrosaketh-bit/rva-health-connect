@@ -133,6 +133,11 @@ export function statusBadge(resource, now = richmondNow()) {
   const open = statuses.filter((s) => s.status === 'open');
   if (open.length) {
     const time = formatClock(open.map((s) => s.until).sort().at(-1));
+    // An office that needs an appointment is open for calls, not for walking in.
+    const walkIn = resource.walkIn && typeof resource.walkIn === 'object' && Object.values(resource.walkIn).some((v) => v === true);
+    if (resource.appointmentRequired === true && !walkIn) {
+      return `<span class="card__status card__status--office">${esc(t('status.office', `Office open · until ${time} · call first`, { time }))}</span>`;
+    }
     return `<span class="card__status card__status--open">${esc(t('status.open', `Open now · until ${time}`, { time }))}</span>`;
   }
   if (statuses.some((s) => s.status === 'closed')) return `<span class="card__status card__status--closed">${esc(t('status.closed', 'Closed now'))}</span>`;
@@ -167,5 +172,5 @@ export function eligibilityLine(resource) {
 }
 export function firstStepLine(resource) {
   const step = (resource.howToStart || [])[0];
-  return step ? `<p class="card__line"><span class="card__line-label">First step</span><span class="card__line-text">${esc(step)}</span></p>` : '';
+  return step ? `<p class="card__line"><span class="card__line-label">${esc(t('card.firstStep', 'First step'))}</span><span class="card__line-text">${esc(step)}</span></p>` : '';
 }

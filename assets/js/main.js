@@ -9,7 +9,7 @@ import { prepareResources, filterResources, categoryCounts } from './lib/search.
 import { createStore } from './lib/store.js';
 import { loadSaved, persistSaved } from './lib/storage.js';
 import { readUrlState, writeUrlState } from './lib/url.js';
-import { inRichmondArea, isMappable } from './lib/geo.js';
+import { inRichmondArea, isMappable, mappableLocations } from './lib/geo.js';
 import { esc, formatDate, formatMoney, pluralize } from './lib/format.js';
 import { icon } from './ui/icons.js';
 import { renderResults, markSelected } from './ui/results.js';
@@ -23,12 +23,13 @@ import { renderWeekChart } from './ui/week-chart.js';
 import { createSpeaker } from './ui/speak.js';
 import { listingScript } from './lib/speech.js';
 import { createMap } from './map/map.js';
-import { t, getLang, setLang, initialLang, applyStatic } from './lib/i18n.js';
+import { t, t as tr, getLang, setLang, initialLang, applyStatic } from './lib/i18n.js';
 import { walkInStatus } from './ui/hero-map.js';
 import { formatClock } from './lib/navigator/explain.js';
 import { catLabel } from './ui/render.js';
 import { forceRerender } from './ui/results.js';
 import { screenEmergency } from './lib/navigator/emergency.js';
+import { detectLanguage } from './lib/navigator/text.js';
 
 prepareResources(RESOURCES);
 const byId = new Map(RESOURCES.map((r) => [r.id, r]));
@@ -86,6 +87,7 @@ const fromUrl = readUrlState();
 setLang(fromUrl.lang || initialLang(window.location.search, storage), { storage: null, doc: document });
 const store = createStore({
   lang: getLang(),
+  openNow: fromUrl.openNow,
   query: fromUrl.query,
   categories: fromUrl.categories,
   cost: fromUrl.cost,
@@ -169,6 +171,7 @@ function renderActiveFilters(state) {
   if (state.cost !== 'any') pills.push(pill(t(`costFilter.${state.cost}`, COST_FILTERS.find((o) => o.value === state.cost).label), 'cost'));
   if (state.insurance !== 'any') pills.push(pill(t(`insFilter.${state.insurance}`, INSURANCE_FILTERS.find((o) => o.value === state.insurance).label), 'insurance'));
   if (state.savedOnly) pills.push(pill(t('filters.saved', 'Saved places'), 'saved'));
+  if (state.openNow) pills.push(pill(t('filters.openNow', 'Open right now'), 'open'));
   if (state.sort === 'distance') pills.push(pill(t('filters.nearest', 'Nearest to me'), 'sort'));
   dom.active.innerHTML = pills.length
     ? `<span class="active-filters__label">${esc(t('filters.showing', 'Showing:'))}</span>${pills.join('')}${pills.length > 1 ? `<button class="link-btn" type="button" data-action="reset-filters">${esc(t('filters.clearAll', 'Clear all'))}</button>` : ''}`
@@ -187,6 +190,7 @@ function syncControls(state) {
   dom.filtersDot.hidden = state.cost === 'any' && state.insurance === 'any' && state.sort === 'recommended';
   $$('[data-route-cat]').forEach((b) => b.setAttribute('aria-pressed', String(state.categories.size === 1 && state.categories.has(b.dataset.routeCat))));
   dom.savedBtn.setAttribute('aria-pressed', String(state.savedOnly));
+  dom.openNote?.setAttribute('aria-pressed', String(Boolean(state.openNow)));
 }
 
 /** A search that reads like an emergency gets the 911 / 988 line above the results. */
@@ -296,10 +300,19 @@ let navigatorPanel = null;
 if (askRoot) navigatorPanel = createNavigator(askRoot, { resources: RESOURCES, onOpen: (id, trigger) => openDetail(id, trigger), speaker });
 
 /** Hand words the directory can't use to the navigator, which reads sentences, Spanish and emergencies. */
-function describeInNavigator(text) {
+function describeInNavigator(text, { fromSearch = false } = {}) {
   const box = $('#ask-text');
   if (!askRoot || !box || !navigatorPanel || !text.trim()) return false;
   box.value = text;
+  const note = $('[data-handoff]');
+  if (note) {
+    const spanish = detectLanguage(text) === 'es' && getLang() !== 'es';
+    note.innerHTML = fromSearch
+      ? `${esc(t('handoff.read', 'That reads like a sentence, so here are matches for your situation.'))} <a href="#find">${esc(t('handoff.list', 'Show the list instead'))}</a>`
+        + (spanish ? ` <button class="link-btn" type="button" data-action="toggle-lang" lang="es">Ver la página en español</button>` : '')
+      : (spanish ? `<button class="link-btn" type="button" data-action="toggle-lang" lang="es">Ver la página en español</button>` : '');
+    note.hidden = !note.innerHTML;
+  }
   askRoot.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
   navigatorPanel.run(text, { focus: true });
   return true;
@@ -334,7 +347,7 @@ function toggleSaved(id) {
 /* ---------- Location ---------- */
 function locate(trigger) {
   if (!('geolocation' in navigator)) {
-    toast('This browser can’t share your location. Try searching by ZIP code.');
+    toast(t('toast.noGeo', 'This browser can’t share your location. Try searching by ZIP code.'));
     if (store.get().sort === 'distance') store.set({ sort: 'recommended' });
     return;
   }
@@ -347,16 +360,16 @@ function locate(trigger) {
       const nearest = items.filter((i) => i.nearest).slice(0, 3).map((i) => i.nearest);
       map.setUserLocation(point, nearest);
       toast(inRichmondArea(point)
-        ? 'Sorted by distance. Your location stays in this browser.'
-        : 'You seem to be outside Richmond, so distances may be long.');
+        ? t('toast.sorted', 'Sorted by distance. Your location stays in this browser.')
+        : t('toast.far', 'You seem to be outside Richmond, so distances may be long.'));
     },
     (err) => {
       trigger?.removeAttribute('aria-busy');
       if (store.get().sort === 'distance' && !store.get().userLocation) store.set({ sort: 'recommended' });
       const messages = {
-        1: 'Location is off for this site. You can search by ZIP code instead.',
-        2: 'Your location isn’t available right now. Try searching by ZIP code.',
-        3: 'Finding your location took too long. Try again or search by ZIP code.',
+        1: t('toast.geoOff', 'Location is off for this site. You can search by ZIP code instead.'),
+        2: t('toast.geoNone', 'Your location isn’t available right now. Try searching by ZIP code.'),
+        3: t('toast.geoSlow', 'Finding your location took too long. Try again or search by ZIP code.'),
       };
       toast(messages[err.code] || messages[2]);
     },
@@ -365,7 +378,7 @@ function locate(trigger) {
 }
 
 /* ---------- Render loop ---------- */
-const FILTER_KEYS = ['query', 'categories', 'cost', 'insurance', 'savedOnly', 'sort', 'userLocation', 'lang'];
+const FILTER_KEYS = ['query', 'categories', 'cost', 'insurance', 'savedOnly', 'sort', 'userLocation', 'lang', 'openNow'];
 
 function render(state, prev, changed) {
   const all = !changed;
@@ -373,6 +386,10 @@ function render(state, prev, changed) {
 
   if (filtersChanged) {
     items = filterResources(RESOURCES, state);
+    if (state.openNow) {
+      const now = richmondNow();
+      items = items.filter(({ resource }) => mappableLocations(resource).some((l) => walkInStatus(l.openHours, now).status === 'open'));
+    }
     renderResults({ list: dom.list, empty: dom.empty, count: dom.count }, items, state, RESOURCES.length);
     renderChips(state);
     renderActiveFilters(state);
@@ -411,12 +428,18 @@ dom.heroForm.addEventListener('submit', (e) => {
   e.preventDefault();
   clearTimeout(queryTimer);
   const text = $('#hero-q').value;
-  store.set({ query: text, savedOnly: false });
-  // Sentences ("my son has a fever") and words the list can't match ("chest pain",
-  // "fiebre niño") go to the navigator, which screens for emergencies first.
+  // Sentences ("my son has a fever"), emergencies ("chest pain") and words the list
+  // can't match go to the navigator, which screens for emergencies first. Emergency
+  // words still filter the list, so the 911 line shows above it too.
   const words = text.trim().split(/\s+/).filter(Boolean).length;
   const urgent = screenEmergency(text).emergency;
-  if (text.trim() && (urgent || words >= 5 || items.length === 0) && describeInNavigator(text)) return;
+  const matches = filterResources(RESOURCES, { ...store.get(), query: text, savedOnly: false, openNow: false }).length;
+  if (text.trim() && (urgent || words >= 5 || matches === 0)) {
+    store.set({ query: urgent ? text : '', savedOnly: false });
+    for (const input of dom.queryInputs) if (input.id !== 'hero-q') input.value = urgent ? text : '';
+    if (describeInNavigator(text, { fromSearch: true })) return;
+  }
+  store.set({ query: text, savedOnly: false });
   goToResults();
 });
 
@@ -496,7 +519,7 @@ document.addEventListener('click', (e) => {
   } else if (t.dataset.share) {
     shareResource(byId.get(t.dataset.share), toast);
   } else if (t.dataset.copy) {
-    copyText(t.dataset.copy).then((ok) => toast(ok ? 'Address copied' : 'Couldn’t copy the address'));
+    copyText(t.dataset.copy).then((ok) => toast(ok ? tr('toast.copied', 'Address copied') : tr('toast.copyFail', 'Couldn’t copy the address')));
   } else if (t.dataset.locate) {
     const id = t.dataset.locate;
     const locIndex = t.dataset.locIndex != null ? Number(t.dataset.locIndex) : undefined;
@@ -512,14 +535,18 @@ document.addEventListener('click', (e) => {
       if (next.has(c)) next.delete(c); else next.add(c);
       store.set({ categories: next });
     }
+    requestAnimationFrame(() => dom.chips.querySelector('[aria-pressed="true"]')?.scrollIntoView({ inline: 'nearest', block: 'nearest' }));
   } else if (t.dataset.routeCat) {
     store.set({ categories: new Set([t.dataset.routeCat]), query: '', savedOnly: false });
-    goToResults();
+    requestAnimationFrame(() => dom.chips.querySelector('[aria-pressed="true"]')?.scrollIntoView({ inline: 'nearest', block: 'nearest' }));
+    // The list is already filtered; the scroll waits a beat so the tab is seen tearing away.
+    setTimeout(goToResults, reducedMotion.matches ? 0 : 220);
   } else if (t.dataset.remove) {
     const r = t.dataset.remove;
     if (r === 'query') store.set({ query: '' });
     else if (r.startsWith('cat:')) { const next = new Set(state.categories); next.delete(r.slice(4)); store.set({ categories: next }); }
     else if (r === 'saved') store.set({ savedOnly: false });
+    else if (r === 'open') store.set({ openNow: false });
     else if (r === 'sort') store.set({ sort: 'recommended' });
     else store.set({ [r]: 'any' });
     dom.findTitle.focus({ preventScroll: true });
@@ -529,11 +556,14 @@ document.addEventListener('click', (e) => {
     else if (a === 'open-palette') palette?.open();
     else if (a === 'clear-query') { store.set({ query: '' }); $('#q').focus(); }
     else if (a === 'reset-filters' || a === 'show-all') {
-      store.set({ query: '', categories: new Set(), cost: 'any', insurance: 'any', savedOnly: false, sort: state.userLocation ? state.sort : 'recommended' });
+      store.set({ query: '', categories: new Set(), cost: 'any', insurance: 'any', savedOnly: false, openNow: false, sort: state.userLocation ? state.sort : 'recommended' });
       dom.findTitle.focus({ preventScroll: true });
     } else if (a === 'show-saved') {
       store.set({ savedOnly: !state.savedOnly });
       goToResults();
+    } else if (a === 'open-now') {
+      store.set({ openNow: !state.openNow, savedOnly: false });
+      if (!state.openNow) goToResults();
     } else if (a === 'describe-query') {
       describeInNavigator(state.query);
     } else if (a === 'toggle-lang') {
@@ -580,7 +610,10 @@ function initNavFit() {
     header.classList.remove('is-compact');
     if (getComputedStyle(dom.nav).position === 'absolute') return; // already a menu at this width
     const n = dom.nav.getBoundingClientRect();
-    const crowded = brand.getBoundingClientRect().right > n.left - 8 || n.right > actions.getBoundingClientRect().left - 8;
+    const b = brand.getBoundingClientRect();
+    const inner = header.querySelector('.site-header__inner');
+    const crowded = brand.scrollWidth > brand.clientWidth + 1 || b.right > n.left - 8 || n.right > actions.getBoundingClientRect().left - 8
+      || (inner && inner.scrollWidth > inner.clientWidth + 1);
     header.classList.toggle('is-compact', crowded);
   };
   new ResizeObserver(fit).observe(header);
@@ -617,8 +650,8 @@ function renderOpenNote() {
   const small = dom.openNote.querySelector('[data-open-when]');
   const time = formatClock(now.time);
   const day = getLang() === 'es' ? ({ Mon: 'lun', Tue: 'mar', Wed: 'mié', Thu: 'jue', Fri: 'vie', Sat: 'sáb', Sun: 'dom' })[now.weekday] : now.weekday;
-  if (big) big.textContent = open ? t('open.count', `${open} open right now`, { n: open }) : t('open.none', 'None open right now');
-  if (small) small.textContent = t('open.when', `Locations with a door you can walk up to, Richmond time (${day} ${time}), from each place’s listed hours`, { day, time, total: pts.length });
+  if (big) big.textContent = open ? t('open.count', `${open} locations open now`, { n: open }) : t('open.none', 'None open right now');
+  if (small) small.textContent = t('open.when', `Open by their listed hours, Richmond time (${day} ${time}). Call first.`, { day, time, total: pts.length });
   dom.openNote.dataset.anyOpen = open ? 'true' : 'false';
 }
 
@@ -651,6 +684,10 @@ function syncLangChrome() {
 }
 
 function switchLang(lang) {
+  // Apply any query still waiting on the typing debounce, so it isn't overwritten.
+  clearTimeout(queryTimer);
+  const q = $('#q');
+  if (q && q.value !== store.get().query) store.set({ query: q.value });
   setLang(lang, { storage, doc: document });
   syncLangChrome();
   initSelects();
@@ -660,7 +697,7 @@ function switchLang(lang) {
   forceRerender();
   lastAlertQuery = null;
   store.set({ lang });
-  fitNav?.();
+  requestAnimationFrame(() => fitNav?.());
   toast(lang === 'es' ? t('toast.lang', 'Interfaz en español') : 'Showing the site in English');
 }
 
@@ -669,6 +706,15 @@ function initHelpSheet() {
   if (!dom.helpFab || !dom.helpSheet || !dom.urgentBar) return;
   dom.helpFab.hidden = false;
   new IntersectionObserver(([e]) => dom.helpFab.classList.toggle('is-shown', !e.isIntersecting)).observe(dom.urgentBar);
+  // While an emergency message with its own 911 / 988 button is on screen, step aside.
+  const seen = new Set();
+  const watch = new IntersectionObserver((entries) => {
+    for (const e of entries) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); }
+    for (const el of seen) if (!el.isConnected || el.hidden) seen.delete(el);
+    dom.helpFab.classList.toggle('is-stepped-aside', seen.size > 0);
+  }, { threshold: 0.4 });
+  const observeAlerts = () => document.querySelectorAll('.ask-alert, [data-query-alert]:not([hidden])').forEach((el) => watch.observe(el));
+  new MutationObserver(observeAlerts).observe(document.querySelector('main') || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
   dom.helpSheet.addEventListener('click', (e) => {
     if (e.target === dom.helpSheet || e.target.closest('[data-close-help]')) dom.helpSheet.close();
   });

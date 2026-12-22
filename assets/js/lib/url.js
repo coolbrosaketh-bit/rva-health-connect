@@ -23,6 +23,7 @@ export function readUrlState(search = window.location.search) {
     savedOnly: p.get('saved') === '1',
     openId: p.get('r') || null,
     lang: p.get('lang') === 'es' ? 'es' : null,
+    openNow: p.get('open') === '1',
   };
 }
 
@@ -36,6 +37,7 @@ export function writeUrlState(state) {
   if (state.view === 'map') p.set('view', 'map');
   if (state.savedOnly) p.set('saved', '1');
   if (state.openId) p.set('r', state.openId);
+  if (state.openNow) p.set('open', '1');
   if (state.lang === 'es') p.set('lang', 'es');
   const qs = p.toString();
   const next = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;

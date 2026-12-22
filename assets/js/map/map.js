@@ -10,6 +10,7 @@ import { CATEGORY_BY_ID, CATEGORIES } from '../data/taxonomy.js';
 import { esc, fullAddress } from '../lib/format.js';
 import { mappableLocations } from '../lib/geo.js';
 import { icon } from '../ui/icons.js';
+import { t } from '../lib/i18n.js';
 import { categoryTags, costBadge, callButton, directionsButton, statusBadge, eligibilityLine } from '../ui/render.js';
 
 const RICHMOND = [37.5407, -77.436];
@@ -82,6 +83,8 @@ export function createMap({ el, statusEl, legendEl, noteEl, onSelect, onOpen, on
 
   /* Status overlay */
   function showStatus(kind) {
+    // When the map can't load, the list takes the whole width (see identity.css).
+    el.closest('[data-finder-body]')?.toggleAttribute('data-map-failed', kind === 'tiles' || kind === 'script');
     if (kind === 'ready') {
       statusEl.hidden = true;
       statusEl.innerHTML = '';
@@ -89,18 +92,18 @@ export function createMap({ el, statusEl, legendEl, noteEl, onSelect, onOpen, on
     }
     statusEl.hidden = false;
     if (kind === 'loading') {
-      statusEl.innerHTML = `<div class="map-status__box"><span class="spinner" aria-hidden="true"></span><p>Loading map…</p></div>`;
+      statusEl.innerHTML = `<div class="map-status__box"><span class="spinner" aria-hidden="true"></span><p>${esc(t('map.loading', 'Loading map…'))}</p></div>`;
       return;
     }
     const msg = kind === 'script'
-      ? 'The map couldn’t start. Your connection may be blocking it.'
-      : 'Map images couldn’t load. You may be offline or on a network that blocks map services.';
+      ? t('map.noScript', 'The map couldn’t start. Your connection may be blocking it.')
+      : t('map.noTiles', 'Map images couldn’t load. You may be offline or on a network that blocks map services.');
     statusEl.innerHTML = `<div class="map-status__box" role="alert">
-        <h3>The map isn’t available right now</h3>
-        <p>${msg} Every place is still in the list, with phone numbers and directions.</p>
+        <h3>${esc(t('map.unavailable', 'The map isn’t available right now'))}</h3>
+        <p>${esc(msg)} ${esc(t('map.stillList', 'Every place is still in the list, with phone numbers and directions.'))}</p>
         <div class="map-status__actions">
-          <button class="btn btn--primary" type="button" data-map-retry>${icon('refresh-cw', { size: 18 })}Try again</button>
-          <button class="btn" type="button" data-map-list>${icon('list', { size: 18 })}Use the list</button>
+          <button class="btn btn--primary" type="button" data-map-retry>${icon('refresh-cw', { size: 18 })}${esc(t('map.retry', 'Try again'))}</button>
+          <button class="btn" type="button" data-map-list>${icon('list', { size: 18 })}${esc(t('map.useList', 'Use the list'))}</button>
         </div>
       </div>`;
   }
@@ -231,7 +234,7 @@ export function createMap({ el, statusEl, legendEl, noteEl, onSelect, onOpen, on
   function renderLegend(resources) {
     const present = new Set(resources.filter((r) => mappableLocations(r).length).map((r) => r.categories[0]));
     legendEl.innerHTML = CATEGORIES.filter((c) => present.has(c.id))
-      .map((c) => `<li><span class="swatch" style="--c:${c.color}">${icon(c.icon, { size: 13 })}</span>${esc(c.label)}</li>`)
+      .map((c) => `<li><span class="swatch" style="--c:${c.color}">${icon(c.icon, { size: 13 })}</span>${esc(t(`cat.${c.id}`, c.label))}</li>`)
       .join('');
   }
 
@@ -244,7 +247,7 @@ export function createMap({ el, statusEl, legendEl, noteEl, onSelect, onOpen, on
     const names = off
       .map(({ resource }) => `<button class="link-btn" type="button" data-open="${esc(resource.id)}">${esc(resource.name)}</button>`)
       .join(', ');
-    noteEl.innerHTML = `Not on the map because they’re online, by phone, by referral or unconfirmed: ${names}.`;
+    noteEl.innerHTML = `${esc(t('map.offNote', 'Not on the map because they’re online, by phone, by referral or unconfirmed:'))} ${names}.`;
   }
 
   async function ensure() {
@@ -279,7 +282,7 @@ export function createMap({ el, statusEl, legendEl, noteEl, onSelect, onOpen, on
         onAdd() {
           const btn = L.DomUtil.create('button', 'map-control');
           btn.type = 'button';
-          btn.innerHTML = `${icon('locate-fixed', { size: 18 })}<span>Show places near me</span>`;
+          btn.innerHTML = `${icon('locate-fixed', { size: 18 })}<span>${esc(t('map.near', 'Show places near me'))}</span>`;
           L.DomEvent.disableClickPropagation(btn);
           btn.addEventListener('click', () => onLocate?.(btn));
           return btn;

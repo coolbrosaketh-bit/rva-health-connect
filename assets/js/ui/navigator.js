@@ -42,10 +42,12 @@ function emergencyHtml(result, lang) {
   return `
     <div class="ask-alert" role="alert" lang="${lang}">
       <h3 class="ask-alert__title" tabindex="-1" data-ask-focus>${esc(title)}</h3>
+      <div class="ask-alert__actions">${actions}</div>
       <p>${esc(body)}</p>
       ${poison && !selfHarmOnly ? `<p>${esc(m.poisonLine)}</p>` : ''}
-      <div class="ask-alert__actions">${actions}</div>
-      <p class="ask-alert__note">${esc(m.emergencyBrowse)}</p>
+      <p class="ask-alert__note">${lang === 'es'
+        ? 'Pausamos las sugerencias de clínicas para este mensaje. Si no está en peligro, puede <a href="#find">volver a la lista de lugares</a>.'
+        : 'We’ve paused clinic suggestions for this message. If you’re not in danger, you can <a href="#find">go back to the list of places</a>.'}</p>
     </div>`;
 }
 
@@ -157,7 +159,13 @@ export function createNavigator(root, { resources, onOpen, speaker = null }) {
     output.hidden = false;
     lastResult = result;
     try { speaker?.stop(); speaker?.sync(output); } catch (err) { console.error(err); }
-    if (focus) output.querySelector('[data-ask-focus]')?.focus({ preventScroll: false });
+    if (focus) {
+      const target = output.querySelector('[data-ask-focus]');
+      target?.focus({ preventScroll: true });
+      // An emergency message goes to the top of the screen, so its call button is in view.
+      const alertBox = output.querySelector('.ask-alert');
+      (alertBox || target)?.scrollIntoView({ block: alertBox ? 'start' : 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
   }
 
   function run(text, { focus = true } = {}) {
