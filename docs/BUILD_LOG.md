@@ -2,6 +2,32 @@
 
 What shipped, newest first, with a plain-language explanation of how each piece works.
 
+## 2026-12-22 (branch `redesign`, waiting for Saketh's approval): The community board redesign
+
+**Not live.** Everything below is on the `redesign` branch. `main` and the live site are unchanged until Saketh approves. The nightly builder is paused until then, so it can't edit `main` underneath the branch.
+
+**What changed:** the whole look and the homepage order, built for the person looking for care.
+1. **A community board.** The page looks like the corkboard in a clinic or laundromat: dark green felt, a paper flyer with tear-off tabs for each kind of help, sticky notes, push-pins and tape. Familjen Grotesk (free, self-hosted) for headlines, Atkinson Hyperlegible Next stays for reading. Red is kept for 911 and 988.
+2. **Finding care comes first.** The first screen is the headline, one search box and the six kinds of help, with "open right now" and "describe your situation" notes beside them. The story sections moved to a new [About page](../about/), with the week-by-hour chart.
+3. **Spanish interface.** An Español button (or `?lang=es`) switches about 270 interface strings: labels, filters, cards, statuses, the map, toasts and messages. Listing text stays in English, and the page says so. A native speaker still needs to review it.
+4. **Safer search box.** The hero search sends sentences and anything that reads like an emergency to the navigator. Before, "chest pain" matched clinics (the word "chest" matched "Chesterfield"); now it shows the 911 screen, and the directory shows a red 911/988 note above any results.
+5. **Cards that scan.** Each listing card has three labelled lines (who can go, cost and insurance, where and when), a status sticker, and a Call / Directions / Details tab row with the phone number on the Call tab. Places that only keep office hours say "Office open · call first" instead of "Open now".
+6. **Open now.** The gold note counts locations open at this moment by their listed hours, Richmond time; one tap filters the list.
+7. **Phones.** The search box sits right under the headline. A round red help button appears once the urgent strip scrolls away and opens 911, 988, RBHA, Poison Help and 211; it steps aside when a 911 message is already on screen.
+
+**How it works (interview version):**
+- Still no framework and no build step. The board is one extra stylesheet (`identity.css`) over the old base. Tilted paper is a pseudo-element behind each sheet, so text and inputs never rotate and stay sharp on cheap screens.
+- Spanish is a string table (`assets/js/lib/i18n.js`): static HTML carries `data-i18n` keys, JavaScript calls `t(key, englishFallback)`, and switching languages re-renders in place without reloading.
+- The header measures itself: if the section links would collide with the logo or overflow (long Spanish labels, zoomed text), it folds them into Menu at any width.
+- Motion follows one rule: one entrance per container, and nothing used many times a day staggers. The flyer settles once on load; the results list arrives in one 200 ms beat; tabs tear off when tapped but never delay the call or link. With reduced motion on, nothing moves.
+- Before touching anything, `tests/safety-copy.test.mjs` locked the urgent strip, the red-flag box text and the 911/988/211 wording, so the redesign couldn't weaken them.
+
+**Checked:** two design reviews by fresh agents (33 findings, then 13), with every material one fixed or noted below; an independent verifier passed all 15 acceptance checks (before the last two fix rounds; everything after this was rerun on the final commit). `npm test`: 289 of 289. `npm run check:layout`: 84 of 84 (home in English and Spanish, About, benefits, flyers, lab, 14 widths each). Browser flows at 390 and 1440 px: search, filters, the deep link `?cat=rx&ins=medicaid#urgent`, the drawer, saving, the navigator (dental answer, 911 screen for "chest pain", empty submit), Spanish and back, no sideways scroll, no script errors. No listing data changed (`resources.js` untouched), and the navigator's rules (`assets/js/lib/navigator/`) are untouched, so the eval numbers stand.
+
+**Not done or known gaps:** the command palette (desktop only) and the guided "Help me choose" dialog are still English; the palette's "Help me choose" entry was removed because its button is gone (the tear-off tabs and the navigator replace it). The benefits, flyers and lab pages keep their old look and don't have the urgent strip yet. The About page isn't in the offline copy.
+
+**Files:** `index.html`, `about/` (new), `assets/css/tokens.css`, `base.css`, `identity.css` (rewritten), `assets/js/lib/i18n.js` (new), `url.js`, `format.js`, `search.js`, `assets/js/main.js`, `ui/results.js`, `ui/render.js`, `ui/detail.js`, `ui/navigator.js` (screen only), `ui/hero-map.js`, `ui/palette.js`, `map/map.js`, fonts, `scripts/check-layout.mjs`, `tests/safety-copy.test.mjs` (new), `PRODUCT.md`, `DESIGN.md` (new), `README.md`, `sw.js`.
+
 ## 2026-12-21: The site fits every phone, the map error is gone, and a layout guard
 
 **What shipped:** three things that make the site feel solid on cheap phones.

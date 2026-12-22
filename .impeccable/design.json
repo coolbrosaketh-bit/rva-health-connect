@@ -1,0 +1,805 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T20:59:05+00:00",
+  "title": "Design System: RVA Health Connect",
+  "extensions": {
+    "colorMeta": {
+      "felt": {
+        "role": "primary",
+        "displayName": "Felt",
+        "canonical": "#17513e",
+        "tonalRamp": [
+          "#1b322a",
+          "#1d674f",
+          "#2a9370",
+          "#36bf92",
+          "#60d2ad",
+          "#90dfc5",
+          "#bfedde",
+          "#eef6f4"
+        ]
+      },
+      "felt-deep": {
+        "role": "primary",
+        "displayName": "Felt Deep",
+        "canonical": "#0f3a2c",
+        "tonalRamp": [
+          "#1a332b",
+          "#1b6950",
+          "#279672",
+          "#32c294",
+          "#5dd5ae",
+          "#8ee2c6",
+          "#beeedf",
+          "#eef6f4"
+        ]
+      },
+      "felt-ink": {
+        "role": "neutral",
+        "displayName": "Felt Ink",
+        "canonical": "#f3f8f5",
+        "tonalRamp": [
+          "#212c25",
+          "#31543f",
+          "#467759",
+          "#5a9b74",
+          "#7eb494",
+          "#a5cab4",
+          "#cbe1d4",
+          "#f0f4f2"
+        ]
+      },
+      "felt-ink-2": {
+        "role": "neutral",
+        "displayName": "Felt Ink 2",
+        "canonical": "#c7ddd3",
+        "tonalRamp": [
+          "#212b27",
+          "#325344",
+          "#477560",
+          "#5c987d",
+          "#80b29b",
+          "#a6c9b9",
+          "#cce0d7",
+          "#f1f4f2"
+        ]
+      },
+      "flyer": {
+        "role": "secondary",
+        "displayName": "Flyer",
+        "canonical": "#fffdf7",
+        "tonalRamp": [
+          "#3b3111",
+          "#856300",
+          "#bd8e00",
+          "#f5b800",
+          "#ffcc33",
+          "#ffdb70",
+          "#ffebad",
+          "#f9f6eb"
+        ]
+      },
+      "note-gold": {
+        "role": "secondary",
+        "displayName": "Note Gold",
+        "canonical": "#f4d35e",
+        "tonalRamp": [
+          "#393114",
+          "#7c6308",
+          "#b18c0c",
+          "#e5b610",
+          "#f2cb40",
+          "#f6da79",
+          "#faeab3",
+          "#f8f6ec"
+        ]
+      },
+      "note-mint": {
+        "role": "secondary",
+        "displayName": "Note Mint",
+        "canonical": "#c6eedf",
+        "tonalRamp": [
+          "#1b3229",
+          "#1e664b",
+          "#2b916b",
+          "#38bd8b",
+          "#62d0a7",
+          "#91dec1",
+          "#c0ecdc",
+          "#eef6f3"
+        ]
+      },
+      "note-teal": {
+        "role": "secondary",
+        "displayName": "Note Teal",
+        "canonical": "#acdcd5",
+        "tonalRamp": [
+          "#1e2f2c",
+          "#275d55",
+          "#38857a",
+          "#49ac9e",
+          "#70c2b6",
+          "#9bd5cc",
+          "#c6e7e2",
+          "#eff5f4"
+        ]
+      },
+      "note-ink": {
+        "role": "primary",
+        "displayName": "Note Ink",
+        "canonical": "#13261e",
+        "tonalRamp": [
+          "#1f2d27",
+          "#2c5846",
+          "#3f7e63",
+          "#52a381",
+          "#77bb9e",
+          "#a0cfbb",
+          "#c9e4d8",
+          "#f0f5f3"
+        ]
+      },
+      "ink-paper-2": {
+        "role": "neutral",
+        "displayName": "Ink Paper 2",
+        "canonical": "#34473e",
+        "tonalRamp": [
+          "#232926",
+          "#384d43",
+          "#506d5f",
+          "#678d7b",
+          "#89a99a",
+          "#adc3b8",
+          "#d0ddd7",
+          "#f1f3f2"
+        ]
+      },
+      "ink-paper-tag": {
+        "role": "neutral",
+        "displayName": "Ink Paper Tag",
+        "canonical": "#3b4f45",
+        "tonalRamp": [
+          "#232926",
+          "#394c42",
+          "#516c5e",
+          "#698c7a",
+          "#8aa899",
+          "#adc2b8",
+          "#d0dcd6",
+          "#f1f3f2"
+        ]
+      },
+      "ink-paper-hint": {
+        "role": "neutral",
+        "displayName": "Ink Paper Hint",
+        "canonical": "#4b5e55",
+        "tonalRamp": [
+          "#242926",
+          "#3b4a43",
+          "#54695f",
+          "#6d887b",
+          "#8ea49a",
+          "#b0c0b8",
+          "#d2dbd6",
+          "#f1f3f2"
+        ]
+      },
+      "ink-paper-label": {
+        "role": "neutral",
+        "displayName": "Ink Paper Label",
+        "canonical": "#56685f",
+        "tonalRamp": [
+          "#242826",
+          "#3c4942",
+          "#55675e",
+          "#6f867a",
+          "#8fa399",
+          "#b1beb8",
+          "#d2dad6",
+          "#f2f3f2"
+        ]
+      },
+      "ink-note-2": {
+        "role": "neutral",
+        "displayName": "Ink Note 2",
+        "canonical": "#2a3d34",
+        "tonalRamp": [
+          "#222a26",
+          "#364f43",
+          "#4d705f",
+          "#64917c",
+          "#86ac9a",
+          "#aac5b8",
+          "#cfded7",
+          "#f1f4f2"
+        ]
+      },
+      "press-ink": {
+        "role": "neutral",
+        "displayName": "Press Ink",
+        "canonical": "#24402f",
+        "tonalRamp": [
+          "#202c25",
+          "#30553e",
+          "#447959",
+          "#589d73",
+          "#7cb693",
+          "#a4ccb3",
+          "#cbe2d4",
+          "#f0f4f2"
+        ]
+      },
+      "perf": {
+        "role": "neutral",
+        "displayName": "Perforation",
+        "canonical": "#7a8880",
+        "tonalRamp": [
+          "#252726",
+          "#3f4642",
+          "#59645e",
+          "#748179",
+          "#939f98",
+          "#b4bcb7",
+          "#d4d8d6",
+          "#f2f3f2"
+        ]
+      },
+      "field-rule": {
+        "role": "neutral",
+        "displayName": "Field Rule",
+        "canonical": "#b9c4bd",
+        "tonalRamp": [
+          "#242826",
+          "#3d4841",
+          "#56665c",
+          "#708578",
+          "#90a297",
+          "#b2beb6",
+          "#d3dad5",
+          "#f2f3f2"
+        ]
+      },
+      "pin-teal": {
+        "role": "tertiary",
+        "displayName": "Teal Pin",
+        "canonical": "#0f6f66",
+        "tonalRamp": [
+          "#163633",
+          "#10756b",
+          "#16a699",
+          "#1dd8c6",
+          "#4be7d8",
+          "#81eee4",
+          "#b7f5ef",
+          "#edf8f7"
+        ]
+      },
+      "pin-gold": {
+        "role": "tertiary",
+        "displayName": "Gold Pin",
+        "canonical": "#d9a400",
+        "tonalRamp": [
+          "#3b3111",
+          "#856400",
+          "#bd8f00",
+          "#f5b900",
+          "#ffcd33",
+          "#ffdc70",
+          "#ffebad",
+          "#f9f6eb"
+        ]
+      },
+      "tape": {
+        "role": "tertiary",
+        "displayName": "Tape",
+        "canonical": "rgb(255 255 255 / 0.58)",
+        "tonalRamp": []
+      },
+      "teal": {
+        "role": "secondary",
+        "displayName": "Teal",
+        "canonical": "#0b6b64",
+        "tonalRamp": [
+          "#153735",
+          "#0c7870",
+          "#12aba0",
+          "#17decf",
+          "#46ece0",
+          "#7ef2e9",
+          "#b5f7f3",
+          "#edf8f7"
+        ]
+      },
+      "sos": {
+        "role": "emergency",
+        "displayName": "SOS Red",
+        "canonical": "#c4122f",
+        "tonalRamp": [
+          "#38151a",
+          "#790b1d",
+          "#ad1029",
+          "#e01536",
+          "#ee4460",
+          "#f37c90",
+          "#f8b4bf",
+          "#f8ecee"
+        ]
+      },
+      "sos-deep": {
+        "role": "emergency",
+        "displayName": "SOS Red Deep",
+        "canonical": "#9d0d24",
+        "tonalRamp": [
+          "#38141a",
+          "#7a0a1c",
+          "#ae0e28",
+          "#e21334",
+          "#ef435e",
+          "#f47b8e",
+          "#f9b4bf",
+          "#f8ecee"
+        ]
+      },
+      "focus": {
+        "role": "neutral",
+        "displayName": "Focus",
+        "canonical": "#0a58ca",
+        "tonalRamp": [
+          "#132339",
+          "#06377e",
+          "#094eb4",
+          "#0c66e9",
+          "#3d88f5",
+          "#77abf8",
+          "#b1cffb",
+          "#ecf1f9"
+        ]
+      },
+      "open-green": {
+        "role": "neutral",
+        "displayName": "Open Green",
+        "canonical": "#1d7a4e",
+        "tonalRamp": [
+          "#193327",
+          "#196b44",
+          "#249861",
+          "#2fc67e",
+          "#5ad89c",
+          "#8ce4ba",
+          "#bdefd8",
+          "#eef7f2"
+        ]
+      },
+      "closed-paper": {
+        "role": "neutral",
+        "displayName": "Closed Paper",
+        "canonical": "#e6e9e5",
+        "tonalRamp": [
+          "#252824",
+          "#40483d",
+          "#5a6656",
+          "#758570",
+          "#95a191",
+          "#b5beb2",
+          "#d4dad3",
+          "#f2f3f2"
+        ]
+      },
+      "unconfirmed-paper": {
+        "role": "neutral",
+        "displayName": "Unconfirmed Paper",
+        "canonical": "#f3f4f0",
+        "tonalRamp": [
+          "#282923",
+          "#474d38",
+          "#666d50",
+          "#848d68",
+          "#a1a989",
+          "#bdc3ad",
+          "#d9dcd0",
+          "#f3f3f1"
+        ]
+      },
+      "page-paper": {
+        "role": "neutral",
+        "displayName": "Page Paper (not a sheet)",
+        "canonical": "#f4f6f1",
+        "tonalRamp": [
+          "#272b22",
+          "#455134",
+          "#62734a",
+          "#809560",
+          "#9daf83",
+          "#bbc7a8",
+          "#d8dfcd",
+          "#f3f4f1"
+        ]
+      },
+      "cat-medical": {
+        "role": "category",
+        "displayName": "Cat Medical",
+        "canonical": "#1d7a4e",
+        "tonalRamp": [
+          "#193327",
+          "#196b44",
+          "#249861",
+          "#2fc67e",
+          "#5ad89c",
+          "#8ce4ba",
+          "#bdefd8",
+          "#eef7f2"
+        ]
+      },
+      "cat-mental": {
+        "role": "category",
+        "displayName": "Cat Mental",
+        "canonical": "#6247aa",
+        "tonalRamp": [
+          "#221e2f",
+          "#36275e",
+          "#4d3885",
+          "#6448ad",
+          "#866fc3",
+          "#aa9ad5",
+          "#cfc5e7",
+          "#f1eff5"
+        ]
+      },
+      "cat-dental": {
+        "role": "category",
+        "displayName": "Cat Dental",
+        "canonical": "#a35c00",
+        "tonalRamp": [
+          "#3b2911",
+          "#854b00",
+          "#bd6b00",
+          "#f58a00",
+          "#ffa633",
+          "#ffc170",
+          "#ffdbad",
+          "#f9f3eb"
+        ]
+      },
+      "cat-rx": {
+        "role": "category",
+        "displayName": "Cat Rx",
+        "canonical": "#1f5fa8",
+        "tonalRamp": [
+          "#182535",
+          "#153f70",
+          "#1d5a9f",
+          "#2675cf",
+          "#5394df",
+          "#86b4e9",
+          "#bad4f2",
+          "#edf2f7"
+        ]
+      },
+      "cat-food": {
+        "role": "category",
+        "displayName": "Cat Food",
+        "canonical": "#a2386c",
+        "tonalRamp": [
+          "#301c26",
+          "#632242",
+          "#8c305d",
+          "#b63f79",
+          "#cb6798",
+          "#da95b7",
+          "#eac2d6",
+          "#f6eff2"
+        ]
+      },
+      "cat-coverage": {
+        "role": "category",
+        "displayName": "Cat Coverage",
+        "canonical": "#3b5670",
+        "tonalRamp": [
+          "#20262d",
+          "#2e4357",
+          "#415f7c",
+          "#547ba0",
+          "#799ab9",
+          "#a1b8ce",
+          "#cad6e3",
+          "#f0f2f4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Main flyer and About flyer headlines only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles on board and sheets."
+      },
+      "note-big": {
+        "displayName": "Note Big",
+        "purpose": "Headline fact on a note."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and drawer titles."
+      },
+      "tab-label": {
+        "displayName": "Tab Label",
+        "purpose": "Tear-off category tab labels."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default reading text."
+      },
+      "body-sm": {
+        "displayName": "Body Sm",
+        "purpose": "Card field values, card tab labels, note detail."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, counts, features, card foot."
+      },
+      "number": {
+        "displayName": "Number",
+        "purpose": "Phone numbers in the urgent strip and help sheet."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-paper",
+        "value": "0 1px 1px rgb(8 30 22 / 0.18), 0 10px 22px -12px rgb(8 30 22 / 0.55)",
+        "purpose": "Every resting sheet, flyer, note and card."
+      },
+      {
+        "name": "shadow-lift",
+        "value": "0 2px 2px rgb(8 30 22 / 0.16), 0 22px 36px -16px rgb(8 30 22 / 0.6)",
+        "purpose": "Hovered cards and interactive notes; selected card."
+      },
+      {
+        "name": "tab-tear",
+        "value": "0 10px 16px -12px rgb(8 30 22 / 0.7)",
+        "purpose": "Tear-off tab while lifted."
+      },
+      {
+        "name": "help-fab",
+        "value": "0 10px 24px -8px rgb(0 0 0 / 0.55)",
+        "purpose": "Phone help button over content."
+      }
+    ],
+    "motion": [
+      {
+        "name": "dur-1",
+        "value": "120ms",
+        "purpose": "Presses, hovers."
+      },
+      {
+        "name": "dur-2",
+        "value": "200ms",
+        "purpose": "Small state changes; results list entrance."
+      },
+      {
+        "name": "dur-3",
+        "value": "320ms",
+        "purpose": "Drawer, help sheet, help button."
+      },
+      {
+        "name": "dur-4",
+        "value": "600ms",
+        "purpose": "Reserved for the one entrance."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Default easing."
+      },
+      {
+        "name": "ease-in",
+        "value": "cubic-bezier(0.55, 0, 0.75, 0.2)",
+        "purpose": "Exits."
+      },
+      {
+        "name": "ease-settle",
+        "value": "linear(0, 0.52 14%, 0.86 28%, 1.03 44%, 1.015 58%, 1 100%)",
+        "purpose": "Pins and the flyer settling, with a whisper of overshoot."
+      },
+      {
+        "name": "tab-tear",
+        "value": "520ms ease-out",
+        "purpose": "Tear animation on .pull-tab and .tab; never delays the action."
+      },
+      {
+        "name": "card-pin",
+        "value": "200ms ease-out, no stagger",
+        "purpose": "Results list re-render."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xxs",
+        "value": "340px"
+      },
+      {
+        "name": "xs",
+        "value": "420px"
+      },
+      {
+        "name": "phone",
+        "value": "480px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "760px"
+      },
+      {
+        "name": "board",
+        "value": "1000px"
+      },
+      {
+        "name": "map",
+        "value": "1100px"
+      },
+      {
+        "name": "nav",
+        "value": "1180px"
+      },
+      {
+        "name": "xl",
+        "value": "1400px"
+      }
+    ],
+    "focus": [
+      {
+        "name": "on-felt",
+        "value": "3px solid #fff",
+        "purpose": "Board, header, footer, urgent strip (inset -4px), help button."
+      },
+      {
+        "name": "on-paper",
+        "value": "3px solid #0a58ca, offset 2px",
+        "purpose": "Sheets, flyer, notes, cards, toolbar."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Flyer Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "A listing as taped flyer paper with the tear-off tab row.",
+      "html": "<article class=\"ds-card\"><span class=\"ds-card__tape\"></span><h3 class=\"ds-card__title\">Northside Medical Center</h3><p class=\"ds-card__kind\">Community health center</p><span class=\"ds-status\">Open now · until 5 p.m.</span><dl class=\"ds-fields\"><div><dt>Who can go</dt><dd>Open to everyone</dd></div><div><dt>Cost</dt><dd><strong>Sliding scale</strong> · takes Medicaid</dd></div><div><dt>Where</dt><dd>2809 North Ave, Richmond</dd></div></dl><div class=\"ds-tabs\"><a class=\"ds-tab ds-tab--call\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z\"/></svg><span>Call</span></a><a class=\"ds-tab\" href=\"#\"><span>Directions</span></a><button class=\"ds-tab\" type=\"button\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4M12 8h.01\"/></svg><span>Details</span></button></div><p class=\"ds-card__foot\">Checked Nov. 19, 2026</p></article>",
+      "css": ":root{--felt:#17513e;--flyer:#fffdf7;--note-ink:#13261e;--note-gold:#f4d35e;--note-mint:#c6eedf;--perf:#7a8880;--teal:#0b6b64;--sos:#c4122f;--sos-deep:#9d0d24;--focus:#0a58ca;--shadow-paper:0 1px 1px rgb(8 30 22 / .18),0 10px 22px -12px rgb(8 30 22 / .55);--shadow-lift:0 2px 2px rgb(8 30 22 / .16),0 22px 36px -16px rgb(8 30 22 / .6);--ease-out:cubic-bezier(.22,1,.36,1)} .ds-card{position:relative;display:grid;gap:12px;max-width:380px;padding:24px 20px 0;background:var(--flyer);color:var(--note-ink);border-radius:4px;box-shadow:var(--shadow-paper);font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;transition:box-shadow .2s var(--ease-out),transform .2s var(--ease-out)} .ds-card:hover{box-shadow:var(--shadow-lift);transform:translateY(-2px)} .ds-card__tape{position:absolute;top:-10px;left:20px;width:76px;height:20px;background:#1d7a4e;opacity:.8;transform:rotate(-2.5deg)} .ds-card__title{margin:0;font-family:'Familjen Grotesk','Atkinson Hyperlegible Next',system-ui,sans-serif;font-weight:650;font-size:1.5rem;line-height:1.1;letter-spacing:-.02em} .ds-card__kind{margin:0;color:#4b5e55;font-size:.9375rem} .ds-status{justify-self:start;padding:5px 10px;border-radius:3px;background:var(--note-mint);font-size:.9375rem;font-weight:750;transform:rotate(-1.2deg);box-shadow:0 1px 2px rgb(0 0 0 / .16)} .ds-fields{margin:0} .ds-fields div{display:grid;grid-template-columns:6.5rem 1fr;gap:12px;padding:7px 0;border-top:1px dotted #b9c4bd} .ds-fields dt{font-size:.8125rem;font-weight:750;color:#56685f} .ds-fields dd{margin:0;font-size:.9375rem} .ds-tabs{display:grid;grid-template-columns:repeat(3,1fr);margin:8px -20px 0;border-top:2px dashed var(--perf)} .ds-tab{display:grid;justify-items:center;align-content:center;gap:2px;min-height:64px;border:0;border-right:2px dashed var(--perf);background:transparent;color:var(--note-ink);font:750 .9375rem/1.2 inherit;text-decoration:none;cursor:pointer;transform-origin:50% 0;transition:transform .2s var(--ease-out)} .ds-tab:last-child{border-right:0} .ds-tab svg{color:var(--teal)} .ds-tab:hover{background:#f1f5f1;transform:rotate(-1.5deg) translateY(2px)} .ds-tab:active{transform:translateY(5px)} .ds-tab:focus-visible{outline:3px solid var(--focus);outline-offset:2px} .ds-tab--call{background:var(--note-ink);color:#fff} .ds-tab--call svg{color:var(--note-mint)} .ds-tab--call:hover{background:#24402f} .ds-card__foot{margin:0 -20px;padding:8px 20px;border-top:1px solid #e4e9e5;font-size:.8125rem;color:#56685f}"
+    },
+    {
+      "name": "Tear-off Category Tab",
+      "kind": "custom",
+      "refersTo": "pull-tab",
+      "description": "Category tab on the bottom edge of the main flyer; tears when pulled.",
+      "html": "<div class=\"ds-pulltabs\"><button class=\"ds-pull\" type=\"button\" aria-pressed=\"false\" style=\"--c:#1d7a4e\"><span class=\"ds-pull__label\">Doctor visits</span><span class=\"ds-pull__count\">11 places</span></button><button class=\"ds-pull\" type=\"button\" aria-pressed=\"true\" style=\"--c:#6247aa\"><span class=\"ds-pull__label\">Mental health</span><span class=\"ds-pull__count\">8 places</span></button></div>",
+      "css": ":root{--felt:#17513e;--flyer:#fffdf7;--note-ink:#13261e;--note-gold:#f4d35e;--note-mint:#c6eedf;--perf:#7a8880;--teal:#0b6b64;--sos:#c4122f;--sos-deep:#9d0d24;--focus:#0a58ca;--shadow-paper:0 1px 1px rgb(8 30 22 / .18),0 10px 22px -12px rgb(8 30 22 / .55);--shadow-lift:0 2px 2px rgb(8 30 22 / .16),0 22px 36px -16px rgb(8 30 22 / .6);--ease-out:cubic-bezier(.22,1,.36,1)} .ds-pulltabs{display:grid;grid-template-columns:repeat(2,160px);background:var(--flyer);border-top:2px dashed var(--perf)} .ds-pull{display:grid;justify-items:center;align-content:start;gap:4px;min-height:112px;padding:16px 8px;border:0;border-right:2px dashed var(--perf);background:transparent;color:var(--note-ink);cursor:pointer;transform-origin:50% 0;transition:transform .2s var(--ease-out),box-shadow .2s var(--ease-out)} .ds-pull:last-child{border-right:0} .ds-pull__label{font-family:'Familjen Grotesk','Atkinson Hyperlegible Next',system-ui,sans-serif;font-weight:650;font-size:1.0625rem;line-height:1.12} .ds-pull__count{font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;font-size:.8125rem;font-weight:700;color:#4b5e55} .ds-pull:hover{transform:rotate(-2.5deg) translateY(3px);box-shadow:0 10px 16px -12px rgb(8 30 22 / .7);background:var(--flyer)} .ds-pull:active{transform:translateY(6px) scale(.98)} .ds-pull:focus-visible{outline:3px solid var(--focus);outline-offset:2px} .ds-pull[aria-pressed=true]{background:color-mix(in srgb,var(--c) 10%,#fff);box-shadow:inset 0 -4px 0 var(--c)}"
+    },
+    {
+      "name": "Pinned Note",
+      "kind": "card",
+      "refersTo": "note-gold",
+      "description": "Note paper pinned to felt carrying one live fact and one action; the paper turns, the text does not.",
+      "html": "<div class=\"ds-felt\"><button class=\"ds-note\" type=\"button\"><span class=\"ds-pin\"></span><span class=\"ds-note__big\">13 locations open now</span><span class=\"ds-note__small\">Open by their listed hours. Call first.</span><span class=\"ds-note__link\">Show places open now</span></button></div>",
+      "css": ":root{--felt:#17513e;--flyer:#fffdf7;--note-ink:#13261e;--note-gold:#f4d35e;--note-mint:#c6eedf;--perf:#7a8880;--teal:#0b6b64;--sos:#c4122f;--sos-deep:#9d0d24;--focus:#0a58ca;--shadow-paper:0 1px 1px rgb(8 30 22 / .18),0 10px 22px -12px rgb(8 30 22 / .55);--shadow-lift:0 2px 2px rgb(8 30 22 / .16),0 22px 36px -16px rgb(8 30 22 / .6);--ease-out:cubic-bezier(.22,1,.36,1)} .ds-felt{padding:32px;background:var(--felt)} .ds-note{position:relative;isolation:isolate;display:block;width:300px;padding:20px;border:0;background:transparent;color:var(--note-ink);text-align:left;cursor:pointer;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;} .ds-note::before{content:\"\";position:absolute;inset:0;z-index:-1;background:var(--note-gold);border-radius:2px;box-shadow:var(--shadow-paper);transform:rotate(1.4deg);transition:transform .2s var(--ease-out),box-shadow .2s var(--ease-out)} .ds-note:hover::before{transform:rotate(0) translateY(-3px);box-shadow:var(--shadow-lift)} .ds-note:focus-visible{outline:3px solid var(--focus);outline-offset:2px} .ds-note:active::before{transform:rotate(0) translateY(1px)} .ds-pin{position:absolute;top:-9px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 32%,rgb(255 255 255 / .85) 0 3px,transparent 4px),#0f6f66;box-shadow:inset 0 -2px 3px rgb(0 0 0 / .25),0 3px 4px rgb(0 0 0 / .35)} .ds-note__big{display:block;font-family:'Familjen Grotesk','Atkinson Hyperlegible Next',system-ui,sans-serif;font-weight:700;font-size:1.75rem;line-height:1.05;letter-spacing:-.02em} .ds-note__small{display:block;margin-top:8px;font-size:.9375rem;color:#2a3d34} .ds-note__link{display:inline-block;margin-top:12px;font-weight:700;text-decoration:underline}"
+    },
+    {
+      "name": "Urgent Strip",
+      "kind": "nav",
+      "refersTo": "urgent-link",
+      "description": "Red 911 / 988 / 211 strip above the header on every board page.",
+      "html": "<ul class=\"ds-urgent\"><li><a href=\"tel:911\"><b>911</b>Medical emergency</a></li><li><a href=\"tel:988\"><b>988</b>Mental health crisis</a></li><li><a href=\"tel:211\"><b>211</b>Weekdays 9 to 5</a></li></ul>",
+      "css": ":root{--felt:#17513e;--flyer:#fffdf7;--note-ink:#13261e;--note-gold:#f4d35e;--note-mint:#c6eedf;--perf:#7a8880;--teal:#0b6b64;--sos:#c4122f;--sos-deep:#9d0d24;--focus:#0a58ca;--shadow-paper:0 1px 1px rgb(8 30 22 / .18),0 10px 22px -12px rgb(8 30 22 / .55);--shadow-lift:0 2px 2px rgb(8 30 22 / .16),0 22px 36px -16px rgb(8 30 22 / .6);--ease-out:cubic-bezier(.22,1,.36,1)} .ds-urgent{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:0;list-style:none;background:var(--sos);font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;} .ds-urgent a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:4px 12px;color:#fff;text-decoration:none;font-weight:650;font-size:.9375rem;border-right:1px solid rgb(255 255 255 / .28);transition:background-color .12s ease} .ds-urgent li:last-child a{border-right:0} .ds-urgent a:hover{background:var(--sos-deep)} .ds-urgent a:active{background:var(--sos-deep)} .ds-urgent a:focus-visible{outline:3px solid #fff;outline-offset:-4px} .ds-urgent b{font-size:1.375rem;font-weight:800;letter-spacing:.01em}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Note-ink action button (Find care, Call 211).",
+      "html": "<button class=\"ds-btn\" type=\"button\">Find care</button>",
+      "css": ":root{--felt:#17513e;--flyer:#fffdf7;--note-ink:#13261e;--note-gold:#f4d35e;--note-mint:#c6eedf;--perf:#7a8880;--teal:#0b6b64;--sos:#c4122f;--sos-deep:#9d0d24;--focus:#0a58ca;--shadow-paper:0 1px 1px rgb(8 30 22 / .18),0 10px 22px -12px rgb(8 30 22 / .55);--shadow-lift:0 2px 2px rgb(8 30 22 / .16),0 22px 36px -16px rgb(8 30 22 / .6);--ease-out:cubic-bezier(.22,1,.36,1)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:1.5px solid var(--note-ink);border-radius:6px;background:var(--note-ink);color:#fff;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;font-size:1.0625rem;font-weight:700;cursor:pointer;transition:background-color .12s ease,transform .12s var(--ease-out)} .ds-btn:hover{background:#24402f;border-color:#24402f} .ds-btn:active{transform:translateY(1px) scale(.985)} .ds-btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}"
+    },
+    {
+      "name": "Hero Search",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "The working search on the main flyer.",
+      "html": "<label class=\"ds-search\"><span class=\"ds-search__label\">What do you need?</span><span class=\"ds-search__field\"><input type=\"search\" placeholder=\"dentist, fiebre or 23224\"><button type=\"button\">Find care</button></span></label>",
+      "css": ":root{--felt:#17513e;--flyer:#fffdf7;--note-ink:#13261e;--note-gold:#f4d35e;--note-mint:#c6eedf;--perf:#7a8880;--teal:#0b6b64;--sos:#c4122f;--sos-deep:#9d0d24;--focus:#0a58ca;--shadow-paper:0 1px 1px rgb(8 30 22 / .18),0 10px 22px -12px rgb(8 30 22 / .55);--shadow-lift:0 2px 2px rgb(8 30 22 / .16),0 22px 36px -16px rgb(8 30 22 / .6);--ease-out:cubic-bezier(.22,1,.36,1)} .ds-search{display:grid;gap:8px;max-width:620px;padding:24px;background:var(--flyer);font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;color:var(--note-ink)} .ds-search__label{font-weight:750} .ds-search__field{display:flex;gap:8px;padding:5px 5px 5px 16px;border:2.5px solid var(--note-ink);border-radius:8px;background:#fff} .ds-search__field:focus-within{outline:3px solid var(--focus);outline-offset:2px} .ds-search input{flex:1;min-width:0;min-height:50px;border:0;outline:0;font:inherit;font-size:1.125rem;color:var(--note-ink)} .ds-search input::placeholder{color:#66776f} .ds-search button{min-height:50px;padding:0 24px;border:0;border-radius:6px;background:var(--note-ink);color:#fff;font:inherit;font-weight:700;cursor:pointer} .ds-search button:hover{background:#24402f} .ds-search button:active{transform:translateY(1px) scale(.985)} .ds-search button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": null,
+      "description": "Category filter pill in the toolbar; pressed fills with its category color.",
+      "html": "<button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\" style=\"--c:#1f5fa8\">Prescriptions <span>1</span></button> <button class=\"ds-chip\" type=\"button\" aria-pressed=\"true\" style=\"--c:#1d7a4e\">Doctor visits <span>11</span></button>",
+      "css": ":root{--felt:#17513e;--flyer:#fffdf7;--note-ink:#13261e;--note-gold:#f4d35e;--note-mint:#c6eedf;--perf:#7a8880;--teal:#0b6b64;--sos:#c4122f;--sos-deep:#9d0d24;--focus:#0a58ca;--shadow-paper:0 1px 1px rgb(8 30 22 / .18),0 10px 22px -12px rgb(8 30 22 / .55);--shadow-lift:0 2px 2px rgb(8 30 22 / .16),0 22px 36px -16px rgb(8 30 22 / .6);--ease-out:cubic-bezier(.22,1,.36,1)} .ds-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:1.5px solid #c4cec8;border-radius:999px;background:#fff;color:var(--note-ink);font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;font-size:.9375rem;font-weight:700;cursor:pointer} .ds-chip span{color:#56685f} .ds-chip:hover{border-color:var(--c)} .ds-chip:active{transform:scale(.98)} .ds-chip:focus-visible{outline:3px solid var(--focus);outline-offset:2px} .ds-chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff} .ds-chip[aria-pressed=true] span{color:#fff}"
+    },
+    {
+      "name": "Phone Help Button",
+      "kind": "button",
+      "refersTo": "help-fab",
+      "description": "Round red urgent-help button on phones once the strip scrolls away.",
+      "html": "<button class=\"ds-fab\" type=\"button\" aria-label=\"Urgent help\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z\"/></svg></button>",
+      "css": ":root{--felt:#17513e;--flyer:#fffdf7;--note-ink:#13261e;--note-gold:#f4d35e;--note-mint:#c6eedf;--perf:#7a8880;--teal:#0b6b64;--sos:#c4122f;--sos-deep:#9d0d24;--focus:#0a58ca;--shadow-paper:0 1px 1px rgb(8 30 22 / .18),0 10px 22px -12px rgb(8 30 22 / .55);--shadow-lift:0 2px 2px rgb(8 30 22 / .16),0 22px 36px -16px rgb(8 30 22 / .6);--ease-out:cubic-bezier(.22,1,.36,1)} .ds-fab{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border:0;border-radius:999px;background:var(--sos);color:#fff;box-shadow:0 10px 24px -8px rgb(0 0 0 / .55);cursor:pointer;transition:transform .32s var(--ease-out)} .ds-fab svg{width:26px;height:26px} .ds-fab:hover{background:var(--sos-deep)} .ds-fab:active{transform:scale(.94)} .ds-fab:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--sos)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Community Board",
+    "overview": "The site is the corkboard in a clinic lobby or library where people already find free-care flyers. Forest-green felt is the ground of every section; everything a person reads sits on paper pinned or taped to it: a white flyer, colored notes, sheets. Dashed perforations and tear-off tabs are the signature: the category tabs along the bottom of the main flyer and the Call / Directions / Details row on every listing card tear when used. Red is not part of the palette; it is the emergency channel.\n\nThe board is physical but quiet. Paper tilts by a degree or less, shadows are soft and short, there is one orchestrated entrance per visit, and nothing loops. Legibility outranks the metaphor everywhere: text and inputs never rotate, only the paper behind them. It refuses the hospital-SaaS template and the dark \"AI premium\" night.\n\nDirection contract: `.impeccable/surfaces/index-html.md` (tear-off board, seed 2c1aee192a08c1c1). Pages on the board: `index.html`, `about/`, and `lab/` (which loads `identity.css`). `benefits/` and `flyers/` load `tokens.css` only and do not carry the board layer.",
+    "keyCharacteristics": [
+      "Felt ground, paper content: nothing readable sits directly on a box inside a box.",
+      "Perforations (2px dashed) and tear-off tabs as the component signature.",
+      "Tilt lives only on a `::before` paper layer; content stays square.",
+      "Red means 911 / 988 / emergency, nothing else.",
+      "Familjen Grotesk for headlines on paper; Atkinson Hyperlegible Next for everything read closely."
+    ],
+    "rules": [
+      {
+        "name": "The Red Line Rule",
+        "body": "`--sos` (#c4122f, hover #9d0d24) is reserved for emergencies: the urgent strip, 911 blocks (`.line--sos`, `.help-line--sos`), the 988 outline (`.line--crisis`, `.help-line--crisis`), the red-flag box (`.ask-flags`), emergency alerts (`.query-alert`, `.ask-alert`, `.btn--sos`) and the phone help button. Food uses berry (#a2386c) so no category reads as red. Never use red for decoration, errors in forms, sale-style emphasis or a category.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paper Rule",
+        "body": "Felt is the ground; content sits on paper (flyer, sheet, note). Board text uses felt inks; paper text uses note ink. Don't nest a bordered box inside a sheet: rows on one sheet are split by perforations, not boxed.",
+        "section": "colors"
+      },
+      {
+        "name": "The Square Text Rule",
+        "body": "Type never rotates. Only sticker-scale elements turn (status sticker -1.2deg, tape -3deg to 2deg).",
+        "section": "typography"
+      },
+      {
+        "name": "The Urgent First Rule",
+        "body": "On every board page (`index.html`, `about/`) the red urgent strip is the first element, above the header: three equal segments for 911, 988, 211, each at least 48px tall (56px on phones). It is never hidden, collapsed or moved below the header.",
+        "section": "layout"
+      },
+      {
+        "name": "The Tilted Sheet Rule",
+        "body": "Rotation lives only on `.tilted::before`, a pseudo paper layer behind the content. Each tilted element sets `--tilt` (between -1.6deg and 1.4deg in use) and, when it isn't flyer white, `--sheet` (for example `--sheet: var(--note-gold)`). `.tilted` forces its own background and shadow off so only the turned layer shows. Never use `--paper` for a sheet colour. Tilts flatten to 0 on phones for notes, steps and checklists.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Perforation Rule",
+        "body": "A perforation is `2px dashed var(--perf)`. It marks tear lines (above and between tear-off tabs, above card tab rows) and splits rows on one sheet (urgent help lines, coverage limits table top, drawer bar, palette field, navigator output, About checks, week panel). Card fields use a lighter `1px dotted #b9c4bd` rule between them; the card foot uses `1px solid #e4e9e5`.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do put every readable block on paper (`--flyer`, a note color, or `.sheet`) over felt (#17513e with `--felt-texture`).",
+      "Do tilt with `.tilted` plus `--tilt` and `--sheet`, keeping tilts within about ±1.6deg and flattening them on phones.",
+      "Do separate rows on one sheet with a perforation (`2px dashed var(--perf)`) instead of a nested box.",
+      "Do keep the urgent strip first on every board page, above the header, with 911, 988, 211 at 48px+ each.",
+      "Do keep listing cards in the recorded anatomy: tape, title, kind, status sticker + category tags, three labelled fields, features, tab row (Call first), checked date foot.",
+      "Do pair every category color with its icon and text label.",
+      "Do keep targets at 44px minimum (`--tap`); urgent links 48px, card tabs 64px, help button 56px.",
+      "Do use a white focus outline (3px) on felt, header, footer and the strip, and `--focus` (#0a58ca, 3px, offset 2px) on paper, cards and the toolbar.",
+      "Do set phone numbers in Atkinson Hyperlegible Next at weight 800.",
+      "Do route new interface strings through `t()` or `data-i18n`, and leave listing text in English.",
+      "Do wrap new motion in `prefers-reduced-motion: no-preference` and use the `--dur-*` and `--ease-*` tokens."
+    ],
+    "donts": [
+      "Don't use `--sos` red for anything but 911 / 988 / emergency surfaces.",
+      "Don't rotate text, inputs or buttons; rotate only the `::before` paper.",
+      "Don't use `--paper` (#f4f6f1) as a sheet colour; it is the old page colour.",
+      "Don't put a bordered box inside a card or sheet, or use pills outside filter chips, filter pills and the help button.",
+      "Don't stagger the results list or add a second entrance; the hero owns the one entrance.",
+      "Don't let a tear or pin animation delay a call, a link or a filter.",
+      "Don't add infinite loops, hard offset shadows or glows.",
+      "Don't set body or field text in Familjen Grotesk, or headlines in the body font.",
+      "Don't translate or rewrite listing details in Spanish mode."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "59a3ecbbad46498ad37b65c8792423e225f6fcdffebedb3b88674b93c6239b92"
+  }
+}

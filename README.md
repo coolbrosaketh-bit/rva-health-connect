@@ -6,15 +6,16 @@ A directory of free and low-cost health care in Richmond, Virginia — clinics, 
 
 ## What it does
 
-- **Find care fast.** Search in plain language (“dentist”, “therapy”, “meds”, a clinic name, or a ZIP code), or pick a kind of help from the route map at the top of the page.
+- **Find care fast.** Search in plain language (“dentist”, “fiebre”, “meds”, a clinic name, or a ZIP code), or tear off a kind of help from the flyer at the top of the page. A whole sentence, or anything that reads like an emergency, goes to the navigator instead, so “chest pain” gets the 911 screen rather than a list of clinics.
+- **Open right now.** The gold note at the top counts the locations open at this moment by their listed hours (Richmond time), and one tap filters the list to them.
 - **Filter by what matters.** Cost (free, sliding scale), insurance (none, Medicaid/FAMIS, private) and category filters work together. Every filter and search is reflected in the URL, so any view can be bookmarked or shared.
 - **Interactive map.** Real Richmond streets (Leaflet + OpenStreetMap data), custom category pins, clustering, popups with Call / Directions / Details, and two-way sync with the list. Online, phone-only, referral-only and unconfirmed listings are deliberately kept *off* the map so nobody is sent to a door that won’t open for them.
 - **Near me, privately.** “Show places near me” sorts by distance using the browser’s location. The location is never stored, sent to us, or put in the URL.
-- **Help me choose.** A two-question guided flow (what kind of help, what insurance) for people who don’t know what to search for.
+- **Spanish interface.** An Español button (or `?lang=es`) switches every label, button, filter, status and message to Spanish; listing text (clinic descriptions, hours as written) stays in English until a Spanish speaker reviews it, and a note on the page says so. The choice is remembered on the device.
 - **Details that answer the next question.** Services, who can go, how to get started, what to bring, hours, every location, every phone number, and where the information came from.
 - **Save, share, print.** Saved places stay on the device (localStorage). Share uses the native share sheet or copies a link. Print produces a clean contact sheet.
-- **Honest about uncertainty.** Each listing shows the date it was last checked and links to its sources. Unconfirmed listings are labeled and kept off the map.
-- **The week, hour by hour.** A heat grid counts how many checked locations are open at each hour of the week, from their listed hours (crisis lines don't count as an open door). Select an hour to see which places are open then.
+- **Honest about uncertainty.** Each listing shows the date it was last checked and links to its sources. Unconfirmed listings are labeled and kept off the map. The [About page](about/) explains how listings are checked and holds the week-by-hour chart.
+- **The week, hour by hour** (on the About page). A heat grid counts how many checked locations are open at each hour of the week, from their listed hours (crisis lines don't count as an open door). Select an hour to see which places are open then.
 - **Read aloud.** Listing details and navigator answers can be read out, with phone numbers spoken digit by digit and hours in full words. It uses only voices that run on the device, so nothing is sent anywhere; with no on-device voice, the button doesn't appear.
 - **Printable flyers.** [`flyers/`](flyers/) makes a one-page flyer for each kind of help (doctor visits, dental, mental health and more) for libraries, laundromats and shelters: big phone numbers, who can go, addresses and hours copied word for word from confirmed listings, an emergency box, optional tear-off phone tabs, and a QR code that opens the live list. The QR codes are pre-built SVGs (`npm run build:flyers`), and the tests decode each one to confirm it opens the right page.
 - **Works with no signal.** After one visit, a checked copy of the directory is saved on the device, so it still opens offline and every phone number can still be called (calls don't need data). See [Offline copy](#offline-copy).
@@ -123,8 +124,9 @@ index.html                 Semantic page shell (landmarks, static sections, dial
 sw.js                      Service worker: the checked offline copy (file list generated)
 assets/
   css/
-    tokens.css             Design tokens: color, type scale, spacing, radii
-    base.css               Reset, typography, page chrome, hero, route chooser, sections
+    tokens.css             Design tokens: color, type scale, spacing, radii, the board palette, motion
+    base.css               Reset, typography, page chrome, sections (the original base layer)
+    identity.css           The community-board layer: felt, paper, notes, tear-off tabs, cards, motion
     components.css         Toolbar, chips, cards, detail drawer, guided chooser, toast
     map.css                Map frame, loading/error states, pins, clusters, popups
     print.css              Print-only styles
@@ -138,12 +140,13 @@ assets/
       geo.js               Distances, which listings are mappable
       hours.js             Parses written hours into data; open-at checks
       format.js            Escaping, phone/tel links, dates, directions URLs
-      url.js               Filters ↔ query string
+      url.js               Filters, language and "open now" ↔ query string
+      i18n.js              Spanish interface strings, t(), the language switch
       store.js             Minimal observable store
       storage.js           Safe localStorage for saved places
     ui/                    Rendering: cards, detail drawer, guided flow, icons, offline banner
     map/map.js             Leaflet integration (lazy-loaded)
-  fonts/                   Atkinson Hyperlegible Next (self-hosted, OFL)
+  fonts/                   Atkinson Hyperlegible Next and Familjen Grotesk (self-hosted, OFL)
   img/                     Favicon, touch icons, social preview
 vendor/                    Leaflet 1.9.4 and Leaflet.markercluster 1.5.3 (pinned, with licenses)
 data/
@@ -157,6 +160,9 @@ flyers/                    Printable flyer maker
 tests/                     Node test runner: data, schema, hours, search, navigator, eval gate
 evals/                     Evaluation lab: scenarios, grader, runner, recorded runs
 lab/                       Evaluation dashboard (reads evals/runs/)
+about/                     About page: how listings are checked, the week by hour, what gets in the way
+DESIGN.md                  The design system: tokens, components, motion and the rules behind them
+PRODUCT.md                 Who the site is for and what it must never do
 docs/PROGRESS.md           Build log for the AI navigator project
 ```
 
@@ -167,11 +173,12 @@ docs/PROGRESS.md           Build log for the AI navigator project
 - **State → render.** A tiny store holds the search/filter state; the list, chips, map and URL all render from it. Cards are only re-rendered when the visible set changes, so keyboard focus is never lost.
 - **The map is progressive.** Leaflet loads only when the map is about to be seen. If the script or tiles fail (offline, blocked network), the map shows a clear error with *Try again* and *Use the list*, and the tile layer falls back from CARTO to openstreetmap.org first. The list never depends on the map.
 - **Legibility first.** Atkinson Hyperlegible Next was designed by the Braille Institute for low-vision readers. Body text is 17px. Category colors always come with an icon and a text label.
+- **A community board, not an app.** The page looks like the corkboard in a clinic or laundromat: felt ground, paper flyers and sticky notes, push-pins, tape and tear-off tabs. Only the paper layer behind each sheet is tilted, so text and inputs stay square and sharp. Red is kept for 911 and 988. Motion is short and never holds back a phone number; with reduced motion turned on, nothing moves. Details are in [DESIGN.md](DESIGN.md).
 - **Privacy.** No analytics, no cookies, no third-party fonts. Location is used in memory only. The navigator runs in the browser and sends nothing. The offline copy holds site files only.
 
 ### Accessibility
 
-Built to WCAG 2.2 AA: semantic landmarks and heading order, a skip link, visible focus styles, 44px touch targets, labeled controls, live-region result counts, native modal dialogs with focus return, keyboard-reachable map pins, `prefers-reduced-motion` support, and a full list alternative to the map. Automated checks (axe-core) run clean on the main page, mobile layout, detail drawer and guided flow. `npm run check:layout` (also run by `npm test` wherever Playwright and Chromium are installed) opens the home page, benefits check, flyer maker and lab at 14 widths from 320 to 1440 px and fails on sideways scrolling, header buttons that are off-screen, overlapping, unnamed or smaller than 44 px on phones, a Menu that doesn't open, or any script error. On phones the header's Menu, Saved and Search buttons are icon-only; their words stay in the accessible name.
+Built to WCAG 2.2 AA: semantic landmarks and heading order, a skip link, visible focus styles, 44px touch targets, labeled controls, live-region result counts, native modal dialogs with focus return, keyboard-reachable map pins, `prefers-reduced-motion` support, and a full list alternative to the map. Automated checks (axe-core) run clean on the main page, mobile layout, detail drawer and guided flow. `npm run check:layout` (also run by `npm test` wherever Playwright and Chromium are installed) opens the home page (in English and Spanish), About page, benefits check, flyer maker and lab at 14 widths from 320 to 1440 px and fails on sideways scrolling, header buttons that are off-screen, overlapping, unnamed or smaller than 44 px on phones, section links that collide with the logo, a Menu that doesn't open, or any script error. When the section links don't fit (long Spanish labels, zoomed text), the header folds them into Menu at any width. `tests/safety-copy.test.mjs` locks the urgent strip, the red-flag box and the 911/988/211 wording so a redesign can't weaken them.
 
 ## Run it locally
 
@@ -200,7 +207,7 @@ A GitHub Actions workflow (`.github/workflows/test.yml`) runs `npm ci` and `npm 
 ## Credits and licenses
 
 - Map: [Leaflet](https://leafletjs.com) (BSD-2), [Leaflet.markercluster](https://github.com/Leaflet/Leaflet.markercluster) (MIT). Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors; tiles © [CARTO](https://carto.com/attributions).
-- Typeface: [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/) by the Braille Institute (SIL Open Font License).
+- Typefaces: [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/) by the Braille Institute, and Familjen Grotesk by Familjen STHLM (both SIL Open Font License; license texts in `assets/fonts/`).
 - Icons: [Lucide](https://lucide.dev) (ISC), plus a custom tooth icon.
 
 RVA Health Connect is an independent community project. It isn’t affiliated with any clinic, hospital or government agency, and it doesn’t give medical advice. Always call ahead to confirm hours and eligibility.

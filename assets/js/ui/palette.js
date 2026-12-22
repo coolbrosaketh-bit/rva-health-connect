@@ -12,7 +12,6 @@ import { icon } from './icons.js';
 
 const ACTIONS = [
   { id: 'ask', label: 'Describe your situation', hint: 'Get matched in your own words, English or Spanish', icon: 'messages-square', href: '#ask' },
-  { id: 'guide', label: 'Help me choose', hint: 'Two quick questions narrow the list', icon: 'circle-help', click: '.route__unsure' },
   { id: 'find', label: 'Browse all places', hint: 'List and map, with filters', icon: 'list', href: '#find' },
   { id: 'coverage', label: 'Check Medicaid income limits', hint: 'Free coverage you may qualify for', icon: 'shield-check', href: '#coverage' },
   { id: 'urgent', label: 'Urgent help: 911, 988, 211', hint: 'Crisis and emergency numbers', icon: 'siren', href: '#urgent' },

@@ -381,7 +381,7 @@ a { text-underline-offset: 0.18em; }
 .control--active .control__label { color: var(--note-ink); }
 .segmented { background: #e9eee9; border-color: #d3dbd5; }
 .chip { border-color: #c4cec8; background: #fff; font-weight: 700; min-height: var(--tap); }
-.segmented button { min-height: 40px; min-width: 44px; justify-content: center; }
+.segmented button { min-height: 44px; min-width: 44px; justify-content: center; }
 @media (max-width: 380px) { .toolbar__row .filters-toggle .btn__text { display: inline; } }
 .chip--all { --c: var(--note-ink); }
 .chip__count { color: #56685f; }
@@ -389,7 +389,7 @@ a { text-underline-offset: 0.18em; }
 .active-filters__label, .lang-note { color: var(--felt-ink-2); }
 .lang-note { padding-top: var(--s-3); font-size: var(--text-sm); max-width: 70ch; }
 .lang-note[hidden] { display: none; }
-.pill { background: var(--flyer); border-color: transparent; color: var(--note-ink); }
+.pill { min-height: 44px; background: var(--flyer); border-color: transparent; color: var(--note-ink); }
 .active-filters .link-btn { color: var(--note-mint); }
 
 .query-alert {
@@ -529,7 +529,7 @@ a { text-underline-offset: 0.18em; }
   border-top: 1px solid #e4e9e5;
   font-size: var(--text-xs); color: #56685f;
 }
-.card__foot .link-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; color: var(--teal); font-size: var(--text-xs); }
+.card__foot .link-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: var(--teal); font-size: var(--text-xs); }
 
 /* The list re-renders on every filter change and keystroke, so cards arrive
    together in one short beat: no stagger on a surface used this often. */
