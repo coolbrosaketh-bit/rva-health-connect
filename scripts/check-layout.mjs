@@ -25,7 +25,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 
 export const WIDTHS = [320, 360, 375, 390, 414, 480, 600, 700, 820, 960, 1024, 1180, 1280, 1440];
-export const PAGES = ['', 'benefits/', 'flyers/', 'lab/'];
+export const PAGES = ['', 'about/', 'benefits/', 'flyers/', 'lab/'];
 const PHONE_MAX = 640;
 
 const TYPES = {
@@ -156,7 +156,7 @@ export async function checkLayout({ widths = WIDTHS, pages = PAGES, chromium } =
         for (const message of errors) res.problems.push({ kind: 'script-error', detail: message });
         // On phones, also open the menu and check the panel fits.
         const toggle = tab.locator('.site-header .nav-toggle');
-        if (width <= 960 && (await toggle.count()) && (await toggle.isVisible())) {
+        if (width <= 1180 && (await toggle.count()) && (await toggle.isVisible())) {
           await toggle.click();
           const panel = await tab.evaluate(() => {
             const nav = document.querySelector('#site-nav');

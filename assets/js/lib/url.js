@@ -1,6 +1,6 @@
 /**
  * Keep search and filters in the URL so any view can be shared or bookmarked.
- *   ?q=dentist&cat=dental,medical&cost=free&ins=uninsured&sort=az&view=map&r=health-brigade
+ *   ?q=dentist&cat=dental,medical&cost=free&ins=uninsured&sort=az&view=map&r=health-brigade&lang=es
  */
 import { CATEGORIES, COST_FILTERS, INSURANCE_FILTERS, SORTS } from '../data/taxonomy.js';
 
@@ -22,6 +22,7 @@ export function readUrlState(search = window.location.search) {
     view: p.get('view') === 'map' ? 'map' : 'list',
     savedOnly: p.get('saved') === '1',
     openId: p.get('r') || null,
+    lang: p.get('lang') === 'es' ? 'es' : null,
   };
 }
 
@@ -35,6 +36,7 @@ export function writeUrlState(state) {
   if (state.view === 'map') p.set('view', 'map');
   if (state.savedOnly) p.set('saved', '1');
   if (state.openId) p.set('r', state.openId);
+  if (state.lang === 'es') p.set('lang', 'es');
   const qs = p.toString();
   const next = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
   if (next !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
@@ -45,7 +47,8 @@ export function writeUrlState(state) {
 /** A clean share link for a single resource. */
 export function resourceLink(id) {
   const url = new URL(window.location.href);
-  url.search = `?r=${encodeURIComponent(id)}`;
+  const lang = new URLSearchParams(window.location.search).get('lang') === 'es' ? '&lang=es' : '';
+  url.search = `?r=${encodeURIComponent(id)}${lang}`;
   url.hash = '';
   return url.toString();
 }

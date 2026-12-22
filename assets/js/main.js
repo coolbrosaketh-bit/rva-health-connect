@@ -23,6 +23,12 @@ import { renderWeekChart } from './ui/week-chart.js';
 import { createSpeaker } from './ui/speak.js';
 import { listingScript } from './lib/speech.js';
 import { createMap } from './map/map.js';
+import { t, getLang, setLang, initialLang, applyStatic } from './lib/i18n.js';
+import { walkInStatus } from './ui/hero-map.js';
+import { formatClock } from './lib/navigator/explain.js';
+import { catLabel } from './ui/render.js';
+import { forceRerender } from './ui/results.js';
+import { screenEmergency } from './lib/navigator/emergency.js';
 
 prepareResources(RESOURCES);
 const byId = new Map(RESOURCES.map((r) => [r.id, r]));
@@ -58,7 +64,18 @@ const dom = {
   navToggle: $('[data-nav-toggle]'),
   nav: $('#site-nav'),
   limits: $('[data-limits]'),
+  openNote: $('[data-open-note]'),
+  langBtn: $('[data-action="toggle-lang"]'),
+  langNote: $('[data-lang-note]'),
+  helpFab: $('[data-action="open-help"]'),
+  helpSheet: $('[data-help-sheet]'),
+  urgentBar: $('[data-urgent-bar]'),
+  queryAlert: $('[data-query-alert]'),
 };
+
+/* ---------- Language ---------- */
+let storage = null;
+try { storage = window.localStorage; } catch { storage = null; }
 
 const desktop = window.matchMedia('(min-width: 1100px)');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -66,7 +83,9 @@ const scrollBehavior = () => (reducedMotion.matches ? 'auto' : 'smooth');
 
 /* ---------- State ---------- */
 const fromUrl = readUrlState();
+setLang(fromUrl.lang || initialLang(window.location.search, storage), { storage: null, doc: document });
 const store = createStore({
+  lang: getLang(),
   query: fromUrl.query,
   categories: fromUrl.categories,
   cost: fromUrl.cost,
@@ -92,39 +111,45 @@ function toast(message) {
 }
 
 /* ---------- Static content ---------- */
-function renderRoute() {
+/** The flyer's tear-off tabs: one per kind of help, each opening that list. */
+function renderRoute({ animate = true } = {}) {
   const totals = Object.fromEntries(CATEGORIES.map((c) => [c.id, RESOURCES.filter((r) => r.categories.includes(c.id)).length]));
   dom.routeStops.innerHTML = CATEGORIES.map((c, i) => `
-    <li class="route__stop" style="--c:${c.color}; --i:${i}">
-      <button class="route__btn" type="button" data-route-cat="${c.id}" aria-pressed="false">
-        <span class="route__sign">${icon(c.icon, { size: 28 })}</span>
-        <span class="route__dot" aria-hidden="true"></span>
-        <span class="route__label">${esc(c.label)}</span>
-        <span class="route__text"><span class="route__blurb">${esc(c.blurb)}</span><span class="route__count">${pluralize(totals[c.id], 'place')}</span></span>
+    <li class="tabs__item" style="--c:${c.color}; --i:${i}">
+      <button class="pull-tab" type="button" data-route-cat="${c.id}" aria-pressed="false">
+        <span class="pull-tab__icon">${icon(c.icon, { size: 22 })}</span>
+        <span class="pull-tab__label">${esc(catLabel(c.id))}</span>
+        <span class="pull-tab__count">${esc(t('route.places', pluralize(totals[c.id], 'place'), { n: totals[c.id] }))}</span>
       </button>
     </li>`).join('');
-  if (!reducedMotion.matches) {
+  if (animate && !reducedMotion.matches) {
     dom.route.classList.add('is-animating');
     setTimeout(() => dom.route.classList.remove('is-animating'), 1600);
   }
 }
 
 function renderLimits() {
-  const t = MEDICAID_LIMITS_2026;
+  const L = MEDICAID_LIMITS_2026;
+  const date = formatDate(L.asOf, { lang: getLang() });
+  const link = `<a href="${esc(L.source)}" target="_blank" rel="noopener">Cover Virginia</a>`;
   dom.limits.innerHTML = `
     <table>
-      <caption>2026 Medicaid income limits, adults 19–64<span>Income before taxes. Guidelines as of ${esc(formatDate(t.asOf))}.</span></caption>
-      <thead><tr><th scope="col">People in household</th><th scope="col">Per year</th><th scope="col">Per month</th></tr></thead>
-      <tbody>${t.rows.map((r) => `<tr><th scope="row">${r.household}</th><td>${formatMoney(r.yearly)}</td><td>${formatMoney(r.monthly)}</td></tr>`).join('')}</tbody>
+      <caption>${esc(t('limits.caption', '2026 Medicaid income limits, adults 19–64'))}<span>${esc(t('limits.sub', `Income before taxes. Guidelines as of ${date}.`, { date }))}</span></caption>
+      <thead><tr><th scope="col">${esc(t('limits.people', 'People in household'))}</th><th scope="col">${esc(t('limits.year', 'Per year'))}</th><th scope="col">${esc(t('limits.month', 'Per month'))}</th></tr></thead>
+      <tbody>${L.rows.map((r) => `<tr><th scope="row">${r.household}</th><td>${formatMoney(r.yearly)}</td><td>${formatMoney(r.monthly)}</td></tr>`).join('')}</tbody>
     </table>
-    <p class="limits__source">Source: <a href="${esc(t.source)}" target="_blank" rel="noopener">Cover Virginia</a>. Bigger households have higher limits.</p>`;
+    <p class="limits__source">${t('limits.source', `Source: ${link}. Bigger households have higher limits.`, { link })}</p>`;
 }
 
 function initSelects() {
-  const fill = (select, options) => { select.innerHTML = options.map((o) => `<option value="${o.value}">${esc(o.label)}</option>`).join(''); };
-  fill(dom.selects.cost, COST_FILTERS);
-  fill(dom.selects.insurance, INSURANCE_FILTERS);
-  fill(dom.selects.sort, SORTS);
+  const fill = (select, options, prefix) => {
+    const value = select.value;
+    select.innerHTML = options.map((o) => `<option value="${o.value}">${esc(t(`${prefix}.${o.value}`, o.label))}</option>`).join('');
+    if (value) select.value = value;
+  };
+  fill(dom.selects.cost, COST_FILTERS, 'costFilter');
+  fill(dom.selects.insurance, INSURANCE_FILTERS, 'insFilter');
+  fill(dom.selects.sort, SORTS, 'sort');
 }
 
 /* ---------- Dynamic views ---------- */
@@ -132,25 +157,25 @@ function renderChips(state) {
   const counts = categoryCounts(RESOURCES, state);
   const allPressed = state.categories.size === 0;
   dom.chips.innerHTML = [
-    `<button class="chip chip--all" type="button" data-chip="all" aria-pressed="${allPressed}">All <span class="chip__count">${counts.all}</span></button>`,
+    `<button class="chip chip--all" type="button" data-chip="all" aria-pressed="${allPressed}">${esc(t('chips.all', 'All'))} <span class="chip__count">${counts.all}</span></button>`,
     ...CATEGORIES.map((c) => {
       const pressed = state.categories.has(c.id);
-      return `<button class="chip" type="button" data-chip="${c.id}" aria-pressed="${pressed}" style="--c:${c.color}">${icon(c.icon, { size: 18 })}${esc(c.label)} <span class="chip__count" aria-label="${counts[c.id]} places">${counts[c.id]}</span></button>`;
+      return `<button class="chip" type="button" data-chip="${c.id}" aria-pressed="${pressed}" style="--c:${c.color}">${icon(c.icon, { size: 18 })}${esc(catLabel(c.id))} <span class="chip__count">${counts[c.id]}</span></button>`;
     }),
   ].join('');
 }
 
 function renderActiveFilters(state) {
   const pills = [];
-  const pill = (label, action) => `<button class="pill" type="button" data-remove="${action}" aria-label="Remove filter: ${esc(label)}">${esc(label)}${icon('x', { size: 14 })}</button>`;
+  const pill = (label, action) => `<button class="pill" type="button" data-remove="${action}" aria-label="${esc(t('filters.remove', `Remove filter: ${label}`, { label }))}">${esc(label)}${icon('x', { size: 14 })}</button>`;
   if (state.query.trim()) pills.push(pill(`“${state.query.trim()}”`, 'query'));
-  for (const c of state.categories) pills.push(pill(CATEGORY_BY_ID[c].label, `cat:${c}`));
-  if (state.cost !== 'any') pills.push(pill(COST_FILTERS.find((o) => o.value === state.cost).label, 'cost'));
-  if (state.insurance !== 'any') pills.push(pill(INSURANCE_FILTERS.find((o) => o.value === state.insurance).label, 'insurance'));
-  if (state.savedOnly) pills.push(pill('Saved places', 'saved'));
-  if (state.sort === 'distance') pills.push(pill('Nearest to me', 'sort'));
+  for (const c of state.categories) pills.push(pill(catLabel(c), `cat:${c}`));
+  if (state.cost !== 'any') pills.push(pill(t(`costFilter.${state.cost}`, COST_FILTERS.find((o) => o.value === state.cost).label), 'cost'));
+  if (state.insurance !== 'any') pills.push(pill(t(`insFilter.${state.insurance}`, INSURANCE_FILTERS.find((o) => o.value === state.insurance).label), 'insurance'));
+  if (state.savedOnly) pills.push(pill(t('filters.saved', 'Saved places'), 'saved'));
+  if (state.sort === 'distance') pills.push(pill(t('filters.nearest', 'Nearest to me'), 'sort'));
   dom.active.innerHTML = pills.length
-    ? `<span class="active-filters__label">Showing:</span>${pills.join('')}${pills.length > 1 ? '<button class="link-btn" type="button" data-action="reset-filters">Clear all</button>' : ''}`
+    ? `<span class="active-filters__label">${esc(t('filters.showing', 'Showing:'))}</span>${pills.join('')}${pills.length > 1 ? `<button class="link-btn" type="button" data-action="reset-filters">${esc(t('filters.clearAll', 'Clear all'))}</button>` : ''}`
     : '';
 }
 
@@ -168,9 +193,23 @@ function syncControls(state) {
   dom.savedBtn.setAttribute('aria-pressed', String(state.savedOnly));
 }
 
+/** A search that reads like an emergency gets the 911 / 988 line above the results. */
+let lastAlertQuery = null;
+function renderQueryAlert(state) {
+  if (!dom.queryAlert || state.query === lastAlertQuery) return;
+  lastAlertQuery = state.query;
+  const screen = state.query.trim() ? screenEmergency(state.query) : { emergency: false };
+  if (!screen.emergency) { dom.queryAlert.hidden = true; dom.queryAlert.innerHTML = ''; return; }
+  const crisis = screen.action === '988';
+  dom.queryAlert.innerHTML = crisis
+    ? `${icon('triangle-alert', { size: 20 })}<p>${esc(t('alert.crisis', 'If you’re thinking about suicide or are in crisis, call or text 988 now. It’s free, 24/7.'))} <a class="btn btn--sos" href="tel:988">${esc(t('alert.call988', 'Call 988'))}</a></p>`
+    : `${icon('triangle-alert', { size: 20 })}<p>${esc(t('alert.emergency', 'Some of what you typed can be a sign of an emergency. If it might be one, call 911 now. This list can’t tell you.'))} <a class="btn btn--sos" href="tel:911">${esc(t('alert.call911', 'Call 911'))}</a></p>`;
+  dom.queryAlert.hidden = false;
+}
+
 function renderSavedCount(state) {
   dom.savedCount.textContent = state.saved.size ? String(state.saved.size) : '';
-  dom.savedBtn.setAttribute('aria-label', `Saved places${state.saved.size ? `, ${state.saved.size}` : ''}`);
+  dom.savedBtn.setAttribute('aria-label', `${t('saved.label', 'Saved places')}${state.saved.size ? `, ${state.saved.size}` : ''}`);
 }
 
 function applyView(state) {
@@ -257,7 +296,18 @@ dom.detail.addEventListener('click', (e) => {
 
 /* ---------- Navigator ---------- */
 const askRoot = $('#ask');
-if (askRoot) createNavigator(askRoot, { resources: RESOURCES, onOpen: (id, trigger) => openDetail(id, trigger), speaker });
+let navigatorPanel = null;
+if (askRoot) navigatorPanel = createNavigator(askRoot, { resources: RESOURCES, onOpen: (id, trigger) => openDetail(id, trigger), speaker });
+
+/** Hand words the directory can't use to the navigator, which reads sentences, Spanish and emergencies. */
+function describeInNavigator(text) {
+  const box = $('#ask-text');
+  if (!askRoot || !box || !navigatorPanel || !text.trim()) return false;
+  box.value = text;
+  askRoot.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+  navigatorPanel.run(text, { focus: true });
+  return true;
+}
 
 /* ---------- Saved ---------- */
 function toggleSaved(id) {
@@ -270,14 +320,19 @@ function toggleSaved(id) {
   // Update every save button for this place in place, so keyboard focus isn't lost.
   for (const btn of $$(`[data-save="${CSS.escape(id)}"]`)) {
     btn.setAttribute('aria-pressed', String(nowSaved));
-    const svg = btn.querySelector('svg');
-    if (svg) svg.outerHTML = icon(nowSaved ? 'bookmark-check' : 'bookmark', { size: btn.classList.contains('icon-btn') ? 20 : 18 });
-    if (btn.classList.contains('icon-btn')) btn.setAttribute('aria-label', `${nowSaved ? 'Remove' : 'Save'} ${r.name}${nowSaved ? ' from saved places' : ''}`);
+    if (btn.classList.contains('icon-btn')) {
+      btn.setAttribute('aria-label', nowSaved ? t('card.unsave', `Remove ${r.name} from saved places`, { name: r.name }) : t('card.save', `Save ${r.name}`, { name: r.name }));
+      if (nowSaved && !reducedMotion.matches) {
+        btn.classList.remove('is-pinning');
+        void btn.offsetWidth;
+        btn.classList.add('is-pinning');
+      }
+    }
     const label = btn.querySelector('span');
-    if (label) label.textContent = nowSaved ? 'Saved' : 'Save';
+    if (label) label.textContent = nowSaved ? t('detail.saved', 'Saved') : t('detail.save', 'Save');
   }
-  if (!persisted) toast('Saved for this visit only — this browser blocks storage');
-  else toast(nowSaved ? `Saved ${r.name}` : `Removed ${r.name}`);
+  if (!persisted) toast(t('toast.savedVisit', 'Saved for this visit only — this browser blocks storage'));
+  else toast(nowSaved ? t('toast.saved', `Saved ${r.name}`, { name: r.name }) : t('toast.removed', `Removed ${r.name}`, { name: r.name }));
 }
 
 /* ---------- Location ---------- */
@@ -314,7 +369,7 @@ function locate(trigger) {
 }
 
 /* ---------- Render loop ---------- */
-const FILTER_KEYS = ['query', 'categories', 'cost', 'insurance', 'savedOnly', 'sort', 'userLocation'];
+const FILTER_KEYS = ['query', 'categories', 'cost', 'insurance', 'savedOnly', 'sort', 'userLocation', 'lang'];
 
 function render(state, prev, changed) {
   const all = !changed;
@@ -325,6 +380,7 @@ function render(state, prev, changed) {
     renderResults({ list: dom.list, empty: dom.empty, count: dom.count }, items, state, RESOURCES.length);
     renderChips(state);
     renderActiveFilters(state);
+    renderQueryAlert(state);
     if (mapShown) syncMap({ fit: !changed || ['query', 'categories', 'cost', 'insurance', 'savedOnly'].some((k) => changed.has(k)) });
     if (state.selectedId && !items.some((i) => i.resource.id === state.selectedId)) queueMicrotask(() => store.set({ selectedId: null }));
   }
@@ -337,7 +393,7 @@ function render(state, prev, changed) {
   }
   if (all || changed.has('saved')) renderSavedCount(state);
   if (all || changed.has('view')) applyView(state);
-  if (all || changed.has('openId')) renderDetailFor(state);
+  if (all || changed.has('openId') || (changed.has('lang') && state.openId)) renderDetailFor(state);
   syncControls(state);
   writeUrlState(state);
 }
@@ -358,7 +414,13 @@ for (const input of dom.queryInputs) {
 dom.heroForm.addEventListener('submit', (e) => {
   e.preventDefault();
   clearTimeout(queryTimer);
-  store.set({ query: $('#hero-q').value, savedOnly: false });
+  const text = $('#hero-q').value;
+  store.set({ query: text, savedOnly: false });
+  // Sentences ("my son has a fever") and words the list can't match ("chest pain",
+  // "fiebre niño") go to the navigator, which screens for emergencies first.
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
+  const urgent = screenEmergency(text).emergency;
+  if (text.trim() && (urgent || words >= 5 || items.length === 0) && describeInNavigator(text)) return;
   goToResults();
 });
 
@@ -384,7 +446,10 @@ for (const [key, select] of Object.entries(dom.selects)) {
 }
 
 dom.viewButtons.forEach((b) => b.addEventListener('click', () => {
-  store.set({ view: b.dataset.view });
+  const swap = () => store.set({ view: b.dataset.view });
+  // List and map trade places with a cross-fade where the browser supports it.
+  if (document.startViewTransition && !reducedMotion.matches && store.get().view !== b.dataset.view) document.startViewTransition(swap);
+  else swap();
   dom.body.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
 }));
 
@@ -462,6 +527,12 @@ document.addEventListener('click', (e) => {
     } else if (a === 'show-saved') {
       store.set({ savedOnly: !state.savedOnly });
       goToResults();
+    } else if (a === 'describe-query') {
+      describeInNavigator(state.query);
+    } else if (a === 'toggle-lang') {
+      switchLang(getLang() === 'es' ? 'en' : 'es');
+    } else if (a === 'open-help') {
+      if (dom.helpSheet && !dom.helpSheet.open) dom.helpSheet.showModal();
     }
   }
 });
@@ -511,13 +582,84 @@ new IntersectionObserver((entries) => {
 
 desktop.addEventListener('change', () => applyView(store.get()));
 
+/* ---------- Open right now (the gold note) ---------- */
+function renderOpenNote() {
+  if (!dom.openNote) return;
+  const now = richmondNow();
+  const pts = heroPoints(RESOURCES);
+  const open = pts.filter((p) => walkInStatus(p.openHours, now).status === 'open').length;
+  const big = dom.openNote.querySelector('[data-open-count]');
+  const small = dom.openNote.querySelector('[data-open-when]');
+  const time = formatClock(now.time);
+  const day = getLang() === 'es' ? ({ Mon: 'lun', Tue: 'mar', Wed: 'mié', Thu: 'jue', Fri: 'vie', Sat: 'sáb', Sun: 'dom' })[now.weekday] : now.weekday;
+  if (big) big.textContent = open ? t('open.count', `${open} open right now`, { n: open }) : t('open.none', 'None open right now');
+  if (small) small.textContent = t('open.when', `Locations with a door you can walk up to, Richmond time (${day} ${time}), from each place’s listed hours`, { day, time, total: pts.length });
+  dom.openNote.dataset.anyOpen = open ? 'true' : 'false';
+}
+
+function renderHeroCaption() {
+  const el = $('[data-hero-map-count]');
+  if (!el) return;
+  const pts = heroPoints(RESOURCES);
+  const places = new Set(pts.map((p) => p.id)).size;
+  el.textContent = t('hero.mapCaption', `${pts.length} checked locations from ${places} places, placed by their real coordinates.`, { n: pts.length, places });
+}
+
+/* ---------- Language switch ---------- */
+function syncLangChrome() {
+  const es = getLang() === 'es';
+  applyStatic(document);
+  renderHeroCaption();
+  if (dom.langBtn) {
+    const label = dom.langBtn.querySelector('[data-lang-label]');
+    if (label) label.textContent = es ? 'English' : 'Español';
+    const short = dom.langBtn.querySelector('[data-lang-short]');
+    if (short) short.textContent = es ? 'EN' : 'ES';
+    dom.langBtn.setAttribute('lang', es ? 'en' : 'es');
+    dom.langBtn.setAttribute('aria-label', es ? 'View in English' : 'Ver en español');
+  }
+  if (dom.langNote) {
+    dom.langNote.hidden = !es;
+    dom.langNote.textContent = es ? t('find.langNote', '') : '';
+  }
+  $$('[data-reviewed]').forEach((el) => { el.textContent = formatDate(DATA_REVIEWED, { lang: getLang() }); el.setAttribute('datetime', DATA_REVIEWED); });
+}
+
+function switchLang(lang) {
+  setLang(lang, { storage, doc: document });
+  syncLangChrome();
+  initSelects();
+  renderRoute({ animate: false });
+  renderLimits();
+  renderOpenNote();
+  forceRerender();
+  lastAlertQuery = null;
+  store.set({ lang });
+  toast(lang === 'es' ? t('toast.lang', 'Interfaz en español') : 'Showing the site in English');
+}
+
+/* ---------- Urgent help on phones: a button that appears once the strip scrolls away ---------- */
+function initHelpSheet() {
+  if (!dom.helpFab || !dom.helpSheet || !dom.urgentBar) return;
+  dom.helpFab.hidden = false;
+  new IntersectionObserver(([e]) => dom.helpFab.classList.toggle('is-shown', !e.isIntersecting)).observe(dom.urgentBar);
+  dom.helpSheet.addEventListener('click', (e) => {
+    if (e.target === dom.helpSheet || e.target.closest('[data-close-help]')) dom.helpSheet.close();
+  });
+  dom.helpSheet.addEventListener('close', () => dom.helpFab.focus({ preventScroll: true }));
+}
+
 /* ---------- Boot ---------- */
-$$('[data-reviewed]').forEach((el) => { el.textContent = formatDate(DATA_REVIEWED); el.setAttribute('datetime', DATA_REVIEWED); });
+syncLangChrome();
 initSelects();
 renderRoute();
 renderLimits();
+renderOpenNote();
+setInterval(renderOpenNote, 60000);
+try { initHelpSheet(); } catch (err) { console.error(err); }
 try {
   renderHeroMap($('[data-hero-map]'), $('[data-hero-legend]'), $('[data-hero-map-count]'), RESOURCES, { reducedMotion: reducedMotion.matches });
+  renderHeroCaption();
   renderHeroFacts($('[data-hero-facts]'), RESOURCES, DATA_REVIEWED);
 } catch (err) {
   // The hero map is decoration on top of a working directory; never let it stop the page.

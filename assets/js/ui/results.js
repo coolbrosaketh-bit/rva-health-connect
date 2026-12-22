@@ -1,72 +1,100 @@
-/** Result list: cards, count and empty state. */
-import { esc, pluralize } from '../lib/format.js';
+/** Result list: flyer cards with tear-off tabs, count and empty state. */
+import { esc, telHref, smsHref, directionsUrl, fullAddress } from '../lib/format.js';
 import { isMappable } from '../lib/geo.js';
 import { CATEGORY_BY_ID } from '../data/taxonomy.js';
+import { t } from '../lib/i18n.js';
 import { icon } from './icons.js';
 import {
-  spineFor, categoryTags, costBadge, acceptsBadges, callButton, directionsButton,
-  websiteButton, whereLine, distanceLine, hoursLine, verifiedLine, primaryLocation, statusBadge, featureLine, eligibilityLine, firstStepLine,
+  categoryTags, costText, takesText, whereParts, distanceLine, hoursText, verifiedLine, primaryLocation, statusBadge, featureLine, catLabel,
 } from './render.js';
 
-function cardHTML(item, state) {
+function field(label, valueHtml, wide = false) {
+  if (!valueHtml) return '';
+  return `<div class="field${wide ? ' field--wide' : ''}"><dt>${esc(label)}</dt><dd>${valueHtml}</dd></div>`;
+}
+
+function tabsHTML(r, loc, mappable) {
+  const tabs = [];
+  if (r.phone) {
+    tabs.push(`<a class="tab tab--call" href="${telHref(r.phone)}" aria-label="${esc(t('card.call', 'Call'))} ${esc(r.name)}, ${esc(r.phone)}">${icon('phone', { size: 18 })}<span class="tab__label">${esc(t('card.call', 'Call'))}</span><span class="tab__sub nowrap">${esc(r.phone)}</span></a>`);
+  }
+  if (r.sms) {
+    tabs.push(`<a class="tab" href="${smsHref(r.sms)}">${icon('messages-square', { size: 18 })}<span class="tab__label">${esc(t('card.text', 'Text'))}</span><span class="tab__sub nowrap">${esc(r.sms)}</span></a>`);
+  }
+  if (mappable && loc?.street) {
+    tabs.push(`<a class="tab" href="${directionsUrl(loc)}" target="_blank" rel="noopener" aria-label="${esc(t('card.directions', 'Directions'))}: ${esc(fullAddress(loc))} (Google Maps)">${icon('navigation', { size: 18 })}<span class="tab__label">${esc(t('card.directions', 'Directions'))}</span></a>`);
+  } else if (r.website) {
+    const label = r.access === 'online' ? t('card.openWebsite', 'Open website') : t('card.website', 'Website');
+    tabs.push(`<a class="tab" href="${esc(r.website)}" target="_blank" rel="noopener">${icon('external-link', { size: 18 })}<span class="tab__label">${esc(label)}</span><span class="visually-hidden"> (opens in a new tab)</span></a>`);
+  }
+  tabs.push(`<button class="tab" type="button" data-open="${esc(r.id)}" aria-describedby="t-${esc(r.id)}">${icon('info', { size: 18 })}<span class="tab__label">${esc(t('card.details', 'Details'))}</span></button>`);
+  return `<div class="card__tabs" style="--tabs:${tabs.length}">${tabs.join('')}</div>`;
+}
+
+function cardHTML(item, state, index) {
   const r = item.resource;
   const saved = state.saved.has(r.id);
   const unconfirmed = r.verification.status === 'unconfirmed';
   const loc = item.nearest || primaryLocation(r);
   const mappable = isMappable(r);
-  const facts = [whereLine(r, item), distanceLine(item), hoursLine(r)].filter(Boolean).map((f) => `<li>${f}</li>`).join('')
-    + (r.phone || r.website ? `<li class="print-only">${icon('phone', { size: 16 })}<span>${[r.phone, r.website].filter(Boolean).map(esc).join('  ')}</span></li>` : '');
-
-  // Primary action: call. Secondary: directions for places, website for online services.
-  const secondary = mappable ? directionsButton(loc) : websiteButton(r.website, { label: r.access === 'online' ? 'Open website' : 'Website' });
-  const textBtn = r.sms ? `<a class="btn" href="sms:${esc(r.sms)}">${icon('messages-square', { size: 18 })}Text ${esc(r.sms)}</a>` : '';
+  const primary = CATEGORY_BY_ID[r.categories[0]];
+  const tapes = r.categories.map((c) => CATEGORY_BY_ID[c].color);
+  const where = whereParts(r, item);
+  const takes = takesText(r);
+  const who = (r.eligibility || [])[0];
+  const hours = hoursText(r);
+  const dist = distanceLine(item);
+  const saveLabel = saved ? t('card.unsave', `Remove ${r.name} from saved places`, { name: r.name }) : t('card.save', `Save ${r.name}`, { name: r.name });
 
   return `
-  <li class="card${unconfirmed ? ' is-unconfirmed' : ''}${state.selectedId === r.id ? ' is-selected' : ''}" data-id="${esc(r.id)}" style="--spine:${spineFor(r)}">
+  <li class="card${unconfirmed ? ' is-unconfirmed' : ''}${state.selectedId === r.id ? ' is-selected' : ''}" data-id="${esc(r.id)}" style="--c:${primary.color}; --i:${Math.min(index, 8)}">
+    <span class="card__tape" aria-hidden="true" style="background:${tapes.length > 1 ? `linear-gradient(90deg, ${tapes.map((c, i) => `${c} ${(i * 100) / tapes.length}% ${((i + 1) * 100) / tapes.length}%`).join(', ')})` : tapes[0]}"></span>
     <div class="card__top">
       <div class="card__heading">
-        <div class="card__cats">${categoryTags(r)}${statusBadge(r)}</div>
+        <p class="card__cats">${categoryTags(r)}</p>
         <h3 class="card__title" id="t-${esc(r.id)}"><a href="?r=${encodeURIComponent(r.id)}" data-open="${esc(r.id)}">${esc(r.name)}</a></h3>
         <p class="card__kind">${esc(r.kind)}${r.org ? `, ${esc(r.org)}` : ''}</p>
       </div>
-      <button class="icon-btn" type="button" data-save="${esc(r.id)}" aria-pressed="${saved}" aria-label="${saved ? 'Remove' : 'Save'} ${esc(r.name)}${saved ? ' from saved places' : ''}">
-        ${icon(saved ? 'bookmark-check' : 'bookmark', { size: 20 })}
+      <button class="icon-btn pin-btn" type="button" data-save="${esc(r.id)}" aria-pressed="${saved}" aria-label="${esc(saveLabel)}">
+        ${icon('pin', { size: 20 })}
       </button>
     </div>
+    ${statusBadge(r) ? `<p class="card__stickers">${statusBadge(r)}</p>` : ''}
     ${r.alert ? `<p class="card__alert">${icon('triangle-alert', { size: 18 })}<span>${esc(r.alert)}</span></p>` : ''}
-    <div class="badges">${costBadge(r)}${acceptsBadges(r)}</div>
-    <ul class="facts">${facts}</ul>
+    <dl class="card__fields">
+      ${field(t('card.cost', 'Cost'), `<strong>${esc(costText(r))}</strong>`)}
+      ${field(t('card.takes', 'Takes'), takes.length ? esc(takes.join(' · ')) : `<span class="muted">${esc(t('card.takesUnknown', 'Ask when you call'))}</span>`)}
+      ${field(t('card.who', 'Who can go'), who ? esc(who) : '', true)}
+      ${field(t('card.where', 'Where'), `${where.html}${dist ? `<span class="card__dist">${dist}</span>` : ''}`, true)}
+      ${field(t('card.hours', 'Hours'), hours ? esc(hours) : '', true)}
+    </dl>
     ${featureLine(r)}
-    <div class="card__lines">${eligibilityLine(r)}${firstStepLine(r)}</div>
-    <div class="card__actions">
-      ${callButton(r.phone)}
-      ${textBtn}
-      ${secondary}
-      ${mappable ? `<button class="btn btn--quiet" type="button" data-locate="${esc(r.id)}">${icon('map', { size: 18 })}Show on map</button>` : ''}
-      <button class="btn btn--quiet" type="button" data-open="${esc(r.id)}" aria-describedby="t-${esc(r.id)}">${icon('info', { size: 18 })}Details</button>
-    </div>
-    <div class="card__foot">${verifiedLine(r)}</div>
+    ${tabsHTML(r, loc, mappable)}
+    <div class="card__foot">${verifiedLine(r)}${mappable ? `<button class="link-btn" type="button" data-locate="${esc(r.id)}">${icon('map', { size: 16 })}${esc(t('card.onMap', 'Show on map'))}</button>` : ''}</div>
+    ${r.phone || r.website ? `<p class="print-only">${[r.phone, r.website].filter(Boolean).map(esc).join('  ')}</p>` : ''}
   </li>`;
 }
 
 function emptyHTML(state) {
   const bits = [];
   if (state.query.trim()) bits.push(`“${esc(state.query.trim())}”`);
-  if (state.categories.size) bits.push([...state.categories].map((c) => CATEGORY_BY_ID[c].label).join(' or '));
-  const what = bits.length ? ` for ${bits.join(' in ')}` : '';
+  if (state.categories.size) bits.push([...state.categories].map((c) => esc(catLabel(c))).join(' / '));
+  const what = bits.length ? ` (${bits.join(', ')})` : '';
   if (state.savedOnly) {
     return `<div class="empty">
-      <h3>No saved places yet</h3>
-      <p>Tap the bookmark on any place to keep it here. Saved places stay on this device only.</p>
-      <div class="empty__actions"><button class="btn btn--primary" type="button" data-action="show-all">Show all places</button></div>
+      <h3>${esc(t('empty.savedTitle', 'No saved places yet'))}</h3>
+      <p>${esc(t('empty.savedText', 'Tap the pin on any place to keep it here. Saved places stay on this device only.'))}</p>
+      <div class="empty__actions"><button class="btn btn--primary" type="button" data-action="show-all">${esc(t('empty.showAll', 'Show all places'))}</button></div>
     </div>`;
   }
+  const canDescribe = state.query.trim().length > 0;
   return `<div class="empty">
-    <h3>No places match${what}</h3>
-    <p>Try a shorter search like “dentist” or “therapy”, or remove a filter. 211 Virginia can search hundreds more services for you: call on weekdays from 9 a.m. to 5 p.m., or use its online search any time.</p>
+    <h3>${t('empty.title', `No places match${what}`, { what })}</h3>
+    <p>${esc(t('empty.text', 'Try a shorter search like “dentist” or “therapy”, or remove a filter. 211 Virginia can search hundreds more services for you: call on weekdays from 9 a.m. to 5 p.m., or use its online search any time.'))}</p>
     <div class="empty__actions">
-      <button class="btn btn--primary" type="button" data-action="reset-filters">Clear search and filters</button>
-      <a class="btn" href="tel:211">${icon('phone', { size: 18 })}Dial 211</a>
+      ${canDescribe ? `<button class="btn btn--primary" type="button" data-action="describe-query">${icon('pen-line', { size: 18 })}${esc(t('empty.describe', 'Describe it in your own words'))}</button>` : ''}
+      <button class="btn${canDescribe ? '' : ' btn--primary'}" type="button" data-action="reset-filters">${esc(t('empty.clear', 'Clear search and filters'))}</button>
+      <a class="btn" href="tel:211">${icon('phone', { size: 18 })}${esc(t('empty.dial', 'Dial 211'))}</a>
     </div>
   </div>`;
 }
@@ -79,10 +107,11 @@ export function renderResults({ list, empty, count }, items, state, total) {
     items.map((i) => `${i.resource.id}:${i.distance?.toFixed(2) ?? ''}`),
     [...state.saved].sort(),
     state.savedOnly,
+    state.lang || 'en',
   ]);
   if (key !== lastKey) {
     lastKey = key;
-    list.innerHTML = items.map((i) => cardHTML(i, state)).join('');
+    list.innerHTML = items.map((i, n) => cardHTML(i, state, n)).join('');
     list.classList.remove('is-entering');
     void list.offsetWidth; // restart the entrance
     list.classList.add('is-entering');
@@ -95,8 +124,8 @@ export function renderResults({ list, empty, count }, items, state, total) {
     }
   }
   count.textContent = items.length === total
-    ? `Showing all ${pluralize(total, 'place')}`
-    : `Showing ${items.length} of ${pluralize(total, 'place')}`;
+    ? t('count.all', `Showing all ${total} places`, { n: total })
+    : t('count.some', `Showing ${items.length} of ${total} places`, { n: items.length, total });
 }
 
 /** Update only the selected highlight (no full re-render, so focus is kept). */

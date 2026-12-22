@@ -6,7 +6,7 @@
   <title>RVA Health Connect — Free and low-cost health care in Richmond, VA</title>
   <meta name="description" content="Find free and low-cost clinics, dental care, mental health support, prescription help, food and Medicaid in Richmond, Virginia. Every listing is checked against official sources.">
   <link rel="canonical" href="https://coolbrosaketh-bit.github.io/rva-health-connect/">
-  <meta name="theme-color" content="#0c2920">
+  <meta name="theme-color" content="#0f3a2c">
   <meta name="color-scheme" content="light">
 
   <meta property="og:type" content="website">
@@ -25,7 +25,7 @@
   <link rel="manifest" href="site.webmanifest">
 
   <link rel="preload" href="assets/fonts/ahn-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
@@ -42,7 +42,7 @@
     "name": "RVA Health Connect",
     "url": "https://coolbrosaketh-bit.github.io/rva-health-connect/",
     "description": "A verified directory of free and low-cost health care in Richmond, Virginia.",
-    "inLanguage": "en-US",
+    "inLanguage": ["en-US", "es-US"],
     "potentialAction": {
       "@type": "SearchAction",
       "target": "https://coolbrosaketh-bit.github.io/rva-health-connect/?q={search_term_string}",
@@ -52,132 +52,194 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#find">Skip to the list of places</a>
+  <a class="skip-link" href="#find" data-i18n="skip">Skip to the list of places</a>
 
   <aside class="offline-banner" aria-label="Connection" hidden data-offline-banner></aside>
-  <aside class="urgent-bar" aria-label="Urgent help">
-    <div class="wrap urgent-bar__inner">
-      <p class="urgent-bar__item urgent-bar__item--sos">
-        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.929 4.929.707.707"/><path d="M12 12v6"/></svg>
-        <span><span class="long">Medical emergency?</span><span class="short">Emergency</span> <a href="tel:911"><span class="long">Call </span>911</a></span>
-      </p>
-      <p class="urgent-bar__item">
-        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21h3a2 2 0 0 0 2-2v-3"/><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
-        <span><span class="long">Mental health crisis?</span><span class="short">Crisis</span> <a href="tel:988"><span class="long">Call or text </span>988</a></span>
-      </p>
-      <p class="urgent-bar__item">
-        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
-        <span><span class="long">Not sure where to go?</span><span class="short">Help</span> <a href="tel:211"><span class="long">Dial </span>211</a><span class="long">, free (people answer weekdays 9 to 5)</span></span>
-      </p>
-    </div>
+  <aside class="urgent-bar" aria-label="Urgent help" data-i18n-attr="aria-label=urgent.label" data-urgent-bar>
+    <ul class="urgent-bar__list">
+      <li><a class="urgent-bar__link urgent-bar__link--sos" href="tel:911"><b class="urgent-bar__num">911</b><span class="urgent-bar__what"><span class="long" data-i18n="urgent.911.long">Medical emergency</span><span class="short" data-i18n="urgent.911.short">Emergency</span></span></a></li>
+      <li><a class="urgent-bar__link" href="tel:988"><b class="urgent-bar__num">988</b><span class="urgent-bar__what"><span class="long" data-i18n="urgent.988.long">Mental health crisis: call or text</span><span class="short" data-i18n="urgent.988.short">Crisis</span></span></a></li>
+      <li><a class="urgent-bar__link" href="tel:211"><b class="urgent-bar__num">211</b><span class="urgent-bar__what"><span class="long" data-i18n="urgent.211.long">Not sure where to go? Free, weekdays 9 to 5</span><span class="short" data-i18n="urgent.211.short">Weekdays 9–5</span></span></a></li>
+    </ul>
   </aside>
 
   <header class="site-header">
     <div class="wrap site-header__inner">
       <a class="brand" href="./">
-        <svg class="brand__mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#123F31"/><path d="M21.5 18h3" stroke="#7FD6C2" stroke-width="4" stroke-linecap="round"/><path d="M14 10.5v15M6.5 18h15" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.25" cy="18" r="3.4" fill="#123F31" stroke="#7FD6C2" stroke-width="2.6"/></svg>
+        <svg class="brand__mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#fdfdf9"/><path d="M21.5 18h3" stroke="#0f6f66" stroke-width="4" stroke-linecap="round"/><path d="M14 10.5v15M6.5 18h15" stroke="#0f3a2c" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.25" cy="18" r="3.4" fill="#fdfdf9" stroke="#0f6f66" stroke-width="2.6"/></svg>
         <span class="brand__name">RVA Health <span>Connect</span></span>
       </a>
-      <nav aria-label="Main">
-        <button class="btn btn--quiet nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle aria-label="Menu">
+      <nav aria-label="Main" data-i18n-attr="aria-label=nav.label">
+        <button class="btn btn--quiet nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle aria-label="Menu" data-i18n-attr="aria-label=nav.menu">
           <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-          <span class="nav-toggle__text">Menu</span>
+          <span class="nav-toggle__text" data-i18n="nav.menu">Menu</span>
         </button>
         <ul class="site-nav" id="site-nav">
-          <li><a href="#ask">Get matched</a></li>
-          <li><a href="#find">Find care</a></li>
-          <li><a href="#coverage">Get coverage</a></li>
-          <li><a href="#before">Before you go</a></li>
-          <li><a href="#urgent">Urgent help</a></li>
+          <li><a href="#find" data-i18n="nav.find">Find care</a></li>
+          <li><a href="#ask" data-i18n="nav.ask">Describe your situation</a></li>
+          <li><a href="#coverage" data-i18n="nav.coverage">Get coverage</a></li>
+          <li><a href="#urgent" data-i18n="nav.urgent">Urgent help</a></li>
+          <li class="site-nav__extra"><a href="about/" data-i18n="nav.about">About</a></li>
         </ul>
       </nav>
       <div class="header-actions">
+        <button class="btn btn--quiet lang-btn" type="button" data-action="toggle-lang" lang="es" aria-label="Ver en español">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          <span class="btn__text" data-lang-label>Español</span><span class="lang-btn__short" aria-hidden="true" data-lang-short>ES</span>
+        </button>
         <button class="btn btn--quiet" type="button" data-action="show-saved" aria-pressed="false">
-          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg>
-          <span class="btn__text">Saved</span>
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+          <span class="btn__text" data-i18n="header.saved">Saved</span>
           <span class="saved-count" data-saved-count></span>
         </button>
         <button class="btn btn--quiet palette-btn" type="button" data-action="open-palette" aria-keyshortcuts="Control+K Meta+K">
           <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
-          <span class="btn__text">Search</span><kbd class="palette-btn__kbd" aria-hidden="true">⌘K</kbd>
+          <span class="btn__text" data-i18n="header.search">Search</span><kbd class="palette-btn__kbd" aria-hidden="true">⌘K</kbd>
         </button>
-        <button class="btn btn--primary btn--guide" type="button" data-action="open-guide">Help me choose</button>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__glow" aria-hidden="true"></div>
-      <div class="wrap hero__grid">
-        <div class="hero__copy">
-          <h1 class="hero__title" id="hero-title">Free and low&#8209;cost health care in Richmond.</h1>
-          <p class="hero__lede">Clinics, dental care, mental health support, prescriptions and food help for people with little or no insurance — with the phone number, directions and rules for each place.</p>
-          <form class="hero-search" role="search" aria-label="Search for care" data-hero-search>
-            <label class="hero-search__label" for="hero-q">Search by what you need, a clinic name or a ZIP code</label>
+    <section class="board hero" aria-labelledby="hero-title">
+      <div class="wrap board__grid">
+        <div class="flyer flyer--main" data-route>
+          <span class="pin pin--teal" aria-hidden="true"></span>
+          <h1 class="hero__title" id="hero-title" data-i18n="hero.title">Free and low&#8209;cost health care in Richmond.</h1>
+          <p class="hero__lede" data-i18n="hero.lede">Care shouldn’t depend on what you can pay. Every place here was checked against its own website, with the number to call and who can go.</p>
+          <form class="hero-search" role="search" aria-label="Search for care" data-hero-search data-i18n-attr="aria-label=hero.searchAria">
+            <label class="hero-search__label" for="hero-q" data-i18n="hero.searchLabel">What do you need?</label>
             <div class="hero-search__field">
               <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
-              <input id="hero-q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Try “dentist”, “therapy” or 23224" data-query-input>
-              <button class="btn btn--primary btn--lg" type="submit">Search</button>
+              <input id="hero-q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="dentist, fiebre or 23224" data-query-input aria-describedby="hero-hint" data-i18n-attr="placeholder=hero.placeholder">
+              <button class="btn btn--primary" type="submit" data-i18n="hero.submit">Find care</button>
             </div>
+            <p class="hero-search__hint" id="hero-hint" data-i18n="hero.hint">A need, a clinic, a ZIP code, or a whole sentence. English or Spanish.</p>
           </form>
-          <a class="hero-ask" href="#ask">
-            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg>
-            Not sure what to search? Describe your situation
+          <div class="tabs">
+            <p class="tabs__label" id="route-title" data-i18n="hero.tabs">Or pull a tab for the kind of help you need</p>
+            <ul class="tabs__list" data-route-stops aria-labelledby="route-title"></ul>
+          </div>
+        </div>
+
+        <div class="notes">
+          <div class="note note--gold note--open" data-open-note>
+            <span class="tape" aria-hidden="true"></span>
+            <p class="note__big" data-open-count>Open now</p>
+            <p class="note__small" data-open-when>Richmond time, from each place’s listed hours</p>
+          </div>
+          <figure class="note note--map hero-map" aria-labelledby="hero-map-caption">
+            <span class="pin pin--gold" aria-hidden="true"></span>
+            <div class="hero-map__plot" data-hero-map aria-hidden="true">
+              <div class="hero-map__scale" data-hero-scale aria-hidden="true"><span></span>1 mile</div>
+            </div>
+            <figcaption class="hero-map__caption" id="hero-map-caption">
+              <span data-hero-map-count>Every pin is a checked location from this directory.</span>
+              <a class="note__link" href="?view=map#find" data-i18n="hero.mapLink">Open the full map</a>
+            </figcaption>
+            <ul class="hero-map__legend" data-hero-legend aria-label="Map key"></ul>
+          </figure>
+          <a class="note note--mint note--ask" href="#ask">
+            <span class="tape" aria-hidden="true"></span>
+            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg>
+            <span class="note__big" data-i18n="hero.askNoteTitle">Not sure what to search?</span>
+            <span class="note__small" data-i18n="hero.askNoteText">Describe your situation in your own words, in English or Spanish.</span>
           </a>
         </div>
-
-        <figure class="hero-map is-bleed" aria-labelledby="hero-map-caption">
-          <div class="hero-map__plot" data-hero-map>
-            <div class="hero-map__scale" data-hero-scale aria-hidden="true"><span></span>1 mile</div>
-          </div>
-          <figcaption class="hero-map__caption" id="hero-map-caption">
-            <span data-hero-map-count>Every pin is a checked location from this directory.</span> Select one to see how to get started there.
-          </figcaption>
-          <ul class="hero-map__legend" data-hero-legend aria-label="Map key"></ul>
-        </figure>
-      </div>
-
-      <div class="wrap">
-        <dl class="hero-facts" data-hero-facts></dl>
       </div>
     </section>
 
-    <section class="choose" aria-labelledby="route-title">
-      <div class="wrap">
-          <div class="route" data-route role="group" aria-labelledby="route-title">
-          <div class="route__head">
-            <h2 class="route__title" id="route-title">What do you need help with?</h2>
-            <button class="route__unsure" type="button" data-action="open-guide">
-              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
-              Not sure? Answer two quick questions
+    <section class="finder" id="find" aria-labelledby="find-title">
+      <div class="wrap finder__head">
+        <h2 id="find-title" tabindex="-1" data-i18n="find.title">Find care</h2>
+        <p class="finder__count" data-count aria-live="polite" aria-atomic="true"></p>
+      </div>
+
+      <div class="toolbar" data-toolbar>
+        <div class="wrap toolbar__inner">
+          <div class="toolbar__row">
+            <div class="search-field" role="search" aria-label="Search results" data-i18n-attr="aria-label=find.searchAria">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+              <label class="visually-hidden" for="q" data-i18n="find.searchLabel">Search places</label>
+              <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Search by need, name or ZIP" data-query-input data-i18n-attr="placeholder=find.placeholder">
+              <button class="search-field__clear" type="button" data-action="clear-query" aria-label="Clear search" data-i18n-attr="aria-label=find.clear" hidden>
+                <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+            <button class="btn filters-toggle" type="button" aria-expanded="false" aria-controls="controls" data-filters-toggle>
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 5H3M12 19H3M14 3v4M16 17v4M21 12h-9M21 19h-5M21 5h-7M8 10v4M8 12H3"/></svg>
+              <span class="btn__text" data-i18n="find.filters">Filters</span>
+              <span class="badge-dot" data-filters-dot hidden></span>
             </button>
+            <div class="segmented view-switch" role="group" aria-label="Show results as" data-i18n-attr="aria-label=find.viewAria">
+              <button type="button" data-view="list" aria-pressed="true" aria-label="List view" data-i18n-attr="aria-label=find.listAria">
+                <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13"/></svg>
+                <span class="btn__text" data-i18n="find.list">List</span>
+              </button>
+              <button type="button" data-view="map" aria-pressed="false" aria-label="Map view" data-i18n-attr="aria-label=find.mapAria">
+                <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15M9 3.236v15"/></svg>
+                <span class="btn__text" data-i18n="find.map">Map</span>
+              </button>
+            </div>
           </div>
-          <ul class="route__stops" data-route-stops></ul>
+          <div class="controls" id="controls" data-controls>
+            <label class="control">
+              <span class="control__label" data-i18n="find.cost">Cost</span>
+              <select data-filter="cost"></select>
+            </label>
+            <label class="control">
+              <span class="control__label" data-i18n="find.insurance">Your insurance</span>
+              <select data-filter="insurance"></select>
+            </label>
+            <label class="control control--sort">
+              <span class="control__label" data-i18n="find.sort">Sort</span>
+              <select data-filter="sort"></select>
+            </label>
+          </div>
+          <div class="chips" role="group" aria-label="Type of help" data-chips data-i18n-attr="aria-label=find.chipsAria"></div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="query-alert" role="alert" data-query-alert hidden></div>
+        <div class="active-filters" data-active-filters></div>
+        <p class="lang-note" data-lang-note hidden></p>
+      </div>
+
+      <div class="wrap finder__body" data-finder-body data-view="list">
+        <div class="results" id="results">
+          <ul class="results__list" data-results-list aria-label="Places" data-i18n-attr="aria-label=find.listLabel"></ul>
+          <div data-empty hidden></div>
+        </div>
+
+        <div class="map-panel" data-map-panel>
+          <div class="map-frame">
+            <div class="map" id="map" data-map aria-label="Map of places. Every place on the map is also in the list." data-i18n-attr="aria-label=find.mapLabel"></div>
+            <div class="map-status" data-map-status>
+              <div class="map-status__box">
+                <span class="spinner" aria-hidden="true"></span>
+                <p data-i18n="find.mapLoading">Loading map…</p>
+              </div>
+            </div>
+          </div>
+          <ul class="map-legend" data-map-legend aria-label="Map legend"></ul>
+          <p class="map-note" data-map-note></p>
         </div>
       </div>
     </section>
 
-    <section class="ask" id="ask" aria-labelledby="ask-title">
+    <section class="board ask" id="ask" aria-labelledby="ask-title">
       <div class="wrap ask__grid">
-        <div class="ask__intro">
-          <p class="ask__eyebrow"><span class="ask__beta">Beta</span> Navigator</p>
-          <h2 class="ask__title" id="ask-title">Describe what you need, in your own words.</h2>
-          <p class="ask__lede">Write it the way you’d say it, in English or Spanish. <span lang="es">Puede escribir en español.</span> You’ll get verified places that fit, and the reason each one fits.</p>
-          <ul class="ask__facts">
-            <li><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>What you type stays on your device. Nothing is sent or saved.</span></li>
-            <li><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Only verified listings. Anything we haven’t confirmed is labeled “not verified.”</span></li>
-            <li><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16l4-6 4 4 5-7"/></svg><span>Tested on 390 made-up situations, including emergencies it still misses. <a href="lab/">See the results</a></span></li>
-          </ul>
-        </div>
-
-        <div class="ask__panel">
+        <div class="sheet ask__sheet">
+          <span class="pin pin--gold" aria-hidden="true"></span>
+          <h2 class="ask__title" id="ask-title" data-i18n="ask.title">Describe your situation</h2>
+          <p class="ask__lede"><span data-i18n="ask.lede">Write it the way you’d say it. You’ll get checked places that fit, and why each one fits.</span> <span lang="es" class="ask__es">Puede escribir en español.</span></p>
           <form class="ask__form" data-ask-form>
-            <label class="ask__label" for="ask-text">What’s going on, and what kind of help do you need?</label>
-            <textarea id="ask-text" rows="3" maxlength="600" autocomplete="off" spellcheck="true" placeholder="Example: No insurance, my son has a fever, we live in Southside and take the bus"></textarea>
+            <label class="ask__label" for="ask-text" data-i18n="ask.label">What’s going on, and what kind of help do you need?</label>
+            <textarea id="ask-text" rows="3" maxlength="600" autocomplete="off" spellcheck="true" placeholder="Example: No insurance, my son has a fever, we live in Southside and take the bus" data-i18n-attr="placeholder=ask.placeholder"></textarea>
             <div class="ask__submit-row">
-              <button class="btn btn--primary btn--lg" type="submit">Find matches</button>
-              <span class="ask__hint">Or try one of these:</span>
+              <button class="btn btn--primary btn--lg" type="submit" data-i18n="ask.submit">Find matches</button>
+              <span class="ask__hint" data-i18n="ask.hint">Or try one of these:</span>
             </div>
             <ul class="ask__examples" data-ask-examples></ul>
           </form>
@@ -190,293 +252,135 @@
 
           <div class="ask__output" data-ask-output aria-live="polite" hidden></div>
         </div>
+
+        <div class="ask__side">
+          <p class="note note--mint ask__note">
+            <span class="tape" aria-hidden="true"></span>
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span data-i18n="ask.private">What you type stays on this device. Nothing is sent or saved.</span>
+          </p>
+          <p class="note note--teal ask__note">
+            <span class="tape" aria-hidden="true"></span>
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span data-i18n="ask.verified">Only checked listings. Anything not confirmed is labeled “not verified.”</span>
+          </p>
+          <p class="ask__lab"><span data-i18n="ask.beta">A beta tool, tested on 390 made-up situations. It still misses some emergencies.</span> <a href="lab/" data-i18n="ask.labLink">See the test results</a></p>
+        </div>
       </div>
     </section>
 
-    <section class="finder" id="find" aria-labelledby="find-title">
-      <div class="wrap finder__head">
-        <h2 id="find-title" tabindex="-1">Find care</h2>
-        <p class="finder__count" data-count aria-live="polite" aria-atomic="true"></p>
-      </div>
-
-      <div class="toolbar" data-toolbar>
-        <div class="wrap toolbar__inner">
-          <div class="toolbar__row">
-            <div class="search-field" role="search" aria-label="Search results">
-              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
-              <label class="visually-hidden" for="q">Search places</label>
-              <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Search by need, name or ZIP" data-query-input>
-              <button class="search-field__clear" type="button" data-action="clear-query" aria-label="Clear search" hidden>
-                <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-              </button>
-            </div>
-            <button class="btn filters-toggle" type="button" aria-expanded="false" aria-controls="controls" data-filters-toggle>
-              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 5H3M12 19H3M14 3v4M16 17v4M21 12h-9M21 19h-5M21 5h-7M8 10v4M8 12H3"/></svg>
-              <span class="btn__text">Filters</span>
-              <span class="badge-dot" data-filters-dot hidden></span>
-            </button>
-            <div class="segmented view-switch" role="group" aria-label="Show results as">
-              <button type="button" data-view="list" aria-pressed="true" aria-label="List view">
-                <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13"/></svg>
-                <span class="btn__text">List</span>
-              </button>
-              <button type="button" data-view="map" aria-pressed="false" aria-label="Map view">
-                <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15M9 3.236v15"/></svg>
-                <span class="btn__text">Map</span>
-              </button>
-            </div>
-          </div>
-          <div class="controls" id="controls" data-controls>
-            <label class="control">
-              <span class="control__label">Cost</span>
-              <select data-filter="cost"></select>
-            </label>
-            <label class="control">
-              <span class="control__label">Your insurance</span>
-              <select data-filter="insurance"></select>
-            </label>
-            <label class="control control--sort">
-              <span class="control__label">Sort</span>
-              <select data-filter="sort"></select>
-            </label>
-          </div>
-          <div class="chips" role="group" aria-label="Type of help" data-chips></div>
-        </div>
-      </div>
-
+    <section class="board call211" aria-labelledby="call211-title">
       <div class="wrap">
-        <div class="active-filters" data-active-filters></div>
-      </div>
-
-      <div class="wrap finder__body" data-finder-body data-view="list">
-        <div class="results" id="results">
-          <ul class="results__list" data-results-list aria-label="Places"></ul>
-          <div data-empty hidden></div>
-        </div>
-
-        <div class="map-panel" data-map-panel>
-          <div class="map-frame">
-            <div class="map" id="map" data-map aria-label="Map of places. Every place on the map is also in the list."></div>
-            <div class="map-status" data-map-status>
-              <div class="map-status__box">
-                <span class="spinner" aria-hidden="true"></span>
-                <p>Loading map…</p>
-              </div>
-            </div>
+        <div class="note note--gold call211__inner">
+          <span class="pin pin--teal" aria-hidden="true"></span>
+          <div class="call211__copy">
+            <h2 class="call211__title" id="call211-title" data-i18n-html="call211.title">Not sure where to start? Dial <span class="num">211</span>.</h2>
+            <p data-i18n-html="call211.text">211 Virginia is free and confidential. Specialists answer calls, texts and chats <strong>Monday to Friday, 9 a.m. to 5 p.m.</strong>, and can point you to housing, food, health care and other help beyond this list. Its online search works at any hour.</p>
           </div>
-          <ul class="map-legend" data-map-legend aria-label="Map legend"></ul>
-          <p class="map-note" data-map-note></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="call211" aria-labelledby="call211-title">
-      <div class="wrap call211__inner">
-        <p class="call211__number" aria-hidden="true">211</p>
-        <div class="call211__copy">
-          <h2 class="call211__title" id="call211-title">Not sure where to start? Dial <span class="num">211</span>.</h2>
-          <p>211 Virginia is free and confidential. Specialists answer calls, texts and chats <strong>Monday to Friday, 9 a.m. to 5 p.m.</strong>, and can point you to housing, food, health care and other help beyond this list. Its online search works at any hour.</p>
-        </div>
-        <div class="call211__actions">
-          <a class="btn call211__btn" href="tel:211"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>Call 211</a>
-          <a class="call211__link" href="https://www.211virginia.org/" target="_blank" rel="noopener">Search 211 Virginia online</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="week" id="week" aria-labelledby="week-title">
-      <div class="wrap week__grid">
-        <div class="week__intro">
-          <p class="week__kicker">The week, hour by hour</p>
-          <h2 class="week__title" id="week-title">Care keeps office hours. Life doesn’t.</h2>
-          <p class="week__lede" data-week-lede>Each square counts the checked locations open at that hour, from the hours they list.</p>
-          <p class="week__note">Counted from each place’s listed hours at half past the hour. Holidays and closures aren’t shown, so call ahead. <span data-week-unlisted></span></p>
-          <p class="week__note">Any hour: call or text <a href="tel:988">988</a> in a mental health crisis, or call <a href="tel:911">911</a> in an emergency.</p>
-        </div>
-        <div class="week__chart" data-week></div>
-      </div>
-    </section>
-
-    <section class="barriers" id="barriers" aria-labelledby="barriers-title">
-      <div class="wrap barriers__grid">
-        <div class="barriers__intro">
-          <h2 class="barriers__title" id="barriers-title">Five things that keep people from care.</h2>
-          <p class="barriers__lede">Most people who skip care aren’t choosing to. Something is in the way. Here is what this directory does about each one.</p>
-        </div>
-        <ol class="barriers__list">
-            <li class="barrier" style="--c:#1D7A4E">
-              <span class="barrier__node" aria-hidden="true"></span>
-              <h3 class="barrier__name">Cost</h3>
-              <div class="barrier__fix">
-                <p>Every place here is free, sliding-scale or reduced-cost, and each listing says which in plain words.</p>
-                <a class="barrier__link" href="?cost=free#find">Show free places</a>
-              </div>
-            </li>
-            <li class="barrier" style="--c:#3B5670">
-              <span class="barrier__node" aria-hidden="true"></span>
-              <h3 class="barrier__name">Insurance</h3>
-              <div class="barrier__fix">
-                <p>Say whether you have none, Medicaid or private insurance, and places that won’t see you drop out of the list.</p>
-                <a class="barrier__link" href="?ins=uninsured#find">Places for people without insurance</a>
-              </div>
-            </li>
-            <li class="barrier" style="--c:#A35C00">
-              <span class="barrier__node" aria-hidden="true"></span>
-              <h3 class="barrier__name">Getting there</h3>
-              <div class="barrier__fix">
-                <p>A real map, “near me” sorting that never leaves your phone, bus notes on listings, and which clinics give patients rides.</p>
-                <a class="barrier__link" href="?view=map#find">Open the map</a>
-              </div>
-            </li>
-            <li class="barrier" style="--c:#6247AA">
-              <span class="barrier__node" aria-hidden="true"></span>
-              <h3 class="barrier__name">Language</h3>
-              <div class="barrier__fix">
-                <p>Describe what you need in Spanish and get answers in Spanish. Listings say when interpreters are offered.</p>
-                <a class="barrier__link" href="#ask" lang="es">Escribir en español</a>
-              </div>
-            </li>
-            <li class="barrier" style="--c:#1F5FA8">
-              <span class="barrier__node" aria-hidden="true"></span>
-              <h3 class="barrier__name">Knowing where to start</h3>
-              <div class="barrier__fix">
-                <p>Describe your situation in your own words, or answer two quick questions. Or call 211, where a person answers on weekdays.</p>
-                <a class="barrier__link" href="#ask">Describe your situation</a>
-              </div>
-            </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="verify" id="verify" aria-labelledby="verify-title">
-      <div class="wrap verify__grid">
-        <div class="verify__statement">
-          <h2 class="verify__title" id="verify-title">A wrong phone number is a closed door.</h2>
-          <p class="verify__lede">Someone without insurance may get one free afternoon to make calls. If the number is dead or the clinic stopped taking new patients, that afternoon is gone. So every listing is checked against official sources before it goes up, and it says when.</p>
-        </div>
-        <ul class="verify__list">
-          <li>
-            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>
-            <h3>Checked at the source</h3>
-            <p>Phone numbers, addresses and who-can-go rules are compared with each organization’s own site, a government directory or 211 Virginia.</p>
-          </li>
-          <li>
-            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></svg>
-            <h3>Dated and linked</h3>
-            <p>Every listing shows the day it was last checked and links to the pages it was checked against. This update: <time datetime="2026-12-17" data-reviewed>December 17, 2026</time>.</p>
-          </li>
-          <li>
-            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-            <h3>Honest when unsure</h3>
-            <p>If we can’t confirm a place is still open, it’s labeled and kept off the map, so nobody is sent to a door that won’t open.</p>
-          </li>
-          <li>
-            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-            <h3>Nothing to sign up for</h3>
-            <p>No ads, accounts or tracking. Places you save stay on your device, and your location never leaves it.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section coverage-band" id="coverage" aria-labelledby="coverage-title">
-      <div class="wrap coverage">
-        <div>
-          <h2 class="section__title" id="coverage-title">You may qualify for health coverage at no cost.</h2>
-          <p class="section__lede">Virginia Medicaid covers adults 19 to 64 with income under 138% of the federal poverty level. Children and pregnant people can qualify with higher incomes through Medicaid or FAMIS. Applying is free.</p>
-          <div class="coverage__actions">
-            <a class="btn btn--primary btn--lg" href="https://commonhelp.virginia.gov/" target="_blank" rel="noopener">Apply online at CommonHelp</a>
-            <a class="btn btn--lg" href="tel:+18552428282">Call Cover Virginia: 1-855-242-8282</a>
+          <div class="call211__actions">
+            <a class="btn call211__btn" href="tel:211"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg><span data-i18n="call211.call">Call 211</span></a>
+            <a class="call211__link" href="https://www.211virginia.org/" target="_blank" rel="noopener" data-i18n="call211.online">Search 211 Virginia online</a>
           </div>
-          <p class="coverage__check"><a href="benefits/">Check what you may qualify for in three minutes: Medicaid, SNAP, WIC, and help with a hospital bill.</a> Private: nothing you type leaves your device.</p>
-          <ul class="coverage__notes">
-            <li>Cover Virginia answers calls Monday to Friday, 8 a.m. to 7 p.m. (TTY: 1-888-221-1590). You can also apply through your local Department of Social Services.</li>
-            <li>A decision can take up to 45 days. Health Brigade and CrossOver can help their patients apply.</li>
-            <li>Starting January 2027, adults covered through Medicaid Expansion will have work and community engagement requirements. They don’t apply to children, pregnant and postpartum people, or adults with a disability.</li>
-          </ul>
         </div>
-        <div class="limits" data-limits></div>
       </div>
     </section>
 
-    <section class="section section--rule" id="before" aria-labelledby="before-title">
+    <section class="board coverage-band" id="coverage" aria-labelledby="coverage-title">
       <div class="wrap">
-        <h2 class="section__title" id="before-title">Before your first visit</h2>
-        <p class="section__lede">Most free clinics need you to register before you can be seen. These steps save a wasted trip.</p>
-        <div class="prep">
-          <ol class="steps">
-            <li>
-              <div>
-                <h3>Call first</h3>
-                <p>Hours, rules and openings change. Ask if they’re taking new patients and how to register. Many clinics need a registration or screening appointment before your first visit.</p>
-              </div>
-            </li>
-            <li>
-              <div>
-                <h3>Ask who they serve</h3>
-                <p>Some places are only for people without insurance, or below a set income. Others take Medicaid and private insurance too. The listings here show what each place told the public.</p>
-              </div>
-            </li>
-            <li>
-              <div>
-                <h3>Gather your papers</h3>
-                <p>Bring what the clinic asks for — usually an ID and proof of income. Don’t let a missing document stop you from calling; ask what they can accept instead.</p>
-              </div>
-            </li>
-            <li>
-              <div>
-                <h3>Plan your trip</h3>
-                <p>Use the Directions button on any listing. Several clinics are on GRTC bus routes, and Capital Area Health Network offers a transportation service for its patients.</p>
-              </div>
-            </li>
-          </ol>
-          <div class="checklist">
-            <h3>What to bring, if you have it</h3>
-            <ul>
-              <li><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Photo ID — Health Brigade accepts expired IDs from any government</span></li>
-              <li><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Proof of income, such as recent pay stubs or a benefits letter</span></li>
-              <li><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Your Medicaid, FAMIS or insurance card</span></li>
-              <li><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A list of the medicines you take, or the bottles themselves</span></li>
-              <li><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Children’s immunization records, for kids’ visits</span></li>
+        <div class="sheet coverage">
+          <span class="pin pin--teal" aria-hidden="true"></span>
+          <div class="coverage__copy">
+            <h2 class="section__title" id="coverage-title" data-i18n="coverage.title">You may qualify for health coverage at no cost.</h2>
+            <p class="section__lede" data-i18n="coverage.lede">Virginia Medicaid covers adults 19 to 64 with income under 138% of the federal poverty level. Children and pregnant people can qualify with higher incomes through Medicaid or FAMIS. Applying is free.</p>
+            <div class="coverage__actions">
+              <a class="btn btn--primary btn--lg" href="https://commonhelp.virginia.gov/" target="_blank" rel="noopener" data-i18n="coverage.apply">Apply online at CommonHelp</a>
+              <a class="btn btn--lg" href="tel:+18552428282"><span data-i18n="coverage.call">Call Cover Virginia:</span>&nbsp;1-855-242-8282</a>
+            </div>
+            <p class="coverage__check"><a href="benefits/" data-i18n="coverage.check">Check what you may qualify for in three minutes: Medicaid, SNAP, WIC, and help with a hospital bill.</a> <span data-i18n="coverage.private">Private: nothing you type leaves your device.</span></p>
+            <ul class="coverage__notes">
+              <li data-i18n="coverage.note1">Cover Virginia answers calls Monday to Friday, 8 a.m. to 7 p.m. (TTY: 1-888-221-1590). You can also apply through your local Department of Social Services.</li>
+              <li data-i18n="coverage.note2">A decision can take up to 45 days. Health Brigade and CrossOver can help their patients apply.</li>
+              <li data-i18n="coverage.note3">Starting January 2027, adults covered through Medicaid Expansion will have work and community engagement requirements. They don’t apply to children, pregnant and postpartum people, or adults with a disability.</li>
             </ul>
-            <p class="checklist__note">Need an interpreter? Ask when you call. Bon Secours’ Care-A-Van, for example, offers interpreters in more than 150 languages.</p>
           </div>
+          <div class="limits" data-limits></div>
         </div>
       </div>
     </section>
 
-    <section class="section urgent" id="urgent" aria-labelledby="urgent-title">
+    <section class="board before" id="before" aria-labelledby="before-title">
+      <div class="wrap before__grid">
+        <div class="before__intro">
+          <h2 class="section__title" id="before-title" data-i18n="before.title">Before your first visit</h2>
+          <p class="section__lede" data-i18n="before.lede">Most free clinics need you to register before you can be seen. These steps save a wasted trip.</p>
+        </div>
+        <ol class="steps">
+          <li class="sheet step">
+            <h3 data-i18n="before.s1.title">Call first</h3>
+            <p data-i18n="before.s1.text">Hours, rules and openings change. Ask if they’re taking new patients and how to register. Many clinics need a registration or screening appointment before your first visit.</p>
+          </li>
+          <li class="sheet step">
+            <h3 data-i18n="before.s2.title">Ask who they serve</h3>
+            <p data-i18n="before.s2.text">Some places are only for people without insurance, or below a set income. Others take Medicaid and private insurance too. The listings here show what each place told the public.</p>
+          </li>
+          <li class="sheet step">
+            <h3 data-i18n="before.s3.title">Gather your papers</h3>
+            <p data-i18n="before.s3.text">Bring what the clinic asks for — usually an ID and proof of income. Don’t let a missing document stop you from calling; ask what they can accept instead.</p>
+          </li>
+          <li class="sheet step">
+            <h3 data-i18n="before.s4.title">Plan your trip</h3>
+            <p data-i18n="before.s4.text">Use the Directions button on any listing. Several clinics are on GRTC bus routes, and Capital Area Health Network offers a transportation service for its patients.</p>
+          </li>
+        </ol>
+        <div class="note note--mint checklist">
+          <span class="pin pin--gold" aria-hidden="true"></span>
+          <h3 data-i18n="before.bring">What to bring, if you have it</h3>
+          <ul>
+            <li><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="before.b1">Photo ID — Health Brigade accepts expired IDs from any government</span></li>
+            <li><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="before.b2">Proof of income, such as recent pay stubs or a benefits letter</span></li>
+            <li><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="before.b3">Your Medicaid, FAMIS or insurance card</span></li>
+            <li><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="before.b4">A list of the medicines you take, or the bottles themselves</span></li>
+            <li><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="before.b5">Children’s immunization records, for kids’ visits</span></li>
+          </ul>
+          <p class="checklist__note" data-i18n="before.interp">Need an interpreter? Ask when you call. Bon Secours’ Care-A-Van, for example, offers interpreters in more than 150 languages.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="board urgent" id="urgent" aria-labelledby="urgent-title">
       <div class="wrap">
-        <h2 class="section__title" id="urgent-title">When it can’t wait</h2>
-        <p class="section__lede">This directory can’t give medical advice or tell you whether something is an emergency. If you think it is, call 911.</p>
-        <ul class="lines">
-          <li class="line line--sos">
-            <span class="line__when">Life-threatening emergency</span>
-            <a class="line__number" href="tel:911">911</a>
-            <span class="line__detail">Chest pain, trouble breathing, severe bleeding, overdose</span>
-          </li>
-          <li class="line">
-            <span class="line__when">Mental health or suicidal crisis</span>
-            <a class="line__number" href="tel:988">988</a>
-            <span class="line__detail">Call or text, 24/7. Chat at <a href="https://988lifeline.org/" target="_blank" rel="noopener">988lifeline.org</a></span>
-          </li>
-          <li class="line">
-            <span class="line__when">Richmond crisis line (RBHA)</span>
-            <a class="line__number" href="tel:+18048194100">(804) 819-4100</a>
-            <span class="line__detail">24/7, with mobile crisis outreach in the city</span>
-          </li>
-          <li class="line">
-            <span class="line__when">Poison or overdose questions</span>
-            <a class="line__number" href="tel:+18002221222">1-800-222-1222</a>
-            <span class="line__detail">Poison Help — free and confidential, 24/7</span>
-          </li>
-          <li class="line">
-            <span class="line__when">Help finding any service</span>
-            <a class="line__number" href="tel:211">211</a>
-            <span class="line__detail">211 Virginia — free and confidential. A person answers Mon–Fri, 9 a.m.–5 p.m.; the online search works any time.</span>
-          </li>
-        </ul>
-        <p class="urgent__note">Under federal law, hospital emergency departments must screen and stabilize anyone with an emergency medical condition, whether or not they can pay.</p>
+        <div class="sheet urgent__sheet">
+          <h2 class="section__title" id="urgent-title" data-i18n="urgentSec.title">When it can’t wait</h2>
+          <p class="section__lede" data-i18n="urgentSec.lede">This directory can’t give medical advice or tell you whether something is an emergency. If you think it is, call 911.</p>
+          <ul class="lines">
+            <li class="line line--sos">
+              <span class="line__when" data-i18n="urgentSec.l1.when">Life-threatening emergency</span>
+              <a class="line__number" href="tel:911">911</a>
+              <span class="line__detail" data-i18n="urgentSec.l1.detail">Chest pain, trouble breathing, severe bleeding, overdose</span>
+            </li>
+            <li class="line">
+              <span class="line__when" data-i18n="urgentSec.l2.when">Mental health or suicidal crisis</span>
+              <a class="line__number" href="tel:988">988</a>
+              <span class="line__detail" data-i18n-html="urgentSec.l2.detail">Call or text, 24/7. Chat at <a href="https://988lifeline.org/" target="_blank" rel="noopener">988lifeline.org</a></span>
+            </li>
+            <li class="line">
+              <span class="line__when" data-i18n="urgentSec.l3.when">Richmond crisis line (RBHA)</span>
+              <a class="line__number" href="tel:+18048194100">(804) 819-4100</a>
+              <span class="line__detail" data-i18n="urgentSec.l3.detail">24/7, with mobile crisis outreach in the city</span>
+            </li>
+            <li class="line">
+              <span class="line__when" data-i18n="urgentSec.l4.when">Poison or overdose questions</span>
+              <a class="line__number" href="tel:+18002221222">1-800-222-1222</a>
+              <span class="line__detail" data-i18n="urgentSec.l4.detail">Poison Help — free and confidential, 24/7</span>
+            </li>
+            <li class="line">
+              <span class="line__when" data-i18n="urgentSec.l5.when">Help finding any service</span>
+              <a class="line__number" href="tel:211">211</a>
+              <span class="line__detail" data-i18n="urgentSec.l5.detail">211 Virginia — free and confidential. A person answers Mon–Fri, 9 a.m.–5 p.m.; the online search works any time.</span>
+            </li>
+          </ul>
+          <p class="urgent__note" data-i18n="urgentSec.law">Under federal law, hospital emergency departments must screen and stabilize anyone with an emergency medical condition, whether or not they can pay.</p>
+        </div>
       </div>
     </section>
   </main>
@@ -486,36 +390,58 @@
       <div class="site-footer__grid">
         <div>
           <a class="brand" href="./">
-            <svg class="brand__mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#123F31"/><path d="M21.5 18h3" stroke="#7FD6C2" stroke-width="4" stroke-linecap="round"/><path d="M14 10.5v15M6.5 18h15" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.25" cy="18" r="3.4" fill="#123F31" stroke="#7FD6C2" stroke-width="2.6"/></svg>
+            <svg class="brand__mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#fdfdf9"/><path d="M21.5 18h3" stroke="#0f6f66" stroke-width="4" stroke-linecap="round"/><path d="M14 10.5v15M6.5 18h15" stroke="#0f3a2c" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.25" cy="18" r="3.4" fill="#fdfdf9" stroke="#0f6f66" stroke-width="2.6"/></svg>
             <span class="brand__name">RVA Health <span>Connect</span></span>
           </a>
-          <p>An independent community directory of free and low-cost health care in Richmond, Virginia. It isn’t affiliated with any clinic, hospital or government agency, and it doesn’t give medical advice.</p>
-          <p>Directory last updated <time datetime="2026-12-17" data-reviewed>December 17, 2026</time>. Each listing shows when it was last checked. Information can change — always call ahead.</p>
+          <p data-i18n="footer.about">An independent community directory of free and low-cost health care in Richmond, Virginia. It isn’t affiliated with any clinic, hospital or government agency, and it doesn’t give medical advice.</p>
+          <p><span data-i18n="footer.updated">Directory last updated</span> <time datetime="2026-12-17" data-reviewed>December 17, 2026</time>. <span data-i18n="footer.callAhead">Each listing shows when it was last checked. Information can change — always call ahead.</span></p>
           <p class="offline-note" hidden data-offline-note></p>
         </div>
         <div>
-          <h2>On this page</h2>
+          <h2 data-i18n="footer.onPage">On this page</h2>
           <ul>
-            <li><a href="#find">Find care</a></li>
-            <li><a href="#coverage">Get coverage</a></li>
-            <li><a href="#before">Before you go</a></li>
-            <li><a href="#urgent">Urgent help</a></li>
+            <li><a href="#find" data-i18n="nav.find">Find care</a></li>
+            <li><a href="#ask" data-i18n="nav.ask">Describe your situation</a></li>
+            <li><a href="#coverage" data-i18n="nav.coverage">Get coverage</a></li>
+            <li><a href="#before" data-i18n="footer.before">Before you go</a></li>
+            <li><a href="#urgent" data-i18n="nav.urgent">Urgent help</a></li>
           </ul>
         </div>
         <div>
-          <h2>Help keep this accurate</h2>
+          <h2 data-i18n="footer.more">More</h2>
           <ul>
-            <li><a href="https://github.com/coolbrosaketh-bit/rva-health-connect/issues/new?title=Correction%3A%20&amp;body=Which%20listing%3F%0A%0AWhat%27s%20wrong%3F%0A%0AWhere%20did%20you%20see%20the%20correct%20information%20(link%20if%20possible)%3F%0A" target="_blank" rel="noopener">Report a mistake</a></li>
-            <li><a href="benefits/">Check benefits and hospital bill help</a></li>
-            <li><a href="flyers/">Print a flyer to post</a></li>
-            <li><a href="https://github.com/coolbrosaketh-bit/rva-health-connect" target="_blank" rel="noopener">Source code and data</a></li>
-            <li><a href="https://github.com/coolbrosaketh-bit/rva-health-connect#how-listings-are-verified" target="_blank" rel="noopener">How listings are verified</a></li>
+            <li><a href="about/" data-i18n="footer.aboutLink">About this directory and how it’s checked</a></li>
+            <li><a href="benefits/" data-i18n="footer.benefits">Check benefits and hospital bill help</a></li>
+            <li><a href="flyers/" data-i18n="footer.flyers">Print a flyer to post</a></li>
+            <li><a href="lab/" data-i18n="footer.lab">How the navigator is tested</a></li>
+            <li><a href="https://github.com/coolbrosaketh-bit/rva-health-connect/issues/new?title=Correction%3A%20&amp;body=Which%20listing%3F%0A%0AWhat%27s%20wrong%3F%0A%0AWhere%20did%20you%20see%20the%20correct%20information%20(link%20if%20possible)%3F%0A" target="_blank" rel="noopener" data-i18n="footer.report">Report a mistake</a></li>
+            <li><a href="https://github.com/coolbrosaketh-bit/rva-health-connect" target="_blank" rel="noopener" data-i18n="footer.source">Source code and data</a></li>
           </ul>
         </div>
       </div>
-      <p class="site-footer__legal">Map data and tiles © OpenStreetMap contributors. Typefaces: Atkinson Hyperlegible Next by the Braille Institute, and Instrument Serif.</p>
+      <p class="site-footer__legal" data-i18n="footer.legal">Map data and tiles © OpenStreetMap contributors. Typefaces: Atkinson Hyperlegible Next by the Braille Institute, and Familjen Grotesk.</p>
     </div>
   </footer>
+
+  <button class="help-fab" type="button" data-action="open-help" aria-haspopup="dialog" hidden>
+    <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg>
+    <span data-i18n="help.fab">Urgent help</span>
+  </button>
+  <dialog class="help-sheet" aria-labelledby="help-title" data-help-sheet>
+    <div class="help-sheet__inner">
+      <div class="help-sheet__top">
+        <h2 id="help-title" data-i18n="help.title">Urgent help</h2>
+        <button class="icon-btn" type="button" data-close-help aria-label="Close" data-i18n-attr="aria-label=help.close"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <ul class="help-sheet__list">
+        <li><a class="help-line help-line--sos" href="tel:911"><b>911</b><span data-i18n="help.911">Medical emergency</span></a></li>
+        <li><a class="help-line help-line--sos" href="tel:988"><b>988</b><span data-i18n="help.988">Mental health or suicidal crisis. Call or text, 24/7</span></a></li>
+        <li><a class="help-line" href="tel:+18048194100"><b>(804) 819-4100</b><span data-i18n="help.rbha">Richmond crisis line (RBHA), 24/7</span></a></li>
+        <li><a class="help-line" href="tel:+18002221222"><b>1-800-222-1222</b><span data-i18n="help.poison">Poison Help, 24/7</span></a></li>
+        <li><a class="help-line" href="tel:211"><b>211</b><span data-i18n="help.211">Help finding any service. A person answers Mon–Fri, 9 a.m.–5 p.m.</span></a></li>
+      </ul>
+    </div>
+  </dialog>
 
   <dialog class="drawer" id="detail" aria-labelledby="detail-title" data-detail></dialog>
   <dialog class="guide" id="guide" aria-labelledby="guide-title" data-guide></dialog>

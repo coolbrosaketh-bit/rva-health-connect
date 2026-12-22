@@ -1,8 +1,10 @@
 /* ==========================================================================
    RVA Health Connect — design tokens
    Type: Atkinson Hyperlegible Next (Braille Institute) — chosen for legibility.
-   Color: forest + teal on a sage-tinted paper; category "route" colors are
-   always paired with an icon and a text label, never used alone.
+   Display: Familjen Grotesk (OFL), self-hosted, for headlines only.
+   Color: forest + teal; the "board" world adds felt, flyer paper and note
+   papers. Category colors are always paired with an icon and a text label,
+   never used alone. Red (--sos) is reserved for 911/988 and emergencies.
    ========================================================================== */
 
 @font-face {
@@ -19,6 +21,22 @@
   font-display: swap;
   font-weight: 200 800;
   src: url('../fonts/ahn-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Familjen Grotesk';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url('../fonts/familjen-grotesk-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Familjen Grotesk';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url('../fonts/familjen-grotesk-latin-ext.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
@@ -52,7 +70,7 @@
   --cat-mental: #6247aa;
   --cat-dental: #a35c00;
   --cat-rx: #1f5fa8;
-  --cat-food: #b42e45;
+  --cat-food: #a2386c;       /* berry, kept clear of emergency red */
   --cat-coverage: #3b5670;
 
   /* Type */
@@ -97,4 +115,34 @@
   --toolbar-h: 0px;          /* measured at runtime */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --tap: 44px;               /* minimum touch target */
+
+  /* ---- Board world (Dec 22 redesign) ---- */
+  --font-display: 'Familjen Grotesk', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --felt: #17513e;           /* the board: forest felt */
+  --felt-deep: #0f3a2c;      /* frame, footer, header */
+  --felt-ink: #f3f8f5;       /* text on felt — 9.9:1 */
+  --felt-ink-2: #c7ddd3;     /* secondary text on felt — 7.0:1 */
+  --flyer: #fdfdf9;          /* flyer paper */
+  --note-gold: #f4d35e;      /* goldenrod note */
+  --note-mint: #c6eedf;      /* mint note */
+  --note-teal: #acdcd5;      /* pale teal note */
+  --note-ink: #13261e;       /* text on every note paper — 11:1 or better */
+  --perf: #8f9c95;           /* perforation dashes */
+  --pin-teal: #0f6f66;
+  --pin-gold: #d9a400;
+  --tape: rgb(255 255 255 / 0.58);
+  --sos: #c4122f;            /* 911 / 988 only — 5.9:1 with white */
+  --sos-deep: #9d0d24;
+  --r-paper: 4px;            /* paper corners are almost square */
+  --shadow-paper: 0 1px 1px rgb(8 30 22 / 0.18), 0 10px 22px -12px rgb(8 30 22 / 0.55);
+  --shadow-lift: 0 2px 2px rgb(8 30 22 / 0.16), 0 22px 36px -16px rgb(8 30 22 / 0.6);
+
+  /* Motion */
+  --dur-1: 120ms;            /* presses, hovers */
+  --dur-2: 200ms;            /* small state changes */
+  --dur-3: 320ms;            /* panels, drawers */
+  --dur-4: 600ms;            /* the one entrance */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 0.75, 0.2);
+  --ease-settle: linear(0, 0.52 14%, 0.86 28%, 1.03 44%, 1.015 58%, 1 100%); /* pin settles with a whisper of overshoot */
 }

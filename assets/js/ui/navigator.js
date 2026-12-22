@@ -15,6 +15,7 @@ import { directionsButton } from './render.js';
 import { icon } from './icons.js';
 import { speakButton } from './speak.js';
 import { navigatorScript } from '../lib/speech.js';
+import { getLang } from '../lib/i18n.js';
 
 const EXAMPLES = [
   { lang: 'en', text: 'No insurance, my son has a fever, we live in Southside and take the bus' },
@@ -161,7 +162,14 @@ export function createNavigator(root, { resources, onOpen, speaker = null }) {
 
   function run(text, { focus = true } = {}) {
     lastText = text;
-    if (!text.trim()) { output.hidden = true; output.innerHTML = ''; return; }
+    if (!text.trim()) {
+      // An empty submit used to do nothing at all; say what to do instead.
+      const es = getLang() === 'es';
+      output.innerHTML = `<p class="ask-empty" role="alert" lang="${es ? 'es' : 'en'}">${es ? 'Escriba unas palabras sobre lo que necesita, o toque uno de los ejemplos.' : 'Write a few words about what you need, or tap one of the examples.'}</p>`;
+      output.hidden = false;
+      input.focus();
+      return;
+    }
     render(navigate(text, resources, overrides), { focus });
   }
 

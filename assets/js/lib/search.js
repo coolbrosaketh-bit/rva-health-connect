@@ -18,7 +18,11 @@ export function normalize(text) {
 
 /** Words that carry no meaning in this directory ("I need a doctor near me"). */
 const STOP_WORDS = new Set(
-  'a an and are at be can care do find for from get go going help i im in is it looking me my near need needs of on or place places please some something that the to want where with you va virginia richmond rva'.split(' '),
+  ('a an and are at be can care do find for from get go going help i im in is it looking me my near need needs of on or place places please some something that the to want where with you va virginia richmond rva'
+    // Words that describe how bad it is, not what kind of help ("bad tooth pain").
+    + ' has have had hurts hurt hurting pain painful ache aching bad really very'
+    // Spanish function words, so "necesito un dentista" works like "dentist".
+    + ' el la los las un una unos unas de del y o para por en con mi mis tengo tiene necesito busco quiero que me cerca hay es al lo se su sus muy dolor duele ayuda').split(' '),
 );
 
 /**
@@ -99,6 +103,58 @@ const SYNONYMS = {
   affordable: ['free', 'sliding', 'reduced'],
   'low cost': ['sliding', 'reduced'],
   uninsured: ['uninsured'],
+  // Symptoms people type instead of a kind of care
+  fever: ['medical', 'primary care'],
+  cough: ['medical', 'primary care'],
+  flu: ['medical', 'primary care'],
+  son: ['children', 'pediatric'],
+  daughter: ['children', 'pediatric'],
+  // Spanish (accents are stripped by normalize)
+  medico: ['medical', 'primary care'],
+  medica: ['medical', 'primary care'],
+  doctora: ['medical', 'primary care'],
+  clinica: ['medical', 'clinic', 'health center'],
+  fiebre: ['medical', 'primary care'],
+  tos: ['medical', 'primary care'],
+  enfermo: ['medical', 'primary care'],
+  enferma: ['medical', 'primary care'],
+  dentista: ['dental'],
+  dentistas: ['dental'],
+  diente: ['dental'],
+  dientes: ['dental'],
+  muela: ['dental'],
+  muelas: ['dental'],
+  terapia: ['mental', 'counseling'],
+  terapeuta: ['mental', 'counseling'],
+  consejeria: ['mental', 'counseling'],
+  ansiedad: ['mental'],
+  depresion: ['mental'],
+  psicologo: ['mental', 'counseling'],
+  psiquiatra: ['mental', 'psychiatry'],
+  medicina: ['rx', 'medication'],
+  medicinas: ['rx', 'medication'],
+  medicamento: ['rx', 'medication'],
+  medicamentos: ['rx', 'medication'],
+  receta: ['rx'],
+  recetas: ['rx'],
+  farmacia: ['rx', 'pharmacy'],
+  comida: ['food'],
+  despensa: ['food'],
+  hambre: ['food'],
+  aseguranza: ['coverage'],
+  'sin seguro': ['uninsured'],
+  seguro: ['coverage'],
+  gratis: ['free'],
+  barato: ['free', 'sliding', 'reduced'],
+  barata: ['free', 'sliding', 'reduced'],
+  economico: ['free', 'sliding', 'reduced'],
+  nino: ['children', 'pediatric'],
+  nina: ['children', 'pediatric'],
+  ninos: ['children', 'pediatric'],
+  hijo: ['children', 'pediatric'],
+  hija: ['children', 'pediatric'],
+  hijos: ['children', 'pediatric'],
+  bebe: ['children', 'pediatric'],
 };
 
 const FIELD_WEIGHTS = { title: 6, tags: 3, kind: 2, body: 1, place: 2 };

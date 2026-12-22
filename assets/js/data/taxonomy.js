@@ -8,7 +8,7 @@ export const CATEGORIES = [
   { id: 'mental', label: 'Mental health', blurb: 'Counseling, crisis help, recovery', icon: 'message-circle-heart', color: '#6247AA' },
   { id: 'dental', label: 'Dental', blurb: 'Cleanings, fillings, tooth pain', icon: 'tooth', color: '#A35C00' },
   { id: 'rx', label: 'Prescriptions', blurb: 'Lower-cost medicine', icon: 'pill', color: '#1F5FA8' },
-  { id: 'food', label: 'Food', blurb: 'Pantries and meals', icon: 'apple', color: '#B42E45' },
+  { id: 'food', label: 'Food', blurb: 'Pantries and meals', icon: 'apple', color: '#A2386C' },
   { id: 'coverage', label: 'Health coverage', blurb: 'Medicaid and FAMIS', icon: 'shield-check', color: '#3B5670' },
 ];
 

@@ -108,7 +108,7 @@ export function renderHeroMap(plot, legend, caption, resources, { reducedMotion 
       const c = CATEGORY_BY_ID[p.cat];
       const where = [p.label !== p.name ? p.label : '', p.street].filter(Boolean).join(', ');
       return `
-      <button class="hero-pin" type="button" data-open="${esc(p.id)}" data-loc="${p.locIndex}" data-edge="${p.x > 72 ? 'right' : 'left'}" data-label="${esc(p.name)}${where ? `, ${esc(where)}` : ''}. ${esc(c.label)}."
+      <button class="hero-pin" type="button" tabindex="-1" data-open="${esc(p.id)}" data-loc="${p.locIndex}" data-edge="${p.x > 72 ? 'right' : 'left'}" data-label="${esc(p.name)}${where ? `, ${esc(where)}` : ''}. ${esc(c.label)}."
         style="left:${p.x.toFixed(2)}%; top:${p.y.toFixed(2)}%; --c:${c.color}; --i:${i}"
         aria-label="${esc(p.name)}${where ? `, ${esc(where)}` : ''}. ${esc(c.label)}. Open details.">
         <span class="hero-pin__dot" aria-hidden="true"></span>

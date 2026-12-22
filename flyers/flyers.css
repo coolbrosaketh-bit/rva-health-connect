@@ -1,12 +1,5 @@
 /* Flyer maker. Screen: controls plus a paper preview. Print: the sheet alone, on US Letter. */
-@font-face {
-  font-family: 'Instrument Serif';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('../assets/fonts/instrument-serif-latin.woff2') format('woff2');
-}
-:root { --font-display: 'Instrument Serif', Georgia, serif; --night: #0c2920; --night-ink-2: #b9d0c6; }
+:root { /* Familjen Grotesk comes from tokens.css */ --night: #0c2920; --night-ink-2: #b9d0c6; }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: var(--text-md); line-height: var(--leading-body); }
@@ -24,7 +17,7 @@ a { color: var(--teal); }
 
 .fly-main { display: grid; gap: var(--s-8); padding-block: var(--s-8) var(--s-12); }
 @media (min-width: 1100px) { .fly-main { grid-template-columns: 320px minmax(0, 1fr); align-items: start; } .fly-controls { position: sticky; top: var(--s-6); } }
-.fly-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.2rem, 1.6rem + 2vw, 3rem); line-height: 1; letter-spacing: -0.012em; }
+.fly-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.2rem, 1.6rem + 2vw, 3rem); line-height: 1; letter-spacing: -0.025em; }
 .fly-lede { margin-top: var(--s-4); color: var(--ink-2); }
 .fly-form { display: grid; gap: var(--s-4); margin-top: var(--s-6); }
 .fly-field { display: grid; gap: var(--s-2); font-weight: 700; }
@@ -44,7 +37,7 @@ a { color: var(--teal); }
 .sheet a { color: inherit; text-decoration: none; }
 .sheet__head { display: flex; justify-content: space-between; gap: 0.3in; align-items: flex-start; padding-bottom: 0.15in; border-bottom: 3px solid #123f31; }
 .sheet__brand { font-size: 10pt; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; color: #123f31; }
-.sheet__title { margin-top: 4px; font-family: var(--font-display); font-weight: 400; font-size: clamp(22pt, 5vw, 30pt); line-height: 1.02; letter-spacing: -0.01em; }
+.sheet__title { margin-top: 4px; font-family: var(--font-display); font-weight: 700; font-size: clamp(22pt, 5vw, 30pt); line-height: 1.02; letter-spacing: -0.01em; }
 .sheet__es { margin-top: 4px; font-size: 12pt; color: #333; }
 .sheet__qr { flex: none; width: 1.25in; text-align: center; }
 .sheet__qr img { display: block; width: 100%; height: auto; }

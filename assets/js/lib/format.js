@@ -34,8 +34,11 @@ export function directionsUrl(location) {
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 /** "2026-11-19" → "November 19, 2026" (no time-zone shifting). */
-export function formatDate(iso, { short = false } = {}) {
+const MONTHS_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+export function formatDate(iso, { short = false, lang = 'en' } = {}) {
   const [y, m, d] = iso.split('-').map(Number);
+  if (lang === 'es') return `${d} de ${short ? MONTHS_ES[m - 1].slice(0, 3) + '.' : MONTHS_ES[m - 1]} de ${y}`.replace('may. ', 'mayo ');
   const month = MONTHS[m - 1];
   return `${short ? month.slice(0, 3) + '.' : month} ${d}, ${y}`.replace('May.', 'May');
 }

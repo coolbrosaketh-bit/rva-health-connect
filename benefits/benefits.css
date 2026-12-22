@@ -1,12 +1,5 @@
 /* Benefits check and hospital bill helper. Built on assets/css/tokens.css. */
-@font-face {
-  font-family: 'Instrument Serif';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('../assets/fonts/instrument-serif-latin.woff2') format('woff2');
-}
-:root { --font-display: 'Instrument Serif', Georgia, serif; --night: #0c2920; }
+:root { /* Familjen Grotesk comes from tokens.css */ --night: #0c2920; }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: var(--text-md); line-height: var(--leading-body); }
@@ -24,8 +17,8 @@ a:hover { color: var(--teal-hover); }
 .bn-main { display: grid; gap: var(--s-10); padding-block: var(--s-10) var(--s-12); }
 
 .bn-kicker { font-size: var(--text-sm); font-weight: 750; letter-spacing: 0.04em; text-transform: uppercase; color: var(--teal); }
-.bn-title { margin-top: var(--s-2); font-family: var(--font-display); font-weight: 400; font-size: clamp(2.6rem, 1.8rem + 3vw, 4rem); line-height: 1; letter-spacing: -0.015em; }
-.bn-h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 1.5rem + 1.6vw, 2.6rem); line-height: 1.05; letter-spacing: -0.01em; }
+.bn-title { margin-top: var(--s-2); font-family: var(--font-display); font-weight: 700; font-size: clamp(2.6rem, 1.8rem + 3vw, 4rem); line-height: 1; letter-spacing: -0.03em; }
+.bn-h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 1.5rem + 1.6vw, 2.6rem); line-height: 1.05; letter-spacing: -0.01em; }
 .bn-bill .bn-h2 { margin-top: var(--s-2); }
 .bn-h3 { font-size: var(--text-lg); }
 .bn-lede { margin-top: var(--s-4); font-size: var(--text-lg); color: var(--ink-2); max-width: 46ch; }

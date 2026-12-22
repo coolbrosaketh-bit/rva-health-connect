@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>About RVA Health Connect — how the directory is checked</title>
+  <meta name="description" content="How RVA Health Connect checks every listing, what keeps people from care in Richmond, and when the checked clinics are open, hour by hour.">
+  <meta name="theme-color" content="#0f3a2c">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/identity.css">
+</head>
+<body class="about-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside class="urgent-bar" aria-label="Urgent help">
+    <ul class="urgent-bar__list">
+      <li><a class="urgent-bar__link urgent-bar__link--sos" href="tel:911"><b class="urgent-bar__num">911</b><span class="urgent-bar__what"><span class="long">Medical emergency</span><span class="short">Emergency</span></span></a></li>
+      <li><a class="urgent-bar__link" href="tel:988"><b class="urgent-bar__num">988</b><span class="urgent-bar__what"><span class="long">Mental health crisis: call or text</span><span class="short">Crisis</span></span></a></li>
+      <li><a class="urgent-bar__link" href="tel:211"><b class="urgent-bar__num">211</b><span class="urgent-bar__what"><span class="long">Not sure where to go? Free, weekdays 9 to 5</span><span class="short">Weekdays 9–5</span></span></a></li>
+    </ul>
+  </aside>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="../">
+        <svg class="brand__mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#fdfdf9"/><path d="M21.5 18h3" stroke="#0f6f66" stroke-width="4" stroke-linecap="round"/><path d="M14 10.5v15M6.5 18h15" stroke="#0f3a2c" stroke-width="4.5" stroke-linecap="round"/><circle cx="28.25" cy="18" r="3.4" fill="#fdfdf9" stroke="#0f6f66" stroke-width="2.6"/></svg>
+        <span class="brand__name">RVA Health <span>Connect</span></span>
+      </a>
+      <a class="btn btn--quiet about-back" href="../#find">← Find care</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="board about-hero" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="flyer about-hero__flyer">
+          <span class="pin pin--teal" aria-hidden="true"></span>
+          <h1 class="about-hero__title" id="about-title">A wrong phone number is a closed door.</h1>
+          <p class="about-hero__lede">Someone without insurance may get one free afternoon to make calls. If the number is dead or the clinic stopped taking new patients, that afternoon is gone. So every listing is checked against official sources before it goes up, and it says when.</p>
+          <ul class="about-checks">
+            <li><h2>Checked at the source</h2><p>Phone numbers, addresses and who-can-go rules are compared with each organization’s own site, a government directory or 211 Virginia.</p></li>
+            <li><h2>Dated and linked</h2><p>Every listing shows the day it was last checked and links to the pages it was checked against. Last update: <time datetime="2026-12-17" data-reviewed>December 17, 2026</time>.</p></li>
+            <li><h2>Honest when unsure</h2><p>If a place can’t be confirmed as still open, it’s labeled and kept off the map, so nobody is sent to a door that won’t open.</p></li>
+            <li><h2>Nothing to sign up for</h2><p>No ads, accounts or tracking. Places you save stay on your device, and your location never leaves it.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="board about-week" id="week" aria-labelledby="week-title">
+      <div class="wrap about-week__grid">
+        <div class="about-week__intro">
+          <h2 class="about-h2" id="week-title">Care keeps office hours. Life doesn’t.</h2>
+          <p class="about-lede" data-week-lede>Each square counts the checked locations open at that hour, from the hours they list.</p>
+          <p class="about-note">Counted from each place’s listed hours at half past the hour. Holidays and closures aren’t shown, so call ahead. <span data-week-unlisted></span></p>
+          <p class="about-note">Any hour: call or text <a href="tel:988">988</a> in a mental health crisis, or call <a href="tel:911">911</a> in an emergency.</p>
+        </div>
+        <div class="sheet about-week__chart">
+          <div data-week></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="board about-barriers" aria-labelledby="barriers-title">
+      <div class="wrap">
+        <h2 class="about-h2" id="barriers-title">Five things that keep people from care, and what this directory does about each.</h2>
+        <ol class="barrier-notes">
+          <li class="note note--gold"><span class="tape" aria-hidden="true"></span><h3>Cost</h3><p>Every place here is free, sliding-scale or reduced-cost, and each listing says which in plain words.</p><a href="../?cost=free#find">Show free places</a></li>
+          <li class="note note--mint"><span class="tape" aria-hidden="true"></span><h3>Insurance</h3><p>Say whether you have none, Medicaid or private insurance, and places that won’t see you drop out of the list.</p><a href="../?ins=uninsured#find">Places for people without insurance</a></li>
+          <li class="note note--teal"><span class="tape" aria-hidden="true"></span><h3>Getting there</h3><p>A real map, “near me” sorting that never leaves your phone, bus notes on listings, and which clinics give patients rides.</p><a href="../?view=map#find">Open the map</a></li>
+          <li class="note note--mint"><span class="tape" aria-hidden="true"></span><h3>Language</h3><p>The whole site has a Spanish version, and the navigator reads and answers in Spanish. Listings say when interpreters are offered.</p><a href="../?lang=es" lang="es">Ver en español</a></li>
+          <li class="note note--gold"><span class="tape" aria-hidden="true"></span><h3>Knowing where to start</h3><p>Describe your situation in your own words, or pull a tab for the kind of help you need. Or call 211, where a person answers on weekdays.</p><a href="../#ask">Describe your situation</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="board about-more" aria-labelledby="more-title">
+      <div class="wrap">
+        <div class="sheet about-more__sheet">
+          <h2 class="about-h2 about-h2--ink" id="more-title">How it’s built</h2>
+          <p>A static site on GitHub Pages with no tracking, no accounts and nothing to pay for. The navigator runs entirely in your browser. A copy is saved on your phone after one visit, so it still opens with no signal. Anyone can check the data and the code.</p>
+          <ul class="about-links">
+            <li><a href="../lab/">How the navigator is tested, including where it fails</a></li>
+            <li><a href="https://github.com/coolbrosaketh-bit/rva-health-connect#how-listings-are-verified" target="_blank" rel="noopener">How listings are verified</a></li>
+            <li><a href="https://github.com/coolbrosaketh-bit/rva-health-connect" target="_blank" rel="noopener">Source code and data</a></li>
+            <li><a href="../flyers/">Print a flyer to post</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>An independent community directory of free and low-cost health care in Richmond, Virginia. It isn’t affiliated with any clinic, hospital or government agency, and it doesn’t give medical advice.</p>
+    </div>
+  </footer>
+  <script type="module" src="about.js"></script>
+</body>
+</html>

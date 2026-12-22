@@ -4,6 +4,7 @@ import { isMappable } from '../lib/geo.js';
 import { resourceLink } from '../lib/url.js';
 import { icon } from './icons.js';
 import { speakButton } from './speak.js';
+import { t, getLang } from '../lib/i18n.js';
 import {
   spineFor, categoryTags, costBadge, acceptsBadges, callButton, directionsButton, websiteButton, primaryLocation, statusBadge,
 } from './render.js';
@@ -37,8 +38,8 @@ function locationsHTML(r) {
         ${hours || phone || notes ? `<ul class="facts">${phone}${hours}${notes}</ul>` : ''}
         <div class="location__actions">
           ${directionsButton(l)}
-          <button class="btn btn--quiet" type="button" data-copy="${esc(fullAddress(l))}">${icon('copy', { size: 18 })}Copy address</button>
-          ${canMap ? `<button class="btn btn--quiet" type="button" data-locate="${esc(r.id)}" data-loc-index="${i}">${icon('map', { size: 18 })}Show on map</button>` : ''}
+          <button class="btn btn--quiet" type="button" data-copy="${esc(fullAddress(l))}">${icon('copy', { size: 18 })}${esc(t('detail.copy', 'Copy address'))}</button>
+          ${canMap ? `<button class="btn btn--quiet" type="button" data-locate="${esc(r.id)}" data-loc-index="${i}">${icon('map', { size: 18 })}${esc(t('card.onMap', 'Show on map'))}</button>` : ''}
         </div>
       </div>`;
     })
@@ -47,11 +48,11 @@ function locationsHTML(r) {
 
 function phonesHTML(r) {
   const rows = [];
-  if (r.phone) rows.push(`<li>Main: <a href="${telHref(r.phone)}">${esc(r.phone)}</a></li>`);
+  if (r.phone) rows.push(`<li>${esc(t('detail.main', 'Main'))}: <a href="${telHref(r.phone)}">${esc(r.phone)}</a></li>`);
   for (const p of r.phones || []) {
     rows.push(`<li>${esc(p.label)}: <a class="${p.urgent ? 'urgent-phone' : ''}" href="${telHref(p.number)}">${esc(p.number)}</a></li>`);
   }
-  if (r.sms) rows.push(`<li>Text: <a href="${smsHref(r.sms)}">${esc(r.sms)}</a></li>`);
+  if (r.sms) rows.push(`<li>${esc(t('card.text', 'Text'))}: <a href="${smsHref(r.sms)}">${esc(r.sms)}</a></li>`);
   return rows.length > 1 ? `<ul class="phone-list">${rows.join('')}</ul>` : '';
 }
 
@@ -65,13 +66,13 @@ function sourcesHTML(r) {
   const v = r.verification;
   const report = `${REPORT_URL}?title=${encodeURIComponent(`Correction: ${r.name}`)}&body=${encodeURIComponent(`Listing: ${r.name} (${r.id})\n\nWhat's wrong?\n\nWhere did you see the correct information (link if possible)?\n`)}`;
   const status = v.status === 'unconfirmed'
-    ? `<p><strong>Not confirmed.</strong> ${esc(v.note || '')}</p>`
-    : `<p>Checked on <strong>${esc(formatDate(v.checked))}</strong> against:</p>`;
+    ? `<p><strong>${esc(t('detail.notConfirmed', 'Not confirmed.'))}</strong> ${esc(v.note || '')}</p>`
+    : `<p>${t('detail.checkedOn', `Checked on <strong>${esc(formatDate(v.checked))}</strong> against:`, { date: `<strong>${esc(formatDate(v.checked, { lang: getLang() }))}</strong>` })}</p>`;
   return `<div class="source-box">
     ${status}
     <ul>${v.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul>
-    <p>Hours and rules can change. Call before you go.</p>
-    <p><a href="${report}" target="_blank" rel="noopener">Report a mistake in this listing</a></p>
+    <p>${esc(t('detail.change', 'Hours and rules can change. Call before you go.'))}</p>
+    <p><a href="${report}" target="_blank" rel="noopener">${esc(t('detail.report', 'Report a mistake in this listing'))}</a></p>
   </div>`;
 }
 
@@ -84,8 +85,8 @@ export function renderDetail(dialog, r, state) {
   dialog.innerHTML = `
     <div class="drawer__spine" style="--spine:${spineFor(r)}"></div>
     <div class="drawer__bar">
-      <span class="drawer__bar-title">Place details</span>
-      <button class="icon-btn" type="button" data-close aria-label="Close details">${icon('x', { size: 20 })}</button>
+      <span class="drawer__bar-title">${esc(t('detail.bar', 'Place details'))}</span>
+      <button class="icon-btn" type="button" data-close aria-label="${esc(t('detail.close', 'Close details'))}">${icon('x', { size: 20 })}</button>
     </div>
     <div class="drawer__body detail" data-id="${esc(r.id)}">
       <div class="card__cats">${categoryTags(r)}</div>
@@ -93,32 +94,33 @@ export function renderDetail(dialog, r, state) {
       <p class="detail__org">${esc(r.kind)}${r.org ? `, ${esc(r.org)}` : ''}</p>
       ${unconfirmed ? `<p class="notice">${icon('triangle-alert', { size: 18 })}<span>${esc(r.verification.note)}</span></p>` : ''}
       ${r.alert ? `<p class="notice">${icon('triangle-alert', { size: 18 })}<span>${esc(r.alert)}</span></p>` : ''}
+      ${getLang() === 'es' ? `<p class="detail__lang" lang="es">${esc(t('detail.langNote', ''))}</p>` : ''}
       <p class="detail__summary">${esc(r.summary)}</p>
       <div class="badges">${statusBadge(r)}${costBadge(r)}${acceptsBadges(r)}</div>
       ${r.costNote ? `<p class="detail__note">${esc(r.costNote)}</p>` : ''}
 
       <div class="detail__actions">
         ${callButton(r.phone)}
-        ${r.sms ? `<a class="btn" href="${smsHref(r.sms)}">${icon('messages-square', { size: 18 })}Text ${esc(r.sms)}</a>` : ''}
+        ${r.sms ? `<a class="btn" href="${smsHref(r.sms)}">${icon('messages-square', { size: 18 })}${esc(t('card.text', 'Text'))} ${esc(r.sms)}</a>` : ''}
         ${mappable ? directionsButton(loc) : ''}
         ${websiteButton(r.website)}
       </div>
       <div class="detail__tools">
-        <button class="btn btn--quiet" type="button" data-save="${esc(r.id)}" aria-pressed="${saved}">${icon(saved ? 'bookmark-check' : 'bookmark', { size: 18 })}<span>${saved ? 'Saved' : 'Save'}</span></button>
-        <button class="btn btn--quiet" type="button" data-share="${esc(r.id)}">${icon('share-2', { size: 18 })}Share</button>
-        <button class="btn btn--quiet" type="button" data-print>${icon('printer', { size: 18 })}Print</button>
+        <button class="btn btn--quiet" type="button" data-save="${esc(r.id)}" aria-pressed="${saved}">${icon('pin', { size: 18 })}<span>${saved ? esc(t('detail.saved', 'Saved')) : esc(t('detail.save', 'Save'))}</span></button>
+        <button class="btn btn--quiet" type="button" data-share="${esc(r.id)}">${icon('share-2', { size: 18 })}${esc(t('detail.share', 'Share'))}</button>
+        <button class="btn btn--quiet" type="button" data-print>${icon('printer', { size: 18 })}${esc(t('detail.print', 'Print'))}</button>
         ${speakButton('en')}
       </div>
 
-      ${section('How to get started', list(r.howToStart, 'detail__steps', 'ol'))}
-      ${section('Services', list(r.services))}
-      ${section('Who can go', list(r.eligibility))}
-      ${section('What to bring', list(r.bring))}
-      ${section((r.locations || []).length > 1 ? 'Locations' : 'Location', locationsHTML(r))}
+      ${section(t('detail.start', 'How to get started'), list(r.howToStart, 'detail__steps', 'ol'))}
+      ${section(t('detail.services', 'Services'), list(r.services))}
+      ${section(t('detail.who', 'Who can go'), list(r.eligibility))}
+      ${section(t('detail.bring', 'What to bring'), list(r.bring))}
+      ${section((r.locations || []).length > 1 ? t('detail.locations', 'Locations') : t('detail.location', 'Location'), locationsHTML(r))}
       ${r.offMapNote ? `<p class="detail__note">${esc(r.offMapNote)}</p>` : ''}
-      ${section('Phone numbers', phonesHTML(r))}
-      ${section('More links', linksHTML(r))}
-      ${section('Where this information comes from', sourcesHTML(r))}
+      ${section(t('detail.phones', 'Phone numbers'), phonesHTML(r))}
+      ${section(t('detail.links', 'More links'), linksHTML(r))}
+      ${section(t('detail.sources', 'Where this information comes from'), sourcesHTML(r))}
     </div>`;
 }
 
