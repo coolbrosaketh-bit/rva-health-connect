@@ -47,6 +47,7 @@ export const ES = {
   'hero.mile': '1 milla',
   'hero.askNoteTitle': '¿No sabe qué buscar?',
   'hero.askNoteText': 'Describa su situación con sus propias palabras, en español o en inglés.',
+  'hero.askNoteLink': 'Describir su situación',
   'find.title': 'Buscar atención',
   'find.searchAria': 'Buscar en los resultados',
   'find.searchLabel': 'Buscar lugares',

@@ -105,7 +105,7 @@
       <div class="wrap board__grid">
         <div class="flyer flyer--main tilted" data-route>
           <span class="pin pin--teal" aria-hidden="true"></span>
-          <h1 class="hero__title" id="hero-title" data-i18n="hero.title">Free and low&#8209;cost health care in Richmond.</h1>
+          <h1 class="hero__title" id="hero-title" data-i18n="hero.title">Free and low&#8209;cost health&nbsp;care in Richmond.</h1>
           <p class="hero__lede" data-i18n="hero.lede">Care shouldn’t depend on what you can pay. Every place is checked against its own website or an official source, and dated, with the number to call and who can go. If we can’t confirm one, we say so.</p>
           <form class="hero-search" role="search" aria-label="Search for care" data-hero-search data-i18n-attr="aria-label=hero.searchAria">
             <label class="hero-search__label" for="hero-q" data-i18n="hero.searchLabel">What do you need?</label>
@@ -145,6 +145,7 @@
             <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg>
             <span class="note__big" data-i18n="hero.askNoteTitle">Not sure what to search?</span>
             <span class="note__small" data-i18n="hero.askNoteText">Describe your situation in your own words, in English or Spanish.</span>
+            <span class="note__link" data-i18n="hero.askNoteLink">Describe your situation</span>
           </a>
         </div>
       </div>
@@ -287,7 +288,7 @@
             <p class="section__lede" data-i18n="coverage.lede">Virginia Medicaid covers adults 19 to 64 with income under 138% of the federal poverty level. Children and pregnant people can qualify with higher incomes through Medicaid or FAMIS. Applying is free.</p>
             <div class="coverage__actions">
               <a class="btn btn--primary btn--lg" href="https://commonhelp.virginia.gov/" target="_blank" rel="noopener" data-i18n="coverage.apply">Apply online at CommonHelp</a>
-              <a class="btn btn--lg" href="tel:+18552428282"><span data-i18n="coverage.call">Call Cover Virginia:</span>&nbsp;1-855-242-8282</a>
+              <a class="btn btn--lg cover-call" href="tel:+18552428282"><span data-i18n="coverage.call">Call Cover Virginia:</span> <span class="nowrap">1-855-242-8282</span></a>
             </div>
             <p class="coverage__check"><a href="benefits/" data-i18n="coverage.check">Check what you may qualify for in three minutes: Medicaid, SNAP, WIC, and help with a hospital bill.</a> <span data-i18n="coverage.private">Private: nothing you type leaves your device.</span></p>
             <ul class="coverage__notes">
@@ -418,7 +419,7 @@
 
   <button class="help-fab" type="button" data-action="open-help" aria-haspopup="dialog" hidden>
     <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg>
-    <span data-i18n="help.fab">Urgent help</span>
+    <span class="help-fab__label" data-i18n="help.fab">Urgent help</span>
   </button>
   <dialog class="help-sheet" aria-labelledby="help-title" data-help-sheet>
     <div class="help-sheet__inner">

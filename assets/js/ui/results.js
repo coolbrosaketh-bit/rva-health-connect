@@ -51,7 +51,6 @@ function cardHTML(item, state, index) {
     <span class="card__tape" aria-hidden="true" style="background:${tapes.length > 1 ? `linear-gradient(90deg, ${tapes.map((c, i) => `${c} ${(i * 100) / tapes.length}% ${((i + 1) * 100) / tapes.length}%`).join(', ')})` : tapes[0]}"></span>
     <div class="card__top">
       <div class="card__heading">
-        <p class="card__cats">${categoryTags(r)}</p>
         <h3 class="card__title" id="t-${esc(r.id)}"><a href="?r=${encodeURIComponent(r.id)}" data-open="${esc(r.id)}">${esc(r.name)}</a></h3>
         <p class="card__kind">${esc(r.kind)}${r.org ? `, ${esc(r.org)}` : ''}</p>
       </div>
@@ -59,7 +58,7 @@ function cardHTML(item, state, index) {
         ${icon('pin', { size: 20 })}
       </button>
     </div>
-    ${statusBadge(r) ? `<p class="card__stickers">${statusBadge(r)}</p>` : ''}
+    <div class="card__stickers">${statusBadge(r) || ''}<p class="card__cats">${categoryTags(r)}</p></div>
     ${r.alert ? `<p class="card__alert">${icon('triangle-alert', { size: 18 })}<span>${esc(r.alert)}</span></p>` : ''}
     <dl class="card__fields">
       ${field(t('card.who', 'Who can go'), who ? esc(who) : '')}
