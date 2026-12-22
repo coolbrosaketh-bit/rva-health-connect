@@ -69,8 +69,17 @@ a { text-underline-offset: 0.18em; }
 .note__link { font-weight: 700; color: var(--teal); }
 
 /* Tilted paper: only the sheet behind the content turns, so text and inputs stay
-   square and sharp on 1x screens. Each tilted thing sets --tilt and --sheet (not --paper: that's the page colour). */
-.tilted { position: relative; isolation: isolate; background: transparent !important; box-shadow: none !important; }
+   square and sharp on 1x screens. Each tilted thing sets --tilt and --sheet (not --paper: that's the page colour).
+   The element also carries the same paper colour, clipped to its content box: the turned sheet (::before)
+   always covers that box, so nothing peeks out, and contrast checkers that read background-color see the
+   real paper behind the text instead of the felt. Keep every tilted sheet's padding at 8px or more. */
+.tilted {
+  position: relative; isolation: isolate; box-shadow: none !important;
+  background-color: var(--sheet, var(--flyer)) !important; background-image: none !important; background-clip: content-box !important;
+}
+.note--gold.tilted { --sheet: var(--note-gold); }
+.note--mint.tilted { --sheet: var(--note-mint); }
+.note--teal.tilted { --sheet: var(--note-teal); }
 .tilted::before {
   content: ''; position: absolute; inset: 0; z-index: -1;
   background: var(--sheet, var(--flyer)); border-radius: inherit;
@@ -236,7 +245,7 @@ a { text-underline-offset: 0.18em; }
 /* Tear-off tabs along the bottom of the flyer */
 .tabs { margin-top: var(--s-8); margin-inline: calc(-1 * clamp(1.25rem, 0.75rem + 2.6vw, 3rem)); }
 /* The sheet behind is turned a little on wide screens; keep the square tab row inside its edges. */
-@media (min-width: 1000px) { .flyer--main .tabs { margin-inline: calc(8px - clamp(1.25rem, 0.75rem + 2.6vw, 3rem)); margin-bottom: 8px; } }
+@media (min-width: 1000px) { .flyer--main { padding-bottom: 8px; } .flyer--main .tabs { margin-inline: calc(8px - clamp(1.25rem, 0.75rem + 2.6vw, 3rem)); } }
 .tabs__label { padding-inline: clamp(1.25rem, 0.75rem + 2.6vw, 3rem); margin-bottom: var(--s-3); font-weight: 700; font-size: var(--text-sm); color: #3b4f45; }
 .tabs__list {
   display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
